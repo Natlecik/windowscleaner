@@ -21,5 +21,5 @@ Wymagania: Windows 10 22H2 lub Windows 11 23H2-25H2 (64-bit), uprawnienia admini
 windowscleanersupport@gmail.com
 
 ---
-To repozytorium zawiera stronę produktu (GitHub Pages) i wydania aplikacji.
+**To nie jest projekt open source.** Kod źródłowy aplikacji nie jest publiczny. To repozytorium zawiera wyłącznie stronę produktu (GitHub Pages) i instalatory w Releases. Wszelkie prawa zastrzeżone - zobacz [LICENSE](LICENSE).
 Windows jest znakiem towarowym Microsoft Corporation; windowscleaner nie jest powiązany z firmą Microsoft.
