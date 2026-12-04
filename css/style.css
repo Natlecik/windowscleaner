@@ -464,6 +464,86 @@ h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.015em; }
   .price-big b { font-size: 60px; }
 }
 
+/* ═══ Nowości (oś czasu aktualizacji) ═══ */
+.hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill-new { color: var(--text); background: linear-gradient(120deg, rgba(139, 92, 246, .22), rgba(34, 211, 238, .14)); border-color: rgba(139, 92, 246, .55); position: relative; overflow: hidden; }
+.pill-new b { white-space: nowrap; flex: none; font: 800 11.5px/1 var(--mono); letter-spacing: .12em; padding: 5px 8px; border-radius: 999px; background: var(--grad); color: #fff; }
+.pill-new svg { width: 16px; height: 16px; transition: transform .4s var(--spring); }
+.pill-new:hover svg { transform: translateX(4px); }
+.pill-new::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .25), transparent 70%); transform: translateX(-120%); animation: pillShine 3.2s ease-in-out infinite 1.5s; }
+@keyframes pillShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.nav-new { position: relative; }
+.nav-new::after { content: ""; position: absolute; top: 2px; right: -9px; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 0 rgba(244, 114, 182, .7); animation: livePink 1.8s infinite; }
+@keyframes livePink { 70% { box-shadow: 0 0 0 9px rgba(244, 114, 182, 0); } 100% { box-shadow: 0 0 0 0 rgba(244, 114, 182, 0); } }
+
+.timeline { position: relative; max-width: 1000px; margin: 0 auto; padding-left: 48px; display: grid; gap: 22px; }
+.timeline::before { content: ""; position: absolute; left: 15px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: linear-gradient(var(--violet), var(--cyan) 40%, rgba(36, 38, 58, .9) 70%); }
+.release { position: relative; border-radius: var(--radius); background: var(--card); border: 1px solid var(--stroke); padding: 26px 28px; transition: border-color .4s, transform .5s var(--spring), box-shadow .4s; }
+.release:hover { border-color: rgba(139, 92, 246, .45); transform: translateX(6px); }
+.rel-dot { position: absolute; left: -41px; top: 32px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg2); border: 2px solid var(--faint); }
+.release.latest { background: linear-gradient(160deg, rgba(139, 92, 246, .12), rgba(34, 211, 238, .05) 60%), var(--card); border-color: rgba(139, 92, 246, .45); box-shadow: 0 30px 80px -30px rgba(139, 92, 246, .45); }
+.release.latest .rel-dot { width: 20px; height: 20px; left: -43px; top: 30px; border: 0; background: var(--grad); box-shadow: 0 0 0 0 rgba(139, 92, 246, .7), 0 0 24px rgba(34, 211, 238, .8); animation: relPulse 1.8s infinite; }
+@keyframes relPulse { 70% { box-shadow: 0 0 0 14px rgba(139, 92, 246, 0), 0 0 24px rgba(34, 211, 238, .8); } 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0), 0 0 24px rgba(34, 211, 238, .8); } }
+.rel-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.rel-ver { font: 800 15px/1 var(--mono); padding: 7px 12px; border-radius: 10px; background: rgba(139, 92, 246, .14); border: 1px solid rgba(139, 92, 246, .35); color: #c4b5fd; }
+.latest .rel-ver { background: var(--grad); color: #fff; border-color: transparent; }
+.rel-meta time { color: var(--faint); font-size: 14px; }
+.rel-badge { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ok); padding: 6px 10px; border-radius: 999px; background: rgba(46, 230, 166, .1); border: 1px solid rgba(46, 230, 166, .35); }
+.rel-badge svg { width: 13px; height: 13px; animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.rel-body { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+.release h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+.release h3 svg { width: 26px; height: 26px; color: var(--cyan); flex: none; }
+.release p { margin: 0; color: var(--dim); }
+.rel-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 8px; }
+.rel-list li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.rel-list svg { width: 22px; height: 22px; padding: 4px; border-radius: 7px; background: rgba(255, 92, 122, .15); color: var(--bad); flex: none; }
+.release.in .rel-list li { animation: relItem .6s var(--spring) both; }
+.release.in .rel-list li:nth-child(2) { animation-delay: .1s; } .release.in .rel-list li:nth-child(3) { animation-delay: .2s; } .release.in .rel-list li:nth-child(4) { animation-delay: .3s; }
+@keyframes relItem { from { opacity: 0; transform: translateX(-20px); } }
+.rel-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.rel-chips span { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; padding: 7px 12px; border-radius: 999px; background: rgba(46, 230, 166, .07); border: 1px solid rgba(46, 230, 166, .25); color: #b8f5df; }
+.rel-chips svg { width: 15px; height: 15px; color: var(--ok); }
+
+/* telefon, z którego znikają reklamy */
+.phone-demo { position: relative; width: 190px; padding-bottom: 40px; }
+.phone { position: relative; width: 170px; height: 330px; margin: 0 auto; border-radius: 30px; background: #0b0c13; border: 3px solid #2c2f46; padding: 30px 14px 14px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), inset 0 0 0 2px #000; overflow: hidden; animation: phoneFloat 4s ease-in-out infinite; }
+@keyframes phoneFloat { 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+.phone-notch { position: absolute; top: 9px; left: 50%; width: 46px; height: 10px; margin-left: -23px; border-radius: 6px; background: #1d1f2e; }
+.phone-bar { display: flex; gap: 6px; margin-bottom: 12px; } .phone-bar i { height: 6px; flex: 1; border-radius: 3px; background: #23263a; }
+.app-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; } .app-row i { aspect-ratio: 1; border-radius: 9px; background: linear-gradient(135deg, #2b2e48, #1b1d2c); }
+.app-row i:nth-child(odd) { background: linear-gradient(135deg, rgba(139, 92, 246, .55), rgba(59, 130, 246, .35)); }
+.ad { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 10px; border-radius: 10px; background: linear-gradient(120deg, #ffb547, #ff5c7a); color: #1a0c0f; overflow: hidden; animation: adGone 6s var(--ease) infinite; }
+.ad b { font: 800 11px/1 var(--mono); padding: 4px 6px; border-radius: 5px; background: rgba(0, 0, 0, .25); color: #fff; }
+.ad span { flex: 1; height: 7px; border-radius: 4px; background: rgba(0, 0, 0, .25); }
+.ad.a2 { animation-delay: .25s; } .ad.a3 { animation-delay: .5s; }
+@keyframes adGone {
+  0%, 30% { opacity: 1; height: 42px; transform: none; filter: none; }
+  36% { transform: translateX(-6px) rotate(-2deg); }
+  42% { transform: translateX(6px) rotate(2deg); }
+  52% { opacity: 0; height: 0; margin: -5px 0; transform: scale(.6) rotate(8deg); filter: blur(6px); }
+  88% { opacity: 0; height: 0; margin: -5px 0; transform: scale(.6); }
+  100% { opacity: 1; height: 42px; transform: none; filter: none; }
+}
+.phone-ok { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; border-radius: 12px; background: rgba(46, 230, 166, .14); border: 1px solid rgba(46, 230, 166, .45); color: var(--ok); font-weight: 700; font-size: 13.5px; animation: okIn 6s var(--spring) infinite; }
+.phone-ok svg { width: 16px; height: 16px; }
+@keyframes okIn { 0%, 48% { opacity: 0; transform: translateY(16px) scale(.8); } 56%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(16px) scale(.8); } }
+.usb { position: absolute; left: 50%; bottom: 0; width: 4px; height: 40px; margin-left: -2px; background: linear-gradient(#2c2f46, transparent); }
+.usb span { position: absolute; top: 0; left: -4px; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); animation: usbData 1.2s linear infinite; }
+@keyframes usbData { from { top: 40px; opacity: 0; } 30% { opacity: 1; } to { top: 0; opacity: 0; } }
+
+@media (max-width: 820px) {
+  .rel-body { grid-template-columns: 1fr; }
+  .phone-demo { margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .timeline { padding-left: 30px; }
+  .timeline::before { left: 7px; }
+  .rel-dot { left: -30px; } .release.latest .rel-dot { left: -32px; }
+  .release { padding: 22px 18px; }
+  .release h3 { font-size: 19px; }
+}
+
 /* Mniej ruchu dla osób, które tak ustawiły system */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

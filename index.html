@@ -32,6 +32,8 @@
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -66,6 +68,7 @@
       <a href="#jak">Jak działa</a>
       <a href="#demo">Demo</a>
       <a href="#bezpieczenstwo">Bezpieczeństwo</a>
+      <a href="#nowosci" class="nav-new">Nowości</a>
       <a href="#cena">Cena</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -80,7 +83,10 @@
     <section class="hero" id="hero">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-copy">
-        <a class="pill reveal" href="#bezpieczenstwo"><span class="live"></span> Windows 10 i 11 · każda zmiana do cofnięcia</a>
+        <div class="hero-pills">
+          <a class="pill pill-new reveal" href="#nowosci"><b>NOWOŚĆ 1.0.3</b> Usuwanie reklam z telefonów Xiaomi <svg><use href="#i-arrow"/></svg></a>
+          <a class="pill reveal" href="#bezpieczenstwo"><span class="live"></span> Windows 10 i 11 · każda zmiana do cofnięcia</a>
+        </div>
         <h1 class="hero-title" data-split>
           <span class="line">Twój Windows.</span>
           <span class="line"><span class="shimmer">Szybszy. Czystszy.</span></span>
@@ -317,6 +323,89 @@
         <div><svg><use href="#i-shield"/></svg><b>Punkt przywracania</b><span>proponowany przed pierwszą zmianą</span></div>
         <div><svg><use href="#i-undo"/></svg><b>Kopia każdej zmiany</b><span>cofniesz nawet po restarcie</span></div>
         <div><svg><use href="#i-eye"/></svg><b>Tryb podglądu</b><span>zobacz komendy, zanim cokolwiek się stanie</span></div>
+      </div>
+    </section>
+
+    <!-- ═══ Nowości ═══
+         Nowa aktualizacja = skopiuj cały <article class="release ..."> na górę listy, zmień numer, datę i opis.
+         Klasę "latest" i znaczek "Najnowsza" zostaw tylko przy najnowszym wpisie. -->
+    <section class="section" id="nowosci">
+      <div class="section-head">
+        <p class="eyebrow scramble">NOWOŚCI</p>
+        <h2 class="reveal">Program, który <span class="grad-text">ciągle rośnie</span></h2>
+        <p class="lead reveal">Tu ogłaszamy każdą aktualizację. Aplikacja sama powiadomi Cię o nowej wersji, a licencja, kopie i ustawienia zostają po instalacji.</p>
+      </div>
+
+      <div class="timeline">
+
+        <article class="release latest reveal">
+          <span class="rel-dot" aria-hidden="true"></span>
+          <div class="rel-meta">
+            <span class="rel-ver">1.0.3</span>
+            <time datetime="2026-12-04">4 grudnia 2026</time>
+            <span class="rel-badge"><svg><use href="#i-spark"/></svg>Najnowsza</span>
+          </div>
+          <div class="rel-body">
+            <div class="rel-copy">
+              <h3><svg><use href="#i-phone"/></svg>Android (Xiaomi): koniec z reklamami systemowymi</h3>
+              <p>Nowa zakładka w aplikacji. Podłączasz telefon <b>Xiaomi, Redmi lub POCO</b> kablem USB, program go wykrywa i jednym kliknięciem usuwa reklamy MIUI/HyperOS.</p>
+              <ul class="rel-list">
+                <li><svg><use href="#i-x"/></svg>Usługa reklam systemowych (MSA)</li>
+                <li><svg><use href="#i-x"/></svg>Analityka i telemetria Xiaomi</li>
+                <li><svg><use href="#i-x"/></svg>Karuzela tapet z reklamami na ekranie blokady</li>
+                <li><svg><use href="#i-x"/></svg>GetApps i „Czyszczenie” z reklamami</li>
+              </ul>
+              <div class="rel-chips">
+                <span><svg><use href="#i-check"/></svg>Bez roota</span>
+                <span><svg><use href="#i-undo"/></svg>Każdy pakiet przywrócisz jednym kliknięciem</span>
+                <span><svg><use href="#i-shield"/></svg>Tylko sprawdzona lista - nic poza nią</span>
+              </div>
+              <a class="btn btn-ghost btn-sm magnetic" href="https://github.com/Natlecik/windowscleaner/releases/tag/v1.0.3"><svg><use href="#i-download"/></svg><span>Pobierz 1.0.3</span></a>
+            </div>
+            <div class="phone-demo" aria-hidden="true">
+              <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-bar"><i></i><i></i><i></i></div>
+                <div class="ad a1"><b>AD</b><span></span></div>
+                <div class="app-row"><i></i><i></i><i></i><i></i></div>
+                <div class="ad a2"><b>AD</b><span></span></div>
+                <div class="app-row"><i></i><i></i><i></i><i></i></div>
+                <div class="ad a3"><b>AD</b><span></span></div>
+                <div class="phone-ok"><svg><use href="#i-check"/></svg>Bez reklam</div>
+              </div>
+              <div class="usb" ><span></span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="release reveal">
+          <span class="rel-dot" aria-hidden="true"></span>
+          <div class="rel-meta">
+            <span class="rel-ver">1.0.2</span>
+            <time datetime="2026-12-03">3 grudnia 2026</time>
+          </div>
+          <div class="rel-body">
+            <div class="rel-copy">
+              <h3>Automatyczne aktualizacje</h3>
+              <p>Aplikacja sama sprawdza, czy jest nowa wersja, i pokazuje powiadomienie z linkiem do pobrania. Możesz też pominąć wybraną wersję.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="release reveal">
+          <span class="rel-dot" aria-hidden="true"></span>
+          <div class="rel-meta">
+            <span class="rel-ver">1.0.0</span>
+            <time datetime="2026-12-03">3 grudnia 2026</time>
+          </div>
+          <div class="rel-body">
+            <div class="rel-copy">
+              <h3>Premiera windowscleaner</h3>
+              <p>Czyszczenie dysku, prywatność, wydajność, usługi, autostart i aplikacje - przycisk po przycisku, z kopią zapasową każdej zmiany.</p>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
