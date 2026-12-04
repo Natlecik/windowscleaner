@@ -466,7 +466,7 @@ h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.015em; }
 
 /* ═══ Nowości (oś czasu aktualizacji) ═══ */
 .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
-.pill-new { color: var(--text); background: linear-gradient(120deg, rgba(139, 92, 246, .22), rgba(34, 211, 238, .14)); border-color: rgba(139, 92, 246, .55); position: relative; overflow: hidden; }
+.pill-new { font-size: 15px; padding: 9px 18px 9px 9px; color: var(--text); background: linear-gradient(120deg, rgba(139, 92, 246, .22), rgba(34, 211, 238, .14)); border-color: rgba(139, 92, 246, .55); position: relative; overflow: hidden; }
 .pill-new b { white-space: nowrap; flex: none; font: 800 11.5px/1 var(--mono); letter-spacing: .12em; padding: 5px 8px; border-radius: 999px; background: var(--grad); color: #fff; }
 .pill-new svg { width: 16px; height: 16px; transition: transform .4s var(--spring); }
 .pill-new:hover svg { transform: translateX(4px); }
