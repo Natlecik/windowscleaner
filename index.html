@@ -1,20 +1,23 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>windowscleaner - bezpieczna optymalizacja Windows</title>
-  <meta name="description" content="Przyspiesz i uporządkuj Windows 10 i 11 przycisk po przycisku. Każdą zmianę cofniesz jednym kliknięciem. Bez reklam i bez telemetrii.">
+  <title>windowscleaner - safe Windows optimization</title>
+  <meta name="description" content="Speed up and tidy up Windows 10 and 11 button by button. Undo any change with one click. No ads, no telemetry.">
   <meta name="theme-color" content="#0a0b10">
-  <meta property="og:title" content="windowscleaner - bezpieczna optymalizacja Windows">
-  <meta property="og:description" content="Przycisk po przycisku. Każdą zmianę cofniesz jednym kliknięciem.">
+  <meta property="og:title" content="windowscleaner - safe Windows optimization">
+  <meta property="og:description" content="Button by button. Undo any change with one click.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/privacy.webp">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=1.0.3">
+  <link rel="stylesheet" href="css/style.css?v=1.1.0">
 </head>
 <body>
-  <!-- ═══ Ikony (SVG sprite) ═══ -->
+  <!-- ═══ Icons (SVG sprite) ═══ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <linearGradient id="g-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
@@ -43,13 +46,13 @@
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   </svg>
 
-  <!-- ═══ Ekran ładowania ═══ -->
+  <!-- ═══ Loader ═══ -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-logo"><span>W</span></div>
     <div class="loader-bar"><i id="loaderBar"></i></div>
   </div>
 
-  <!-- ═══ Warstwy efektów ═══ -->
+  <!-- ═══ Effect layers ═══ -->
   <canvas id="particles" aria-hidden="true"></canvas>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
@@ -58,23 +61,24 @@
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
 
-  <!-- ═══ Nawigacja ═══ -->
+  <!-- ═══ Navigation ═══ -->
   <header class="nav" id="nav">
-    <a class="brand" href="#top" aria-label="windowscleaner - początek strony">
+    <a class="brand" href="#top" aria-label="windowscleaner - top of the page">
       <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#funkcje">Funkcje</a>
-      <a href="#jak">Jak działa</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
       <a href="#demo">Demo</a>
-      <a href="#bezpieczenstwo">Bezpieczeństwo</a>
-      <a href="#nowosci" class="nav-new">Nowości</a>
-      <a href="#cena">Cena</a>
+      <a href="#safety">Safety</a>
+      <a href="#news" class="nav-new">News</a>
+      <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-glow btn-sm magnetic buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL" data-confetti>
-      <span>Kup klucz</span><svg><use href="#i-arrow"/></svg>
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
     </a>
+    <a class="lang-switch" href="pl/" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </header>
 
@@ -84,25 +88,25 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="hero-pills">
-          <a class="pill pill-new reveal" href="#nowosci"><b>NOWOŚĆ 1.0.3</b> Usuwanie reklam z telefonów Xiaomi <svg><use href="#i-arrow"/></svg></a>
-          <a class="pill reveal" href="#bezpieczenstwo"><span class="live"></span> Windows 10 i 11 · każda zmiana do cofnięcia</a>
+          <a class="pill pill-new reveal" href="#news"><b>NEW 1.1.0</b> Now available in English <svg><use href="#i-arrow"/></svg></a>
+          <a class="pill reveal" href="#safety"><span class="live"></span> Windows 10 and 11 · every change can be undone</a>
         </div>
         <h1 class="hero-title" data-split>
-          <span class="line">Twój Windows.</span>
-          <span class="line"><span class="shimmer">Szybszy. Czystszy.</span></span>
-          <span class="line">Pod kontrolą.</span>
+          <span class="line">Your Windows.</span>
+          <span class="line"><span class="shimmer">Faster. Cleaner.</span></span>
+          <span class="line">In control.</span>
         </h1>
-        <p class="hero-sub reveal">Optymalizacja <b>przycisk po przycisku</b>, z kopią zapasową każdej zmiany. Widzisz, co się stanie, zanim klikniesz - i cofasz jednym kliknięciem.</p>
+        <p class="hero-sub reveal">Optimization <b>button by button</b>, with a backup of every change. You see what will happen before you click - and undo it with one click.</p>
         <div class="hero-cta reveal">
           <a class="btn btn-glow btn-lg magnetic buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL" data-confetti>
-            <span>Kup klucz - <b class="price">8 zł</b> / 7 dni</span><svg><use href="#i-arrow"/></svg>
+            <span>Buy a key - <b class="price">8 PLN</b> / 7 days</span><svg><use href="#i-arrow"/></svg>
           </a>
-          <a class="btn btn-ghost btn-lg magnetic" href="#demo"><svg><use href="#i-play"/></svg><span>Wypróbuj demo</span></a>
+          <a class="btn btn-ghost btn-lg magnetic" href="#demo"><svg><use href="#i-play"/></svg><span>Try the demo</span></a>
         </div>
         <ul class="hero-trust reveal">
-          <li><svg><use href="#i-check"/></svg>Bez reklam</li>
-          <li><svg><use href="#i-check"/></svg>Bez telemetrii</li>
-          <li><svg><use href="#i-check"/></svg>Kopia każdej zmiany</li>
+          <li><svg><use href="#i-check"/></svg>No ads</li>
+          <li><svg><use href="#i-check"/></svg>No telemetry</li>
+          <li><svg><use href="#i-check"/></svg>A backup of every change</li>
         </ul>
       </div>
 
@@ -111,116 +115,116 @@
         <div class="orbit o2" aria-hidden="true"><i></i></div>
         <div class="device tilt" data-tilt="10">
           <div class="device-glare"></div>
-          <img src="assets/privacy.webp" alt="Okno windowscleaner: strona Prywatność z kartami ustawień, poziomem ryzyka i przyciskami Zastosuj oraz Cofnij" width="1440" height="900">
+          <img src="assets/privacy.webp" alt="windowscleaner window: the Privacy page with setting cards, risk levels and Apply and Undo buttons" width="1440" height="900">
         </div>
         <div class="chip chip-a float" style="--d:0s">
           <span class="chip-ico ok"><svg><use href="#i-check"/></svg></span>
-          <div><small>Zastosowano</small><b>Kopia zapasowa ✓</b></div>
+          <div><small>Applied</small><b>Backup ✓</b></div>
         </div>
         <div class="chip chip-b float" style="--d:-1.4s">
-          <small>PROCESOR</small>
+          <small>CPU</small>
           <b><span id="cpuNum">8</span> %</b>
           <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><path id="sparkArea" class="spark-area"/><path id="sparkLine" class="spark-line"/></svg>
         </div>
         <div class="chip chip-c float" style="--d:-2.6s">
           <span class="chip-ico"><svg><use href="#i-undo"/></svg></span>
-          <div><small>Jedno kliknięcie</small><b>Cofnij</b></div>
+          <div><small>One click</small><b>Undo</b></div>
         </div>
         <div class="chip chip-d float" style="--d:-0.7s">
-          <small>DO ODZYSKANIA</small><b class="grad-text">7,6 GB</b>
+          <small>TO RECOVER</small><b class="grad-text">7.6 GB</b>
         </div>
       </div>
 
-      <a class="scroll-hint" href="#funkcje" aria-label="Przewiń w dół"><i></i></a>
+      <a class="scroll-hint" href="#features" aria-label="Scroll down"><i></i></a>
     </section>
 
-    <!-- ═══ Pasek modułów ═══ -->
-    <section class="marquee" aria-label="Moduły aplikacji">
+    <!-- ═══ Module ticker ═══ -->
+    <section class="marquee" aria-label="App modules">
       <div class="marquee-track">
-        <span>Czyszczenie</span><span>Autostart</span><span>Usługi</span><span>Wydajność</span><span>Prywatność</span><span>Zbędne aplikacje</span><span>Dysk</span><span>Narzędzia systemowe</span><span>Sieć</span><span>Aktualizacje</span><span>Kopie i przywracanie</span>
-        <span>Czyszczenie</span><span>Autostart</span><span>Usługi</span><span>Wydajność</span><span>Prywatność</span><span>Zbędne aplikacje</span><span>Dysk</span><span>Narzędzia systemowe</span><span>Sieć</span><span>Aktualizacje</span><span>Kopie i przywracanie</span>
+        <span>Cleanup</span><span>Startup</span><span>Services</span><span>Performance</span><span>Privacy</span><span>Bloatware</span><span>Disk</span><span>System tools</span><span>Network</span><span>Updates</span><span>Backups &amp; restore</span><span>Android (Xiaomi)</span>
+        <span>Cleanup</span><span>Startup</span><span>Services</span><span>Performance</span><span>Privacy</span><span>Bloatware</span><span>Disk</span><span>System tools</span><span>Network</span><span>Updates</span><span>Backups &amp; restore</span><span>Android (Xiaomi)</span>
       </div>
       <div class="marquee-track reverse" aria-hidden="true">
-        <span>Bez reklam</span><span>Cofnij jednym kliknięciem</span><span>Tryb podglądu</span><span>Kopia przed zmianą</span><span>Punkt przywracania</span><span>Dziennik zmian</span><span>Pomiary przed / po</span><span>Ostrzeżenia dla laptopów</span>
-        <span>Bez reklam</span><span>Cofnij jednym kliknięciem</span><span>Tryb podglądu</span><span>Kopia przed zmianą</span><span>Punkt przywracania</span><span>Dziennik zmian</span><span>Pomiary przed / po</span><span>Ostrzeżenia dla laptopów</span>
+        <span>No ads</span><span>One-click undo</span><span>Preview mode</span><span>Backup before every change</span><span>Restore point</span><span>Change log</span><span>Before / after measurements</span><span>Laptop warnings</span>
+        <span>No ads</span><span>One-click undo</span><span>Preview mode</span><span>Backup before every change</span><span>Restore point</span><span>Change log</span><span>Before / after measurements</span><span>Laptop warnings</span>
       </div>
     </section>
 
-    <!-- ═══ Liczby ═══ -->
+    <!-- ═══ Numbers ═══ -->
     <section class="stats">
-      <div class="stat reveal"><b data-count="31">0</b><span>ustawień do włączenia jednym przyciskiem</span></div>
-      <div class="stat reveal"><b data-count="11">0</b><span>kategorii czyszczenia dysku</span></div>
-      <div class="stat reveal"><b data-count="9">0</b><span>narzędzi systemowych (SFC, DISM, TRIM…)</span></div>
-      <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>zmian ma kopię i da się cofnąć</span></div>
+      <div class="stat reveal"><b data-count="31">0</b><span>settings you can apply with one button</span></div>
+      <div class="stat reveal"><b data-count="11">0</b><span>disk cleanup categories</span></div>
+      <div class="stat reveal"><b data-count="9">0</b><span>system tools (SFC, DISM, TRIM…)</span></div>
+      <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span>of changes have a backup and can be undone</span></div>
     </section>
 
-    <!-- ═══ Funkcje ═══ -->
-    <section class="section" id="funkcje">
+    <!-- ═══ Features ═══ -->
+    <section class="section" id="features">
       <div class="section-head">
-        <p class="eyebrow scramble">FUNKCJE</p>
-        <h2 class="reveal">Wszystko, czego Windows <span class="grad-text">nie robi sam</span></h2>
-        <p class="lead reveal">Dziesięć modułów, jedna zasada: żadnej magii. Tylko ustawienia obsługiwane przez Windows, z opisem, źródłem i poziomem ryzyka.</p>
+        <p class="eyebrow scramble">FEATURES</p>
+        <h2 class="reveal">Everything Windows <span class="grad-text">won't do on its own</span></h2>
+        <p class="lead reveal">Ten modules, one rule: no magic. Only settings supported by Windows, each with a description, a source and a risk level.</p>
       </div>
 
       <div class="bento">
         <article class="card spot tilt span-2 reveal" data-tilt="4">
           <div class="card-ico"><svg><use href="#i-broom"/></svg></div>
-          <h3>Czyszczenie w dwóch krokach</h3>
-          <p>Najpierw skan pokazuje, ile miejsca odzyskasz w każdej kategorii. Usuwasz dopiero to, co zaznaczysz.</p>
+          <h3>Two-step cleanup</h3>
+          <p>A scan first shows how much space you will recover in each category. You only delete what you select.</p>
           <div class="mini-bars" aria-hidden="true">
-            <div><span>Pliki tymczasowe</span><i style="--w:38%"></i></div>
-            <div><span>Optymalizacja dostarczania</span><i style="--w:92%"></i></div>
-            <div><span>Kosz</span><i style="--w:22%"></i></div>
-            <div><span>Cache przeglądarek</span><i style="--w:64%"></i></div>
+            <div><span>Temporary files</span><i style="--w:38%"></i></div>
+            <div><span>Delivery Optimization</span><i style="--w:92%"></i></div>
+            <div><span>Recycle Bin</span><i style="--w:22%"></i></div>
+            <div><span>Browser cache</span><i style="--w:64%"></i></div>
           </div>
         </article>
         <article class="card spot tilt reveal" data-tilt="6">
           <div class="card-ico"><svg><use href="#i-bolt"/></svg></div>
-          <h3>Wydajność</h3>
-          <p>Plany i tryby zasilania, efekty wizualne, aplikacje w tle. Inaczej dla laptopa, inaczej dla peceta - z ostrzeżeniami o baterii.</p>
+          <h3>Performance</h3>
+          <p>Power plans and modes, visual effects, background apps. Different for laptops and desktops - with battery warnings.</p>
         </article>
         <article class="card spot tilt reveal" data-tilt="6">
           <div class="card-ico"><svg><use href="#i-lock"/></svg></div>
-          <h3>Prywatność</h3>
-          <p>Telemetria do minimum, identyfikator reklamowy, porady i reklamy w menu Start, wyniki Binga, widżety, Recall.</p>
+          <h3>Privacy</h3>
+          <p>Telemetry down to the minimum, advertising ID, tips and ads in the Start menu, Bing results, widgets, Recall.</p>
         </article>
         <article class="card spot tilt reveal" data-tilt="6">
           <div class="card-ico"><svg><use href="#i-gears"/></svg></div>
-          <h3>Usługi</h3>
-          <p>Tylko te, które Microsoft opisuje jako bezpieczne do wyłączenia - np. Faks, Mapy czy kontrola rodzicielska, gdy nie korzystasz z Rodziny Microsoft.</p>
+          <h3>Services</h3>
+          <p>Only the ones Microsoft describes as safe to disable - e.g. Fax, Maps or parental controls when you do not use Microsoft Family.</p>
         </article>
         <article class="card spot tilt reveal" data-tilt="6">
           <div class="card-ico"><svg><use href="#i-rocket"/></svg></div>
-          <h3>Autostart</h3>
-          <p>Programy uruchamiane razem z Windows - wyłączasz je tym samym przełącznikiem co Menedżer zadań.</p>
+          <h3>Startup</h3>
+          <p>Programs that start with Windows - you turn them off with the same switch Task Manager uses.</p>
         </article>
         <article class="card spot tilt reveal" data-tilt="6">
           <div class="card-ico"><svg><use href="#i-box"/></svg></div>
-          <h3>Zbędne aplikacje</h3>
-          <p>Lista znanych dodatków preinstalowanych w Windows. Każdą przywrócisz ze Sklepu Microsoft.</p>
+          <h3>Bloatware</h3>
+          <p>A list of well-known apps preinstalled with Windows. You can restore each one from the Microsoft Store.</p>
         </article>
         <article class="card spot tilt span-2 reveal" data-tilt="4">
           <div class="card-ico"><svg><use href="#i-wrench"/></svg></div>
-          <h3>Narzędzia systemowe, dysk i sieć</h3>
-          <p>SFC, DISM, TRIM dla SSD, sprawdzenie systemu plików, stan dysków (SMART), czyszczenie DNS, reset Winsock - z pełnym podglądem komend przed uruchomieniem.</p>
+          <h3>System tools, disk and network</h3>
+          <p>SFC, DISM, TRIM for SSDs, file system check, drive health (SMART), DNS flush, Winsock reset - with a full preview of the commands before they run.</p>
           <div class="terminal" aria-hidden="true">
-            <div class="term-bar"><i></i><i></i><i></i><span>Podgląd komend</span></div>
+            <div class="term-bar"><i></i><i></i><i></i><span>Command preview</span></div>
             <pre id="termText"></pre>
           </div>
         </article>
         <article class="card spot tilt span-3 reveal" data-tilt="3">
           <div class="card-ico"><svg><use href="#i-refresh"/></svg></div>
-          <h3>Aktualizacje programów</h3>
-          <p>Sprawdzasz i aktualizujesz aplikacje przez winget. Windows Update zostaje nietknięty.</p>
+          <h3>Program updates</h3>
+          <p>Check for and install app updates through winget. Windows Update stays untouched.</p>
         </article>
       </div>
     </section>
 
-    <!-- ═══ Jak działa ═══ -->
-    <section class="section" id="jak">
+    <!-- ═══ How it works ═══ -->
+    <section class="section" id="how">
       <div class="section-head">
-        <p class="eyebrow scramble">JAK TO DZIAŁA</p>
-        <h2 class="reveal">Trzy kroki. <span class="grad-text">Zero niespodzianek.</span></h2>
+        <p class="eyebrow scramble">HOW IT WORKS</p>
+        <h2 class="reveal">Three steps. <span class="grad-text">Zero surprises.</span></h2>
       </div>
       <div class="steps" id="steps">
         <svg class="steps-line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
@@ -228,18 +232,18 @@
         </svg>
         <div class="step reveal">
           <div class="step-num"><span>1</span></div>
-          <h3>Zobacz podgląd</h3>
-          <p>Każda karta pokazuje poziom ryzyka, stan i dokładne kroki. Tryb podglądu wypisuje komendy i zmiany bez ich wykonywania.</p>
+          <h3>See a preview</h3>
+          <p>Every card shows the risk level, the current state and the exact steps. Preview mode lists commands and changes without running them.</p>
         </div>
         <div class="step reveal">
           <div class="step-num"><span>2</span></div>
-          <h3>Zastosuj jednym przyciskiem</h3>
-          <p>Przed pierwszą zmianą aplikacja proponuje punkt przywracania, a przed każdą zapisuje kopię zapasową. Opcje żółte i czerwone wymagają potwierdzenia.</p>
+          <h3>Apply with one button</h3>
+          <p>Before the first change the app offers a restore point, and before every change it saves a backup. Yellow and red options require confirmation.</p>
         </div>
         <div class="step reveal">
           <div class="step-num"><span>3</span></div>
-          <h3>Cofnij, kiedy chcesz</h3>
-          <p>„Cofnij” przywraca dokładnie poprzedni stan - także po restarcie i nawet gdy licencja wygaśnie.</p>
+          <h3>Undo whenever you want</h3>
+          <p>"Undo" restores exactly the previous state - even after a restart and even when your license has expired.</p>
         </div>
       </div>
     </section>
@@ -247,93 +251,93 @@
     <!-- ═══ Demo ═══ -->
     <section class="section" id="demo">
       <div class="section-head">
-        <p class="eyebrow scramble">INTERAKTYWNE DEMO</p>
-        <h2 class="reveal">Kliknij. <span class="grad-text">Cofnij.</span> Powtórz.</h2>
-        <p class="lead reveal">Tak działa każda karta w aplikacji. (To symulacja w przeglądarce - na tej stronie nic nie zmienia się w Twoim systemie.)</p>
+        <p class="eyebrow scramble">INTERACTIVE DEMO</p>
+        <h2 class="reveal">Click. <span class="grad-text">Undo.</span> Repeat.</h2>
+        <p class="lead reveal">This is how every card in the app works. (It is a simulation in your browser - nothing on this page changes your system.)</p>
       </div>
       <div class="demo reveal">
         <div class="demo-card" id="demoCard">
           <div class="demo-top">
             <div>
-              <h3>Porady, sugestie i treści promowane</h3>
+              <h3>Tips, suggestions and promoted content</h3>
               <div class="tags">
-                <span class="tag ok">Bezpieczne</span>
-                <span class="tag" id="demoState">Nie zastosowano</span>
-                <span class="tag accent" id="demoBackup" hidden>Kopia zapasowa</span>
+                <span class="tag ok">Safe</span>
+                <span class="tag" id="demoState">Not applied</span>
+                <span class="tag accent" id="demoBackup" hidden>Backup</span>
               </div>
             </div>
             <div class="demo-btns">
-              <button class="btn btn-glow btn-sm" id="demoApply">Zastosuj</button>
-              <button class="btn btn-ghost btn-sm" id="demoRevert" disabled><svg><use href="#i-undo"/></svg>Cofnij</button>
+              <button class="btn btn-glow btn-sm" id="demoApply">Apply</button>
+              <button class="btn btn-ghost btn-sm" id="demoRevert" disabled><svg><use href="#i-undo"/></svg>Undo</button>
             </div>
           </div>
-          <p class="demo-desc">Wyłącza porady i „sugestie” Windows, reklamy na ekranie blokady oraz ciche instalowanie promowanych aplikacji.</p>
-          <div class="demo-log" id="demoLog" aria-live="polite"><span class="muted">Dziennik operacji - kliknij „Zastosuj”.</span></div>
+          <p class="demo-desc">Turns off Windows tips and "suggestions", lock screen ads and the silent installation of promoted apps.</p>
+          <div class="demo-log" id="demoLog" aria-live="polite"><span class="muted">Activity log - click "Apply".</span></div>
         </div>
         <div class="demo-side">
-          <div class="ring" id="demoRing"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg><b id="ringText">0/4</b><small>kroki</small></div>
-          <p>Każdy krok zapisuje kopię <b>przed</b> zmianą. Gdy coś pójdzie nie tak, zmiana wycofuje się sama.</p>
+          <div class="ring" id="demoRing"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg><b id="ringText">0/4</b><small>steps</small></div>
+          <p>Every step saves a backup <b>before</b> the change. If something goes wrong, the change rolls itself back.</p>
         </div>
       </div>
     </section>
 
-    <!-- ═══ Ekrany (scrollytelling) ═══ -->
-    <section class="section showcase" id="ekrany">
+    <!-- ═══ Screens (scrollytelling) ═══ -->
+    <section class="section showcase" id="screens">
       <div class="section-head">
-        <p class="eyebrow scramble">PRAWDZIWE EKRANY</p>
-        <h2 class="reveal">Nowoczesny interfejs, <span class="grad-text">który mówi wprost</span></h2>
+        <p class="eyebrow scramble">REAL SCREENS</p>
+        <h2 class="reveal">A modern interface <span class="grad-text">that speaks plainly</span></h2>
       </div>
       <div class="show">
         <div class="show-steps">
-          <div class="show-step" data-shot="0"><span class="num">01</span><h3>Prywatność</h3><p>Każda opcja ma poziom ryzyka (zielony, żółty, czerwony), stan i znacznik kopii zapasowej. Szczegóły zawierają kroki i źródła Microsoftu.</p></div>
-          <div class="show-step" data-shot="1"><span class="num">02</span><h3>Czyszczenie</h3><p>Skan pokazuje prawdziwy rozmiar każdej kategorii. Na naszym laptopie testowym: 7,6 GB do odzyskania.</p></div>
-          <div class="show-step" data-shot="2"><span class="num">03</span><h3>Wydajność</h3><p>Aplikacja wie, czy masz laptopa, i blokuje opcje, które zabijają baterię. Bez wymyślonych „+300% FPS”.</p></div>
-          <div class="show-step" data-shot="3"><span class="num">04</span><h3>Usługi</h3><p>Tylko pozycje oznaczone przez Microsoft jako bezpieczne. Masz drukarkę? Bufor wydruku zostaje zablokowany przed wyłączeniem.</p></div>
+          <div class="show-step" data-shot="0"><span class="num">01</span><h3>Privacy</h3><p>Every option has a risk level (green, yellow, red), a state and a backup badge. The details include the steps and Microsoft sources.</p></div>
+          <div class="show-step" data-shot="1"><span class="num">02</span><h3>Cleanup</h3><p>The scan shows the real size of every category. On our test laptop: 7.6 GB to recover.</p></div>
+          <div class="show-step" data-shot="2"><span class="num">03</span><h3>Performance</h3><p>The app knows whether you have a laptop and blocks options that kill the battery. No made-up "+300% FPS".</p></div>
+          <div class="show-step" data-shot="3"><span class="num">04</span><h3>Services</h3><p>Only items Microsoft marks as safe. Have a printer? The Print Spooler is protected from being disabled.</p></div>
         </div>
         <div class="show-sticky">
           <div class="show-frame tilt" data-tilt="6">
-            <img class="active" src="assets/privacy.webp" alt="Ekran Prywatność" loading="lazy" width="1440" height="900">
-            <img src="assets/cleanup.webp" alt="Ekran Czyszczenie z wynikami skanu" loading="lazy" width="1440" height="900">
-            <img src="assets/performance.webp" alt="Ekran Wydajność" loading="lazy" width="1440" height="900">
-            <img src="assets/services.webp" alt="Ekran Usługi" loading="lazy" width="1440" height="900">
+            <img class="active" src="assets/privacy.webp" alt="Privacy screen" loading="lazy" width="1440" height="900">
+            <img src="assets/cleanup.webp" alt="Cleanup screen with scan results" loading="lazy" width="1440" height="900">
+            <img src="assets/performance.webp" alt="Performance screen" loading="lazy" width="1440" height="900">
+            <img src="assets/services.webp" alt="Services screen" loading="lazy" width="1440" height="900">
             <div class="show-dots"><i class="on"></i><i></i><i></i><i></i></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══ Bezpieczeństwo ═══ -->
-    <section class="section" id="bezpieczenstwo">
+    <!-- ═══ Safety ═══ -->
+    <section class="section" id="safety">
       <div class="section-head">
-        <p class="eyebrow scramble">BEZPIECZEŃSTWO</p>
-        <h2 class="reveal">Czego windowscleaner <span class="grad-text danger">nigdy</span> nie zrobi</h2>
-        <p class="lead reveal">Te zasady są wpisane w kod, nie w regulamin.</p>
+        <p class="eyebrow scramble">SAFETY</p>
+        <h2 class="reveal">What windowscleaner will <span class="grad-text danger">never</span> do</h2>
+        <p class="lead reveal">These rules are written into the code, not into the terms of service.</p>
       </div>
       <div class="never">
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Nie wyłączy Defendera, zapory, UAC ani SmartScreen</div>
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Nie zablokuje na stałe Windows Update</div>
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Nie usunie plików systemowych ani nie „czyści” WinSxS ręcznie</div>
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Nie usunie sterowników i nie zmieni ustawień rozruchu</div>
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Nie wyłączy pliku stronicowania</div>
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Żadnego „czyszczenia rejestru” ani „zwalniania RAM-u”</div>
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Nie zmieni masowo pliku hosts</div>
-        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Nie wysyła danych o Tobie ani o komputerze</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Never disables Defender, the firewall, UAC or SmartScreen</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Never permanently blocks Windows Update</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Never deletes system files or "cleans" WinSxS by hand</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Never removes drivers or changes boot settings</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Never disables the page file</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>No "registry cleaning" and no "RAM freeing"</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Never mass-edits the hosts file</div>
+        <div class="never-item reveal"><span class="x"><svg><use href="#i-x"/></svg></span>Never sends data about you or your computer</div>
       </div>
       <div class="always reveal">
-        <div><svg><use href="#i-shield"/></svg><b>Punkt przywracania</b><span>proponowany przed pierwszą zmianą</span></div>
-        <div><svg><use href="#i-undo"/></svg><b>Kopia każdej zmiany</b><span>cofniesz nawet po restarcie</span></div>
-        <div><svg><use href="#i-eye"/></svg><b>Tryb podglądu</b><span>zobacz komendy, zanim cokolwiek się stanie</span></div>
+        <div><svg><use href="#i-shield"/></svg><b>Restore point</b><span>offered before the first change</span></div>
+        <div><svg><use href="#i-undo"/></svg><b>A backup of every change</b><span>undo even after a restart</span></div>
+        <div><svg><use href="#i-eye"/></svg><b>Preview mode</b><span>see the commands before anything happens</span></div>
       </div>
     </section>
 
-    <!-- ═══ Nowości ═══
-         Nowa aktualizacja = skopiuj cały <article class="release ..."> na górę listy, zmień numer, datę i opis.
-         Klasę "latest" i znaczek "Najnowsza" zostaw tylko przy najnowszym wpisie. -->
-    <section class="section" id="nowosci">
+    <!-- ═══ News ═══
+         New release = copy a whole <article class="release ..."> to the top of the list, change the version, date and text.
+         Keep the "latest" class and the "Latest" badge only on the newest entry. Do the same in pl/index.html. -->
+    <section class="section" id="news">
       <div class="section-head">
-        <p class="eyebrow scramble">NOWOŚCI</p>
-        <h2 class="reveal">Program, który <span class="grad-text">ciągle rośnie</span></h2>
-        <p class="lead reveal">Tu ogłaszamy każdą aktualizację. Aplikacja sama powiadomi Cię o nowej wersji, a licencja, kopie i ustawienia zostają po instalacji.</p>
+        <p class="eyebrow scramble">NEWS</p>
+        <h2 class="reveal">An app that <span class="grad-text">keeps growing</span></h2>
+        <p class="lead reveal">Every update is announced here. The app notifies you about new versions itself, and your license, backups and settings are kept after installing.</p>
       </div>
 
       <div class="timeline">
@@ -341,26 +345,52 @@
         <article class="release latest reveal">
           <span class="rel-dot" aria-hidden="true"></span>
           <div class="rel-meta">
-            <span class="rel-ver">1.0.3</span>
-            <time datetime="2026-12-04">4 grudnia 2026</time>
-            <span class="rel-badge"><svg><use href="#i-spark"/></svg>Najnowsza</span>
+            <span class="rel-ver">1.1.0</span>
+            <time datetime="2026-12-06">December 6, 2026</time>
+            <span class="rel-badge"><svg><use href="#i-spark"/></svg>Latest</span>
           </div>
           <div class="rel-body">
             <div class="rel-copy">
-              <h3><svg><use href="#i-phone"/></svg>Android (Xiaomi): koniec z reklamami systemowymi</h3>
-              <p>Nowa zakładka w aplikacji. Podłączasz telefon <b>Xiaomi, Redmi lub POCO</b> kablem USB, program go wykrywa i jednym kliknięciem usuwa reklamy MIUI/HyperOS.</p>
+              <h3><svg><use href="#i-globe"/></svg>The biggest update yet: windowscleaner in English</h3>
+              <p>The whole app, the installer and this website are now in English, so windowscleaner can reach people all over the world. <b>Polish stays</b> - switch to it with one click.</p>
+              <ul class="rel-list good">
+                <li><svg><use href="#i-check"/></svg>Settings → Language: English or Polski</li>
+                <li><svg><use href="#i-check"/></svg>Installer in English and Polish - the language you pick is used by the app right away</li>
+                <li><svg><use href="#i-check"/></svg>Website in two versions with an EN / PL switch</li>
+                <li><svg><use href="#i-check"/></svg>Every module, warning and Android (Xiaomi) in both languages</li>
+              </ul>
+              <a class="btn btn-ghost btn-sm magnetic" href="https://github.com/Natlecik/windowscleaner/releases/tag/v1.1.0"><svg><use href="#i-download"/></svg><span>Download 1.1.0</span></a>
+            </div>
+            <div class="lang-demo" aria-hidden="true">
+              <div class="bubble b-en"><small>EN</small>Clean Windows</div>
+              <div class="swap"><svg><use href="#i-refresh"/></svg></div>
+              <div class="bubble b-pl"><small>PL</small>Czysty Windows</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="release reveal">
+          <span class="rel-dot" aria-hidden="true"></span>
+          <div class="rel-meta">
+            <span class="rel-ver">1.0.3</span>
+            <time datetime="2026-12-04">December 4, 2026</time>
+          </div>
+          <div class="rel-body">
+            <div class="rel-copy">
+              <h3><svg><use href="#i-phone"/></svg>Android (Xiaomi): no more system ads</h3>
+              <p>A new tab in the app. Connect a <b>Xiaomi, Redmi or POCO</b> phone with a USB cable, the app detects it and removes MIUI/HyperOS ads with one click.</p>
               <ul class="rel-list">
-                <li><svg><use href="#i-x"/></svg>Usługa reklam systemowych (MSA)</li>
-                <li><svg><use href="#i-x"/></svg>Analityka i telemetria Xiaomi</li>
-                <li><svg><use href="#i-x"/></svg>Karuzela tapet z reklamami na ekranie blokady</li>
-                <li><svg><use href="#i-x"/></svg>GetApps i „Czyszczenie” z reklamami</li>
+                <li><svg><use href="#i-x"/></svg>System ad service (MSA)</li>
+                <li><svg><use href="#i-x"/></svg>Xiaomi analytics and telemetry</li>
+                <li><svg><use href="#i-x"/></svg>Lock screen wallpaper carousel with ads</li>
+                <li><svg><use href="#i-x"/></svg>GetApps and the "Cleaner" with ads</li>
               </ul>
               <div class="rel-chips">
-                <span><svg><use href="#i-check"/></svg>Bez roota</span>
-                <span><svg><use href="#i-undo"/></svg>Każdy pakiet przywrócisz jednym kliknięciem</span>
-                <span><svg><use href="#i-shield"/></svg>Tylko sprawdzona lista - nic poza nią</span>
+                <span><svg><use href="#i-check"/></svg>No root</span>
+                <span><svg><use href="#i-undo"/></svg>Restore any package with one click</span>
+                <span><svg><use href="#i-shield"/></svg>Only a verified list - nothing else</span>
               </div>
-              <a class="btn btn-ghost btn-sm magnetic" href="https://github.com/Natlecik/windowscleaner/releases/tag/v1.0.3"><svg><use href="#i-download"/></svg><span>Pobierz 1.0.3</span></a>
+              <a class="btn btn-ghost btn-sm magnetic" href="https://github.com/Natlecik/windowscleaner/releases/tag/v1.0.3"><svg><use href="#i-download"/></svg><span>Download 1.0.3</span></a>
             </div>
             <div class="phone-demo" aria-hidden="true">
               <div class="phone">
@@ -371,7 +401,7 @@
                 <div class="ad a2"><b>AD</b><span></span></div>
                 <div class="app-row"><i></i><i></i><i></i><i></i></div>
                 <div class="ad a3"><b>AD</b><span></span></div>
-                <div class="phone-ok"><svg><use href="#i-check"/></svg>Bez reklam</div>
+                <div class="phone-ok"><svg><use href="#i-check"/></svg>No ads</div>
               </div>
               <div class="usb" ><span></span></div>
             </div>
@@ -382,12 +412,12 @@
           <span class="rel-dot" aria-hidden="true"></span>
           <div class="rel-meta">
             <span class="rel-ver">1.0.2</span>
-            <time datetime="2026-12-03">3 grudnia 2026</time>
+            <time datetime="2026-12-03">December 3, 2026</time>
           </div>
           <div class="rel-body">
             <div class="rel-copy">
-              <h3>Automatyczne aktualizacje</h3>
-              <p>Aplikacja sama sprawdza, czy jest nowa wersja, i pokazuje powiadomienie z linkiem do pobrania. Możesz też pominąć wybraną wersję.</p>
+              <h3>Automatic update notifications</h3>
+              <p>The app checks for new versions by itself and shows a notification with a download link. You can also skip a version.</p>
             </div>
           </div>
         </article>
@@ -396,12 +426,12 @@
           <span class="rel-dot" aria-hidden="true"></span>
           <div class="rel-meta">
             <span class="rel-ver">1.0.0</span>
-            <time datetime="2026-12-03">3 grudnia 2026</time>
+            <time datetime="2026-12-03">December 3, 2026</time>
           </div>
           <div class="rel-body">
             <div class="rel-copy">
-              <h3>Premiera windowscleaner</h3>
-              <p>Czyszczenie dysku, prywatność, wydajność, usługi, autostart i aplikacje - przycisk po przycisku, z kopią zapasową każdej zmiany.</p>
+              <h3>windowscleaner launch</h3>
+              <p>Disk cleanup, privacy, performance, services, startup and apps - button by button, with a backup of every change.</p>
             </div>
           </div>
         </article>
@@ -409,37 +439,37 @@
       </div>
     </section>
 
-    <!-- ═══ Cena ═══ -->
-    <section class="section" id="cena">
+    <!-- ═══ Pricing ═══ -->
+    <section class="section" id="pricing">
       <div class="section-head">
-        <p class="eyebrow scramble">CENA</p>
-        <h2 class="reveal">Prosto. <span class="grad-text">Bez subskrypcji.</span></h2>
+        <p class="eyebrow scramble">PRICING</p>
+        <h2 class="reveal">Simple. <span class="grad-text">No subscription.</span></h2>
       </div>
       <div class="pricing">
         <div class="price-card reveal tilt" data-tilt="5">
           <div class="price-border" aria-hidden="true"></div>
           <div class="price-inner">
-            <span class="badge">Klucz na 7 dni</span>
-            <div class="price-big"><b class="price">8 zł</b><span>/ 7 dni</span></div>
-            <p class="muted">Jednorazowa płatność. Nic się samo nie odnawia.</p>
+            <span class="badge">7-day key</span>
+            <div class="price-big"><b class="price">8 PLN</b><span>/ 7 days</span></div>
+            <p class="muted">One-time payment (about $2). Nothing renews automatically.</p>
             <ul>
-              <li><svg><use href="#i-check"/></svg>Wszystkie moduły i funkcje</li>
-              <li><svg><use href="#i-check"/></svg>Kopia zapasowa każdej zmiany</li>
-              <li><svg><use href="#i-check"/></svg>„Cofnij” działa zawsze - także po wygaśnięciu klucza</li>
-              <li><svg><use href="#i-check"/></svg>Klucz przeniesiesz na inny komputer</li>
-              <li><svg><use href="#i-check"/></svg>Instalator do pobrania po zakupie</li>
+              <li><svg><use href="#i-check"/></svg>All modules and features</li>
+              <li><svg><use href="#i-check"/></svg>A backup of every change</li>
+              <li><svg><use href="#i-check"/></svg>"Undo" always works - even after the key expires</li>
+              <li><svg><use href="#i-check"/></svg>Move the key to another computer</li>
+              <li><svg><use href="#i-check"/></svg>Installer download after purchase</li>
             </ul>
             <a class="btn btn-glow btn-lg magnetic buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL" data-confetti>
-              <svg><use href="#i-key"/></svg><span>Kup klucz</span><svg><use href="#i-arrow"/></svg>
+              <svg><use href="#i-key"/></svg><span>Buy a key</span><svg><use href="#i-arrow"/></svg>
             </a>
-            <p class="pay">Karta · Apple Pay · Google Pay - płatność obsługuje <b>Polar</b></p>
+            <p class="pay">Card · Apple Pay · Google Pay - payments handled by <b>Polar</b></p>
           </div>
         </div>
         <div class="free reveal">
-          <h3>Najpierw zobacz za darmo</h3>
-          <p>Bez klucza aplikacja działa w <b>trybie podglądu</b>: przejrzysz wszystkie opcje i zobaczysz dokładnie, co zostałoby zmienione.</p>
-          <a class="btn btn-ghost magnetic" href="https://github.com/Natlecik/windowscleaner/releases/latest"><svg><use href="#i-download"/></svg><span>Pobierz wersję próbną</span></a>
-          <p class="muted small">Windows 10 22H2 lub Windows 11 23H2-25H2 (64-bit). Wymaga uprawnień administratora.</p>
+          <h3>See it for free first</h3>
+          <p>Without a key the app runs in <b>preview mode</b>: browse every option and see exactly what would be changed.</p>
+          <a class="btn btn-ghost magnetic" href="https://github.com/Natlecik/windowscleaner/releases/latest"><svg><use href="#i-download"/></svg><span>Download the free preview</span></a>
+          <p class="muted small">Windows 10 22H2 or Windows 11 23H2-25H2 (64-bit). Requires administrator rights.</p>
         </div>
       </div>
     </section>
@@ -448,28 +478,28 @@
     <section class="section" id="faq">
       <div class="section-head">
         <p class="eyebrow scramble">FAQ</p>
-        <h2 class="reveal">Pytania</h2>
+        <h2 class="reveal">Questions</h2>
       </div>
       <div class="faq">
-        <details class="reveal"><summary>Czy to bezpieczne dla mojego komputera?</summary><div><p>Aplikacja zmienia wyłącznie ustawienia obsługiwane przez Windows. Przed pierwszą zmianą proponuje punkt przywracania, a przed każdą zmianą zapisuje kopię, więc „Cofnij” przywraca dokładnie poprzedni stan. Opcje oznaczone na żółto i czerwono wymagają potwierdzenia.</p></div></details>
-        <details class="reveal"><summary>Co się stanie po 7 dniach?</summary><div><p>Aplikacja wraca do trybu podglądu. Zmiany, które już zastosowałeś, zostają - i nadal możesz je cofnąć. Kopie zapasowe i przywracanie działają zawsze, bez licencji.</p></div></details>
-        <details class="reveal"><summary>Gdzie znajdę klucz po zakupie?</summary><div><p>Po płatności dostaniesz e-mail z linkiem do portalu klienta. Tam jest klucz i instalator. W aplikacji wejdź w <b>Ustawienia → Licencja</b>, wklej klucz i kliknij <b>Aktywuj</b>.</p></div></details>
-        <details class="reveal"><summary>Na ilu komputerach działa klucz?</summary><div><p>Na jednym komputerze naraz. Zmieniasz komputer? Kliknij „Zwolnij na tym komputerze” i aktywuj klucz na nowym.</p></div></details>
-        <details class="reveal"><summary>Windows pokazuje ostrzeżenie „Windows ochronił Twój komputer”</summary><div><p>To SmartScreen - pojawia się przy nowych programach, które nie mają jeszcze płatnego podpisu cyfrowego. Kliknij „Więcej informacji” → „Uruchom mimo to”. Instalator pobieraj wyłącznie z tej strony lub z portalu klienta po zakupie.</p></div></details>
-        <details class="reveal"><summary>Czy aplikacja zbiera moje dane?</summary><div><p>Nie. Nie ma telemetrii ani reklam. Łączy się tylko, żeby sprawdzić licencję (klucz i anonimowy identyfikator komputera, np. PC-3F9A…) i czy na GitHubie jest nowa wersja (zwykłe zapytanie, bez danych - można to wyłączyć), oraz przy funkcjach, które sam uruchomisz, np. aktualizacjach przez winget.</p></div></details>
-        <details class="reveal"><summary>Czy „przyspieszy mi gry o 50%”?</summary><div><p>Nie obiecujemy wymyślonych procentów. Aplikacja wyłącza zbędne rzeczy i porządkuje system - efekt zależy od komputera. Na stronie Przegląd zobaczysz pomiary przed i po: wolne miejsce, programy w autostarcie, działające usługi i czas rozruchu.</p></div></details>
-        <details class="reveal"><summary>Zwroty i faktury</summary><div><p>Sprzedawcą (merchant of record) jest Polar Software, Inc. - obsługuje płatność, podatki i potwierdzenie zakupu. W sprawie zwrotu napisz do nas na adres poniżej.</p></div></details>
+        <details class="reveal"><summary>Is it safe for my computer?</summary><div><p>The app only changes settings supported by Windows. Before the first change it offers a restore point, and before every change it saves a backup, so "Undo" restores exactly the previous state. Options marked yellow and red require confirmation.</p></div></details>
+        <details class="reveal"><summary>What happens after 7 days?</summary><div><p>The app goes back to preview mode. The changes you already applied stay - and you can still undo them. Backups and restoring always work, without a license.</p></div></details>
+        <details class="reveal"><summary>Where do I find my key after buying?</summary><div><p>After payment you get an email with a link to the customer portal. Your key and the installer are there. In the app go to <b>Settings → License</b>, paste the key and click <b>Activate</b>.</p></div></details>
+        <details class="reveal"><summary>On how many computers does a key work?</summary><div><p>On one computer at a time. Switching computers? Click "Release on this computer" and activate the key on the new one.</p></div></details>
+        <details class="reveal"><summary>Windows shows "Windows protected your PC"</summary><div><p>That is SmartScreen - it appears for new programs that do not have a paid digital signature yet. Click "More info" → "Run anyway". Only download the installer from this website or from the customer portal after purchase.</p></div></details>
+        <details class="reveal"><summary>Does the app collect my data?</summary><div><p>No. There is no telemetry and no ads. It only connects to check your license (the key and an anonymous computer ID, e.g. PC-3F9A…), to check GitHub for a new version (a plain request with no data - you can turn it off), and for features you start yourself, e.g. updates through winget.</p></div></details>
+        <details class="reveal"><summary>Will it "make my games 50% faster"?</summary><div><p>We do not promise made-up percentages. The app turns off unnecessary things and tidies up the system - the effect depends on your computer. The Overview page shows before/after measurements: free space, startup programs, running services and boot time.</p></div></details>
+        <details class="reveal"><summary>Refunds and invoices</summary><div><p>The seller (merchant of record) is Polar Software, Inc. - it handles payment, taxes and the purchase confirmation. For a refund, write to us at the address below.</p></div></details>
       </div>
     </section>
 
     <!-- ═══ CTA ═══ -->
     <section class="final" id="final">
       <div class="final-glow" aria-hidden="true"></div>
-      <h2 class="final-title" data-split><span class="line">Gotowy na czystszy</span><span class="line"><span class="shimmer">Windows?</span></span></h2>
+      <h2 class="final-title" data-split><span class="line">Ready for a cleaner</span><span class="line"><span class="shimmer">Windows?</span></span></h2>
       <a class="btn btn-glow btn-xl magnetic buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL" data-confetti>
-        <span>Kup klucz - <b class="price">8 zł</b></span><svg><use href="#i-arrow"/></svg>
+        <span>Buy a key - <b class="price">8 PLN</b></span><svg><use href="#i-arrow"/></svg>
       </a>
-      <p class="muted">Każdą zmianę cofniesz jednym kliknięciem.</p>
+      <p class="muted">Undo any change with one click.</p>
     </section>
   </main>
 
@@ -478,13 +508,13 @@
       <a class="brand" href="#top"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
       <a class="mail" href="mailto:windowscleanersupport@gmail.com"><svg><use href="#i-mail"/></svg>windowscleanersupport@gmail.com</a>
     </div>
-    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
-    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
   </footer>
 
-  <button class="to-top" id="toTop" aria-label="Wróć na górę"><svg><use href="#i-arrow"/></svg></button>
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg><use href="#i-arrow"/></svg></button>
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="js/main.js?v=1.0.3" defer></script>
+  <script src="js/main.js?v=1.1.0" defer></script>
 </body>
 </html>

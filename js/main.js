@@ -211,15 +211,31 @@
     cpu.shift(); cpu.push(next); drawSpark(); cpuNum.textContent = Math.round(next);
   }, 700);
 
+  /* ───────────── Teksty: angielski (domyślny) albo polski (<html lang="pl">) ───────────── */
+  const PL = document.documentElement.lang === "pl";
+  const T = PL ? {
+    t1: "# podgląd - nic nie jest uruchamiane", t2: "# każda zmiana: kopia → zastosowanie → dziennik",
+    a: [["Kopia zapasowa: SubscribedContent-338388Enabled = 1", "info"], ["Ustawiono SubscribedContent-338388Enabled = 0", ""], ["Ustawiono SilentInstalledAppsEnabled = 0", ""], ["Gotowe - 3 zmiany, kopia w backups\\", "ok"]],
+    r: [["Cofanie z kopii zapasowej…", "info"], ["Przywrócono SubscribedContent-338388Enabled = 1", ""], ["Przywrócono SilentInstalledAppsEnabled = 1", ""], ["Stan sprzed zmiany przywrócony", "ok"]],
+    applied: "Zastosowano", notApplied: "Nie zastosowano", doneToast: "Gotowe! Zmiana zastosowana ✓", undoToast: "Cofnięto - wszystko jak było ↺",
+    pay: "Przechodzę do bezpiecznej płatności…", turbo: "Tryb turbo aktywowany 🚀 (tylko na tej stronie)", locale: "pl-PL",
+  } : {
+    t1: "# preview - nothing is executed", t2: "# every change: backup → apply → log",
+    a: [["Backup: SubscribedContent-338388Enabled = 1", "info"], ["Set SubscribedContent-338388Enabled = 0", ""], ["Set SilentInstalledAppsEnabled = 0", ""], ["Done - 3 changes, backup in backups\\", "ok"]],
+    r: [["Restoring from backup…", "info"], ["Restored SubscribedContent-338388Enabled = 1", ""], ["Restored SilentInstalledAppsEnabled = 1", ""], ["State from before the change restored", "ok"]],
+    applied: "Applied", notApplied: "Not applied", doneToast: "Done! Change applied ✓", undoToast: "Undone - everything is back as it was ↺",
+    pay: "Going to secure checkout…", turbo: "Turbo mode activated 🚀 (this page only)", locale: "en-GB",
+  };
+
   /* ───────────── Terminal z podglądem komend ───────────── */
   const term = $("#termText");
   const script = [
-    ["# podgląd - nic nie jest uruchamiane", "c"],
+    [T.t1, "c"],
     ["sfc /scannow", ""],
     ["DISM /Online /Cleanup-Image /ScanHealth", ""],
     ["Optimize-Volume -DriveLetter C -ReTrim", ""],
     ["ipconfig /flushdns", ""],
-    ["# każda zmiana: kopia → zastosowanie → dziennik", "c"],
+    [T.t2, "c"],
   ];
   let li = 0, ci = 0, lines = [];
   function typeTerm() {
@@ -238,24 +254,22 @@
   const dApply = $("#demoApply"), dRevert = $("#demoRevert"), dLog = $("#demoLog"), dState = $("#demoState"), dBackup = $("#demoBackup"), dCard = $("#demoCard");
   const ringFg = $("#ringFg"), ringText = $("#ringText"), C = 2 * Math.PI * 52;
   ringFg.style.strokeDasharray = C; ringFg.style.strokeDashoffset = C;
-  const now = () => new Date().toLocaleTimeString("pl-PL", { hour12: false });
+  const now = () => new Date().toLocaleTimeString(T.locale, { hour12: false });
   const log = (text, cls = "") => { const s = document.createElement("span"); s.className = "ln"; s.innerHTML = `<span class="t">${now()}</span><span class="${cls}">${text}</span>`; dLog.appendChild(s); };
   const setRing = n => { ringFg.style.strokeDashoffset = C * (1 - n / 4); ringText.textContent = `${n}/4`; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   async function runDemo(apply) {
     dApply.disabled = dRevert.disabled = true;
     dLog.innerHTML = "";
-    const steps = apply
-      ? [["Kopia zapasowa: SubscribedContent-338388Enabled = 1", "info"], ["Ustawiono SubscribedContent-338388Enabled = 0", ""], ["Ustawiono SilentInstalledAppsEnabled = 0", ""], ["Gotowe - 3 zmiany, kopia w backups\\", "ok"]]
-      : [["Cofanie z kopii zapasowej…", "info"], ["Przywrócono SubscribedContent-338388Enabled = 1", ""], ["Przywrócono SilentInstalledAppsEnabled = 1", ""], ["Stan sprzed zmiany przywrócony", "ok"]];
+    const steps = apply ? T.a : T.r;
     for (let i = 0; i < steps.length; i++) { log(...steps[i]); setRing(apply ? i + 1 : 3 - i); await wait(420); }
     if (apply) {
-      dState.textContent = "Zastosowano"; dState.className = "tag ok pop"; dBackup.hidden = false; dBackup.classList.add("pop");
+      dState.textContent = T.applied; dState.className = "tag ok pop"; dBackup.hidden = false; dBackup.classList.add("pop");
       dCard.classList.add("applied"); dRevert.disabled = false;
-      const r = dApply.getBoundingClientRect(); burstAt(r.left + r.width / 2, r.top + r.height / 2, 90); toast("Gotowe! Zmiana zastosowana ✓");
+      const r = dApply.getBoundingClientRect(); burstAt(r.left + r.width / 2, r.top + r.height / 2, 90); toast(T.doneToast);
     } else {
-      dState.textContent = "Nie zastosowano"; dState.className = "tag pop"; dBackup.hidden = true; dCard.classList.remove("applied"); dApply.disabled = false; setRing(0);
-      toast("Cofnięto - wszystko jak było ↺");
+      dState.textContent = T.notApplied; dState.className = "tag pop"; dBackup.hidden = true; dCard.classList.remove("applied"); dApply.disabled = false; setRing(0);
+      toast(T.undoToast);
     }
   }
   dApply.addEventListener("click", () => runDemo(true));
@@ -353,7 +367,7 @@
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || reduced) return;
     e.preventDefault();
     burstAt(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 110, 1.2);
-    toast("Przechodzę do bezpiecznej płatności…");
+    toast(T.pay);
     setTimeout(() => { location.href = a.href; }, 650);
   }));
 
@@ -362,6 +376,6 @@
   let kIdx = 0;
   addEventListener("keydown", e => {
     kIdx = e.key === konami[kIdx] ? kIdx + 1 : e.key === konami[0] ? 1 : 0;
-    if (kIdx === konami.length) { kIdx = 0; rain(); toast("Tryb turbo aktywowany 🚀 (tylko na tej stronie)"); }
+    if (kIdx === konami.length) { kIdx = 0; rain(); toast(T.turbo); }
   });
 })();
