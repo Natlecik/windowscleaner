@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://natlecik.github.io/windowscleaner/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/"/>
+  </url>
+  <url>
+    <loc>https://natlecik.github.io/windowscleaner/pl/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/"/>
+  </url>
+  <url>
+    <loc>https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-telemetrie-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html"/>
+  </url>
+  <url>
+    <loc>https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-telemetrie-windows-11.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-telemetrie-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html"/>
+  </url>
+  <url>
+    <loc>https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/przyspiesz-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html"/>
+  </url>
+  <url>
+    <loc>https://natlecik.github.io/windowscleaner/pl/poradniki/przyspiesz-windows-11.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/przyspiesz-windows-11.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html"/>
+  </url>
+</urlset>

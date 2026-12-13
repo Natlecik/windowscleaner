@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/">
   <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=1.1.1">
+  <link rel="stylesheet" href="css/style.css?v=1.2.0">
 </head>
 <body>
   <!-- ═══ Icons (SVG sprite) ═══ -->
@@ -60,6 +60,12 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ═══ Discount bar ═══ -->
+  <div class="promo-bar" id="promoBar">
+    <a href="#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
 
   <!-- ═══ Navigation ═══ -->
   <header class="nav" id="nav">
@@ -529,6 +535,7 @@
       <a class="brand" href="#top"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
       <a class="mail" href="mailto:windowscleanersupport@gmail.com"><svg><use href="#i-mail"/></svg>windowscleanersupport@gmail.com</a>
     </div>
+    <p class="footer-links"><b>Guides:</b> <a href="guides/disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="guides/speed-up-windows-11.html">How to speed up Windows 11</a></p>
     <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
     <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
   </footer>
@@ -537,5 +544,6 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="js/main.js?v=1.1.1" defer></script>
+  <script src="js/site.js?v=1.2.0" defer></script>
 </body>
 </html>

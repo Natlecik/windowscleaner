@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Disable Telemetry in Windows 11 (Step by Step, Reversible)</title>
+  <meta name="description" content="Turn off optional diagnostic data, the advertising ID, activity history and Start menu ads in Windows 11. Exact Settings paths, what each switch does and how to undo it.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-telemetrie-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html">
+  <meta property="og:title" content="How to Disable Telemetry in Windows 11 (Step by Step, Reversible)">
+  <meta property="og:description" content="Turn off optional diagnostic data, the advertising ID, activity history and Start menu ads in Windows 11. Exact Settings paths, what each switch does and how to undo it.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/privacy.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - home page">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#features">Features</a>
+      <a href="../#safety">Safety</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guides/disable-telemetry-windows-11.html" class="active">Guides</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../pl/poradniki/wylacz-telemetrie-windows-11.html" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="eyebrow">PRIVACY GUIDE</p>
+      <h1>How to disable telemetry in <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">Windows 11 sends diagnostic data to Microsoft, shows "suggestions" in the Start menu and builds an advertising profile tied to your device. You cannot switch all of it off on Home or Pro, but you can cut it down to the minimum in about ten minutes, using only switches that Windows itself provides. Here is every step, what it does, and how to undo it.</p>
+      <nav class="toc"><b>On this page</b><a href="#before">Before you start</a> · <a href="#diagnostics">Diagnostic data</a> · <a href="#general">Advertising ID</a> · <a href="#activity">Activity history</a> · <a href="#ads">Tips and ads</a> · <a href="#policy">Group Policy</a> · <a href="#avoid">What not to do</a> · <a href="#revert">Undo</a> · <a href="#one-click">One click</a></nav>
+
+      <h2 id="before">Before you start</h2>
+      <p>Everything below uses official Windows settings, so nothing here can break your system. Still, it is good practice to create a restore point first: open Start, type <b>Create a restore point</b>, select your system drive, click <b>Configure</b> if protection is off, then <b>Create</b>. It takes a minute and gives you a way back for any change.</p>
+      <div class="note"><p><b>What "telemetry" means.</b> Windows collects two kinds of diagnostic data. <b>Required</b> data (device type, Windows version, crash and update reliability info) is always sent on Home and Pro. <b>Optional</b> data adds details about the apps you use, websites in Edge and more detailed error reports. Optional data is what you can turn off.</p></div>
+
+      <h2 id="diagnostics">1. Turn off optional diagnostic data</h2>
+      <span class="path">Settings &gt; Privacy &amp; security &gt; Diagnostics &amp; feedback</span>
+      <ol>
+        <li>Expand <b>Diagnostic data</b> and turn off <b>Send optional diagnostic data</b>. Windows now sends only the required minimum.</li>
+        <li>Expand <b>Improve inking and typing</b> and turn it off. This stops sending samples of what you type and write with a pen.</li>
+        <li>Expand <b>Tailored experiences</b> and turn it off. Microsoft will no longer use your diagnostic data to show you personalized tips, ads and recommendations.</li>
+        <li>Under <b>Delete diagnostic data</b>, click <b>Delete</b> to remove what was already collected from this device.</li>
+        <li>Set <b>Feedback frequency</b> to <b>Never</b>, so Windows stops asking you for ratings.</li>
+      </ol>
+
+      <h2 id="general">2. Disable the advertising ID and tracking in General</h2>
+      <span class="path">Settings &gt; Privacy &amp; security &gt; General</span>
+      <p>There are four switches here. Turn all of them off:</p>
+      <ul>
+        <li><b>Let apps show me personalized ads by using my advertising ID</b>. The advertising ID is a unique number that apps can read to build an ad profile. Turning it off resets the ID, so you still see ads in some apps, but they are no longer tied to you.</li>
+        <li><b>Let websites show me locally relevant content by accessing my language list</b>. A small one, but it removes another fingerprinting signal.</li>
+        <li><b>Let Windows improve Start and search results by tracking app launches</b>. With this off, the "Most used" list in Start disappears. That is the only visible difference.</li>
+        <li><b>Show me suggested content in the Settings app</b>. Removes promotions inside Settings.</li>
+      </ul>
+
+      <h2 id="activity">3. Stop activity history and cloud search</h2>
+      <span class="path">Settings &gt; Privacy &amp; security &gt; Activity history</span>
+      <p>Turn off <b>Store my activity history on this device</b> and click <b>Clear history</b>. Activity history records the apps, files and sites you open.</p>
+      <span class="path">Settings &gt; Privacy &amp; security &gt; Search permissions</span>
+      <p>Turn off <b>Microsoft account</b> and <b>Work or School account</b> under <b>Cloud content search</b>, and turn off <b>Search history on this device</b>. Under <b>More settings</b>, turn off <b>Show search highlights</b> to remove the trending topics and images from the search box. Local file search keeps working normally.</p>
+
+      <h2 id="ads">4. Remove tips and ads from Start, the lock screen and notifications</h2>
+      <ul>
+        <li><b>Settings &gt; Personalization &gt; Start</b>: turn off <b>Show recommendations for tips, shortcuts, new apps, and more</b>.</li>
+        <li><b>Settings &gt; Personalization &gt; Lock screen</b>: if you use <b>Windows spotlight</b> or a picture, turn off <b>Get fun facts, tips, tricks, and more on your lock screen</b>.</li>
+        <li><b>Settings &gt; System &gt; Notifications &gt; Additional settings</b>: uncheck <b>Show the Windows welcome experience</b>, <b>Suggest ways to get the most out of Windows</b> and <b>Get tips and suggestions when using Windows</b>.</li>
+      </ul>
+      <p>These are not telemetry in the strict sense, but they are driven by the same profile and they are the part most people actually notice.</p>
+
+      <h2 id="policy">5. Group Policy (Windows 11 Pro only)</h2>
+      <p>On Pro you can lock the diagnostic level with a policy, so a future update cannot quietly switch it back. Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>gpedit.msc</code> and go to:</p>
+      <span class="path">Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; Data Collection and Preview Builds &gt; Allow Diagnostic Data</span>
+      <p>Set it to <b>Enabled</b> and choose <b>Send required diagnostic data</b>. You may see an option called "Diagnostic data off", but on Home and Pro Windows treats it as "required" anyway; only Enterprise and Education editions can go lower. The Home edition has no Group Policy editor; the Settings switches above are the supported way there.</p>
+
+      <h2 id="avoid">What not to do</h2>
+      <ul>
+        <li><b>Do not paste random "debloat" scripts</b> from forums. Many of them remove the Microsoft Store, break Windows Update or disable Defender, and they rarely include a way back.</li>
+        <li><b>Do not block Microsoft servers in the hosts file.</b> Long blocklists also hit update and activation servers, and the problems often show up weeks later.</li>
+        <li><b>Do not disable Windows Security or the firewall</b> "for privacy". They do not send your personal data, and turning them off makes you less private, not more.</li>
+      </ul>
+
+      <h2 id="revert">How to undo everything</h2>
+      <p>Every change above is a normal switch. To go back, open the same page in Settings and turn the switch back on. For Group Policy, set <b>Allow Diagnostic Data</b> to <b>Not Configured</b>. If anything feels off, use the restore point from the start: type <b>Create a restore point</b> in Start, click <b>System Restore</b> and pick it.</p>
+
+      <h2 id="one-click">Do it in one click with windowscleaner</h2>
+      <p>Going through five Settings pages on every PC gets old fast. windowscleaner has a <b>Privacy</b> module that covers the steps above on one screen: telemetry down to the minimum, the advertising ID, tips and ads in Start, Bing results in search, widgets and Recall. Each option shows its risk level and exactly what it changes, and before every change the app saves a backup, so <b>Undo</b> restores the previous state with one click, even after a restart and even after your key expires.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">30-day key · code WINDOWS = 20% off</span>
+          <div class="price-big"><b class="price"><span class="approx">~</span>$2</b><span>/ 30 days</span></div>
+          <p class="muted">8 PLN, charged in Polish złoty (your bank converts it). One-time payment, no subscription, nothing renews on its own. Enter the code <code>WINDOWS</code> at checkout to get 20% off.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Telemetry, advertising ID, tips and Start ads on one page</li><li><svg><use href="#i-check"/></svg>A backup before every change, one-click Undo</li><li><svg><use href="#i-check"/></svg>Restore point offered before the first change</li><li><svg><use href="#i-check"/></svg>Preview mode: see what would change without changing it</li><li><svg><use href="#i-check"/></svg>No ads and no telemetry in the app itself</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Buy a key with 20% off</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Not sure yet? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Download the free preview</u></a> and see every change before you pay.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Read next</h3>
+        <ul><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a></p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+  </footer>
+
+  <script src="../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

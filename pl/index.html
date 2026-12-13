@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/">
   <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../css/style.css?v=1.1.1">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
 </head>
 <body>
   <!-- ═══ Ikony (SVG sprite) ═══ -->
@@ -60,6 +60,12 @@
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ═══ Pasek z kodem rabatowym ═══ -->
+  <div class="promo-bar" id="promoBar">
+    <a href="#cena"><span>20% taniej z kodem <code>WINDOWS</code></span><span class="go">Zobacz cenę<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Ukryj pasek z rabatem"><svg><use href="#i-x"/></svg></button>
+  </div>
 
   <!-- ═══ Nawigacja ═══ -->
   <header class="nav" id="nav">
@@ -529,6 +535,7 @@
       <a class="brand" href="#top"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
       <a class="mail" href="mailto:windowscleanersupport@gmail.com"><svg><use href="#i-mail"/></svg>windowscleanersupport@gmail.com</a>
     </div>
+    <p class="footer-links"><b>Poradniki:</b> <a href="poradniki/wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="poradniki/przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a></p>
     <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
     <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
   </footer>
@@ -537,5 +544,6 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="../js/main.js?v=1.1.1" defer></script>
+  <script src="../js/site.js?v=1.2.0" defer></script>
 </body>
 </html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak przyspieszyć Windows 11 bezpiecznie (7 kroków, które działają)</title>
+  <meta name="description" content="Przyspiesz wolny komputer z Windows 11: autostart, tryb zasilania, efekty wizualne, aplikacje w tle, czyszczenie dysku i SFC/DISM. Dokładne ścieżki, uwagi o bezpieczeństwie i jak cofnąć każdy krok.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/pl/poradniki/przyspiesz-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/przyspiesz-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html">
+  <meta property="og:title" content="Jak przyspieszyć Windows 11 bezpiecznie (7 kroków, które działają)">
+  <meta property="og:description" content="Przyspiesz wolny komputer z Windows 11: autostart, tryb zasilania, efekty wizualne, aplikacje w tle, czyszczenie dysku i SFC/DISM. Dokładne ścieżki, uwagi o bezpieczeństwie i jak cofnąć każdy krok.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/pl/poradniki/przyspiesz-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/privacy.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#cena"><span>20% taniej z kodem <code>WINDOWS</code></span><span class="go">Zobacz cenę<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Ukryj pasek z rabatem"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - strona główna">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#funkcje">Funkcje</a>
+      <a href="../#bezpieczenstwo">Bezpieczeństwo</a>
+      <a href="../#cena">Cena</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../poradniki/wylacz-telemetrie-windows-11.html" class="active">Poradniki</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Kup klucz</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../../guides/speed-up-windows-11.html" hreflang="en" aria-label="English version"><span class="on">PL</span><span>EN</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Poradniki</p>
+      <p class="eyebrow">PORADNIK: WYDAJNOŚĆ</p>
+      <h1>Jak przyspieszyć <span class="grad-text">Windows 11</span> bezpiecznie</h1>
+      <p class="lead">Wolny komputer z Windows 11 zwykle nie jest "zużyty". Najczęściej to za dużo programów startujących z systemem, tryb zasilania, który hamuje procesor, prawie pełny dysk albo aplikacje pracujące w tle. Oto kroki, które naprawdę coś zmieniają, w kolejności, w jakiej warto je próbować, i tylko z ustawieniami, które daje Windows. Każdy z nich da się cofnąć.</p>
+      <nav class="toc"><b>W tym poradniku</b><a href="#zanim-zaczniesz">Zanim zaczniesz</a> · <a href="#autostart">Autostart</a> · <a href="#zasilanie">Tryb zasilania</a> · <a href="#efekty">Efekty wizualne</a> · <a href="#w-tle">Aplikacje w tle</a> · <a href="#dysk">Miejsce na dysku</a> · <a href="#kondycja">Kondycja dysku</a> · <a href="#drobiazgi">Drobiazgi</a> · <a href="#czego-unikac">Czego nie robić</a> · <a href="#cofanie">Cofanie</a> · <a href="#jednym-kliknieciem">Jednym kliknięciem</a></nav>
+
+      <h2 id="zanim-zaczniesz">Zanim zaczniesz</h2>
+      <p>Utwórz punkt przywracania jako zabezpieczenie: otwórz Start, wpisz <b>Utwórz punkt przywracania</b>, zaznacz dysk systemowy i kliknij <b>Utwórz</b>. Jeśli ochrona jest wyłączona, najpierw kliknij <b>Konfiguruj</b> i ją włącz. Zrestartuj też komputer, zanim cokolwiek zmierzysz; maszyna, która od dwóch tygodni tylko usypia, bywa wolna z powodów, które naprawia sam restart.</p>
+
+      <h2 id="autostart">1. Ogranicz aplikacje autostartu</h2>
+      <span class="path">Ustawienia &gt; Aplikacje &gt; Uruchamianie</span>
+      <p>Na większości komputerów to największa różnica. Każda aplikacja z tej listy startuje razem z Windows i siedzi w pamięci. Posortuj według <b>Wpływu</b> i wyłącz to, czego nie potrzebujesz od razu po zalogowaniu: komunikatory, launchery gier, programy do aktualizacji drukarek i aplikacje chmurowe, które i tak otwierasz ręcznie. Ta sama lista jest w <b>Menedżerze zadań</b> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>) na karcie <b>Aplikacje autostartu</b>.</p>
+      <div class="note"><p><b>Zostaw włączone:</b> antywirusa, jeśli używasz innego niż Zabezpieczenia Windows, sterowniki touchpada i dźwięku oraz aplikację synchronizującą folder w chmurze, na którym polegasz. Wyłączenie pozycji niczego nie odinstalowuje; możesz ją włączyć z powrotem w każdej chwili.</p></div>
+
+      <h2 id="zasilanie">2. Wybierz właściwy tryb zasilania</h2>
+      <span class="path">Ustawienia &gt; System &gt; Zasilanie i bateria &gt; Tryb zasilania</span>
+      <p>Na komputerze stacjonarnym wybierz <b>Najlepsza wydajność</b>. Procesor szybciej osiąga wyższe taktowanie, zamiast czekać na obciążenie. Na laptopie używaj <b>Najlepszej wydajności</b> tylko przy podłączonym zasilaczu: na baterii skraca czas pracy i częściej włącza wentylatory. <b>Zrównoważony</b> to rozsądny wybór, gdy pracujesz bez kabla.</p>
+
+      <h2 id="efekty">3. Ogranicz efekty wizualne</h2>
+      <span class="path">Ustawienia &gt; Ułatwienia dostępu &gt; Efekty wizualne</span>
+      <p>Wyłącz <b>Efekty przezroczystości</b> i <b>Efekty animacji</b>. Na starszej lub zintegrowanej grafice okna otwierają się i zamykają wyraźnie sprawniej. Jeśli chcesz więcej kontroli, naciśnij <kbd>Win</kbd> + <kbd>R</kbd>, wpisz <code>sysdm.cpl</code>, przejdź do <b>Zaawansowane &gt; Wydajność &gt; Ustawienia</b> i wybierz <b>Dopasuj dla uzyskania najlepszej wydajności</b>. Potem zaznacz z powrotem <b>Wygładź krawędzie czcionek ekranowych</b>, inaczej tekst będzie poszarpany.</p>
+
+      <h2 id="w-tle">4. Zatrzymaj aplikacje działające w tle</h2>
+      <span class="path">Ustawienia &gt; Aplikacje &gt; Zainstalowane aplikacje &gt; (aplikacja) &gt; Opcje zaawansowane</span>
+      <p>Dla aplikacji z Microsoft Store ustaw <b>Uprawnienia aplikacji w tle</b> na <b>Nigdy</b>, jeśli nie potrzebujesz od nich powiadomień, gdy są zamknięte. Dobrzy kandydaci: gry, wiadomości, pogoda i preinstalowane aplikacje, których nigdy nie otwierasz. Zostaw włączone dla poczty, kalendarza i komunikatorów, na których polegasz.</p>
+
+      <h2 id="dysk">5. Zwolnij miejsce na dysku</h2>
+      <span class="path">Ustawienia &gt; System &gt; Magazyn</span>
+      <p>Gdy dysk systemowy jest prawie pełny, Windows nie ma miejsca na aktualizacje, plik stronicowania i pliki tymczasowe, i wszystko zwalnia. Otwórz <b>Pliki tymczasowe</b>, przejrzyj listę i usuń to, czego nie potrzebujesz. Największe pozycje to często <b>Oczyszczanie usługi Windows Update</b>, <b>Pliki optymalizacji dostarczania</b> i <b>Kosz</b>. Uważaj na <b>Pobrane</b>: ta opcja kasuje Twoje własne pliki z tego folderu. Potem włącz <b>Czujnik pamięci</b>, żeby Windows sam sprzątał pliki tymczasowe, i sprawdź <b>Zalecenia dotyczące oczyszczania</b> pod kątem dużych plików i nieużywanych aplikacji.</p>
+
+      <h2 id="kondycja">6. Dbaj o kondycję dysku</h2>
+      <p>Otwórz Start, wpisz <b>Defragmentuj i optymalizuj dyski</b> i upewnij się, że zaplanowana optymalizacja jest włączona. Na dysku SSD Windows zamiast defragmentacji wykonuje TRIM, co utrzymuje szybkość zapisu. Żeby naprawić uszkodzone pliki systemowe, otwórz <b>Terminal (Administrator)</b> i uruchom:</p>
+      <span class="path">sfc /scannow<br>DISM /Online /Cleanup-Image /RestoreHealth</span>
+      <p>Oba polecenia tylko sprawdzają i naprawiają pliki samego Windows. Trwają od 10 do 30 minut; pozwól im skończyć.</p>
+
+      <h2 id="drobiazgi">7. Drobniejsze rzeczy, które też pomagają</h2>
+      <ul>
+        <li><b>Ustawienia &gt; Windows Update &gt; Opcje zaawansowane &gt; Optymalizacja dostarczania</b>: wyłącz <b>Zezwalaj na pobieranie z innych komputerów</b>, żeby Twój komputer nie wysyłał aktualizacji innym przez internet.</li>
+        <li><b>Ustawienia &gt; Granie &gt; Tryb gry</b>: zostaw włączony. Daje grze priorytet i wstrzymuje instalowanie aktualizacji, gdy grasz.</li>
+        <li><b>Instaluj aktualizacje i sterowniki</b>: sterowniki grafiki i chipsetu od producenta komputera lub karty graficznej często usuwają przycięcia i szybkie rozładowywanie baterii.</li>
+        <li><b>Odinstaluj to, czego nie używasz</b> w <b>Ustawienia &gt; Aplikacje &gt; Zainstalowane aplikacje</b>, w tym próbne wersje antywirusów dołączone do komputera.</li>
+      </ul>
+
+      <h2 id="czego-unikac">Czego nie robić</h2>
+      <ul>
+        <li><b>"Czyściki rejestru" i "zwalniacze RAM"</b> nie przyspieszają Windows. Wolna pamięć to zmarnowana pamięć; Windows celowo używa jej jako pamięci podręcznej.</li>
+        <li><b>Nie wyłączaj pliku stronicowania</b>, nawet przy dużej ilości RAM. Niektóre programy bez niego się wysypują, a zysku nie ma.</li>
+        <li><b>Nie wyłączaj Windows Update ani Zabezpieczeń Windows</b>, żeby "oszczędzać zasoby". Zysk szybkości jest znikomy, a ryzyko prawdziwe.</li>
+      </ul>
+
+      <h2 id="cofanie">Jak to cofnąć</h2>
+      <p>Każdy krok to zwykły przełącznik: otwórz tę samą stronę i przełącz go z powrotem. Pozycje autostartu włączysz ponownie w Ustawieniach albo w Menedżerze zadań, tryb zasilania to jedna lista rozwijana, a efekty wizualne wrócą po wybraniu <b>Pozwól systemowi Windows wybrać najlepsze ustawienia</b> w <code>sysdm.cpl</code>. Gdyby coś poszło nie tak, użyj punktu przywracania: wpisz w menu Start <b>Utwórz punkt przywracania</b> i kliknij <b>Przywracanie systemu</b>.</p>
+
+      <h2 id="jednym-kliknieciem">Zrób to jednym kliknięciem w windowscleaner</h2>
+      <p>windowscleaner zbiera te kroki w jednej aplikacji: <b>Autostart</b> używa tego samego przełącznika co Menedżer zadań, <b>Wydajność</b> obsługuje tryby zasilania, efekty wizualne i aplikacje w tle oraz wie, czy masz laptopa, <b>Czyszczenie</b> najpierw skanuje i pokazuje, ile miejsca zwolni każda kategoria, a <b>Narzędzia systemowe</b> uruchamiają SFC, DISM i TRIM z podglądem każdego polecenia. Przed każdą zmianą aplikacja zapisuje kopię zapasową, więc <b>Cofnij</b> przywraca poprzedni stan jednym kliknięciem, także po restarcie.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">Klucz na 30 dni · kod WINDOWS = 20% taniej</span>
+          <div class="price-big"><b class="price">8 zł</b><span>/ 30 dni</span></div>
+          <p class="muted">Jednorazowa płatność, bez subskrypcji, nic nie odnawia się samo. Wpisz kod <code>WINDOWS</code> przy płatności, a zapłacisz 20% mniej (6,40 zł).</p>
+          <ul><li><svg><use href="#i-check"/></svg>Autostart, zasilanie, efekty wizualne i aplikacje w tle w jednym miejscu</li><li><svg><use href="#i-check"/></svg>Czyszczenie w dwóch krokach: najpierw skan, usuwasz tylko to, co wybierzesz</li><li><svg><use href="#i-check"/></svg>SFC, DISM i TRIM z podglądem poleceń</li><li><svg><use href="#i-check"/></svg>Zna laptopy: ostrzega przed opcjami, które drenują baterię</li><li><svg><use href="#i-check"/></svg>Kopia zapasowa przed każdą zmianą, cofanie jednym kliknięciem</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Kup klucz 20% taniej</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Jeszcze się wahasz? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Pobierz darmowy podgląd</u></a> i zobacz każdą zmianę, zanim zapłacisz.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Przeczytaj też</h3>
+        <ul><li><a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a></li><li><a href="../">windowscleaner: bezpieczna optymalizacja Windows</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Poradniki:</b> <a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a></p>
+    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+  </footer>
+
+  <script src="../../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

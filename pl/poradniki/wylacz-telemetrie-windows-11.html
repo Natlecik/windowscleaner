@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak wyłączyć telemetrię w Windows 11 (krok po kroku, z cofaniem)</title>
+  <meta name="description" content="Wyłącz opcjonalne dane diagnostyczne, identyfikator reklamowy, historię działań i reklamy w menu Start w Windows 11. Dokładne ścieżki w Ustawieniach, co robi każdy przełącznik i jak to cofnąć.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-telemetrie-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-telemetrie-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/disable-telemetry-windows-11.html">
+  <meta property="og:title" content="Jak wyłączyć telemetrię w Windows 11 (krok po kroku, z cofaniem)">
+  <meta property="og:description" content="Wyłącz opcjonalne dane diagnostyczne, identyfikator reklamowy, historię działań i reklamy w menu Start w Windows 11. Dokładne ścieżki w Ustawieniach, co robi każdy przełącznik i jak to cofnąć.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-telemetrie-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/privacy.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#cena"><span>20% taniej z kodem <code>WINDOWS</code></span><span class="go">Zobacz cenę<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Ukryj pasek z rabatem"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - strona główna">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#funkcje">Funkcje</a>
+      <a href="../#bezpieczenstwo">Bezpieczeństwo</a>
+      <a href="../#cena">Cena</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../poradniki/wylacz-telemetrie-windows-11.html" class="active">Poradniki</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Kup klucz</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../../guides/disable-telemetry-windows-11.html" hreflang="en" aria-label="English version"><span class="on">PL</span><span>EN</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Poradniki</p>
+      <p class="eyebrow">PORADNIK: PRYWATNOŚĆ</p>
+      <h1>Jak wyłączyć telemetrię w <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">Windows 11 wysyła do Microsoftu dane diagnostyczne, pokazuje "sugestie" w menu Start i buduje profil reklamowy powiązany z Twoim urządzeniem. W wersji Home i Pro nie da się wyłączyć wszystkiego, ale w około dziesięć minut ograniczysz to do minimum, korzystając wyłącznie z przełączników, które daje sam Windows. Oto każdy krok, co robi i jak go cofnąć.</p>
+      <nav class="toc"><b>W tym poradniku</b><a href="#zanim-zaczniesz">Zanim zaczniesz</a> · <a href="#diagnostyka">Dane diagnostyczne</a> · <a href="#ogolne">Identyfikator reklamowy</a> · <a href="#historia">Historia działań</a> · <a href="#reklamy">Porady i reklamy</a> · <a href="#zasady">Zasady grupy</a> · <a href="#czego-unikac">Czego nie robić</a> · <a href="#cofanie">Cofanie</a> · <a href="#jednym-kliknieciem">Jednym kliknięciem</a></nav>
+
+      <h2 id="zanim-zaczniesz">Zanim zaczniesz</h2>
+      <p>Wszystko poniżej to oficjalne ustawienia Windows, więc nic tu nie zepsuje systemu. Mimo to dobrze jest najpierw utworzyć punkt przywracania: otwórz Start, wpisz <b>Utwórz punkt przywracania</b>, zaznacz dysk systemowy, kliknij <b>Konfiguruj</b>, jeśli ochrona jest wyłączona, a potem <b>Utwórz</b>. Zajmie to minutę i da Ci drogę powrotu przy każdej zmianie.</p>
+      <div class="note"><p><b>Czym jest "telemetria".</b> Windows zbiera dwa rodzaje danych diagnostycznych. <b>Wymagane</b> (typ urządzenia, wersja Windows, informacje o awariach i niezawodności aktualizacji) są w wersji Home i Pro wysyłane zawsze. <b>Opcjonalne</b> dodają szczegóły o używanych aplikacjach, stronach w Edge i dokładniejsze raporty błędów. Właśnie dane opcjonalne możesz wyłączyć.</p></div>
+
+      <h2 id="diagnostyka">1. Wyłącz opcjonalne dane diagnostyczne</h2>
+      <span class="path">Ustawienia &gt; Prywatność i zabezpieczenia &gt; Diagnostyka i opinie</span>
+      <ol>
+        <li>Rozwiń <b>Dane diagnostyczne</b> i wyłącz <b>Wysyłaj opcjonalne dane diagnostyczne</b>. Windows wysyła wtedy tylko wymagane minimum.</li>
+        <li>Rozwiń <b>Ulepszanie pisma odręcznego i pisania</b> i wyłącz tę opcję. Przestają być wysyłane próbki tego, co piszesz na klawiaturze i piórem.</li>
+        <li>Rozwiń <b>Dostosowane środowiska</b> i wyłącz. Microsoft nie będzie już używał Twoich danych diagnostycznych do personalizowania porad, reklam i rekomendacji.</li>
+        <li>W sekcji <b>Usuń dane diagnostyczne</b> kliknij <b>Usuń</b>, aby skasować to, co już zebrano z tego urządzenia.</li>
+        <li>Ustaw <b>Częstotliwość opinii</b> na <b>Nigdy</b>, żeby Windows przestał prosić o oceny.</li>
+      </ol>
+
+      <h2 id="ogolne">2. Wyłącz identyfikator reklamowy i śledzenie w sekcji Ogólne</h2>
+      <span class="path">Ustawienia &gt; Prywatność i zabezpieczenia &gt; Ogólne</span>
+      <p>Są tu cztery przełączniki. Wyłącz wszystkie:</p>
+      <ul>
+        <li><b>Pozwalaj aplikacjom wyświetlać spersonalizowane reklamy przy użyciu mojego identyfikatora treści reklamowych</b>. Identyfikator reklamowy to unikalny numer, który aplikacje mogą odczytać, żeby budować profil reklamowy. Po wyłączeniu identyfikator jest resetowany: reklamy w niektórych aplikacjach zostaną, ale nie będą już powiązane z Tobą.</li>
+        <li><b>Zezwalaj witrynom internetowym na wyświetlanie zawartości lokalnej przez dostęp do mojej listy języków</b>. Drobiazg, ale usuwa kolejny sygnał do identyfikowania przeglądarki.</li>
+        <li><b>Zezwalaj systemowi Windows na ulepszanie menu Start i wyników wyszukiwania przez śledzenie uruchamiania aplikacji</b>. Po wyłączeniu z menu Start znika lista "Najczęściej używane". To jedyna widoczna różnica.</li>
+        <li><b>Pokazuj sugerowaną zawartość w aplikacji Ustawienia</b>. Usuwa promocje wewnątrz Ustawień.</li>
+      </ul>
+
+      <h2 id="historia">3. Zatrzymaj historię działań i wyszukiwanie w chmurze</h2>
+      <span class="path">Ustawienia &gt; Prywatność i zabezpieczenia &gt; Historia działań</span>
+      <p>Wyłącz <b>Przechowuj historię moich działań na tym urządzeniu</b> i kliknij <b>Wyczyść historię</b>. Historia działań zapisuje otwierane aplikacje, pliki i strony.</p>
+      <span class="path">Ustawienia &gt; Prywatność i zabezpieczenia &gt; Uprawnienia wyszukiwania</span>
+      <p>W sekcji <b>Wyszukiwanie zawartości w chmurze</b> wyłącz <b>Konto Microsoft</b> oraz <b>Konto służbowe lub szkolne</b>, a także <b>Historia wyszukiwania na tym urządzeniu</b>. W sekcji <b>Więcej ustawień</b> wyłącz <b>Pokaż najciekawsze wyniki wyszukiwania</b>, żeby z pola wyszukiwania zniknęły popularne tematy i obrazki. Wyszukiwanie plików na komputerze działa dalej normalnie.</p>
+
+      <h2 id="reklamy">4. Usuń porady i reklamy z menu Start, ekranu blokady i powiadomień</h2>
+      <ul>
+        <li><b>Ustawienia &gt; Personalizacja &gt; Start</b>: wyłącz <b>Pokaż rekomendacje dotyczące porad, skrótów, nowych aplikacji i innych</b>.</li>
+        <li><b>Ustawienia &gt; Personalizacja &gt; Ekran blokady</b>: jeśli masz <b>Windows: w centrum uwagi</b> albo obraz, wyłącz <b>Uzyskaj ciekawostki, porady, wskazówki i nie tylko na ekranie blokady</b>.</li>
+        <li><b>Ustawienia &gt; System &gt; Powiadomienia &gt; Dodatkowe ustawienia</b>: odznacz <b>Pokaż ekran powitalny systemu Windows</b>, <b>Sugeruj sposoby na jak najlepsze wykorzystanie systemu Windows</b> oraz <b>Otrzymuj porady i sugestie podczas korzystania z systemu Windows</b>.</li>
+      </ul>
+      <p>To nie jest telemetria w ścisłym sensie, ale działa na podstawie tego samego profilu i to właśnie tę część większość osób naprawdę zauważa.</p>
+
+      <h2 id="zasady">5. Zasady grupy (tylko Windows 11 Pro)</h2>
+      <p>W wersji Pro możesz zablokować poziom diagnostyki zasadą, żeby przyszła aktualizacja nie przełączyła go po cichu z powrotem. Naciśnij <kbd>Win</kbd> + <kbd>R</kbd>, wpisz <code>gpedit.msc</code> i przejdź do:</p>
+      <span class="path">Konfiguracja komputera &gt; Szablony administracyjne &gt; Składniki systemu Windows &gt; Zbieranie danych i kompilacje w wersji zapoznawczej &gt; Zezwalaj na dane diagnostyczne</span>
+      <p>Ustaw <b>Włączone</b> i wybierz <b>Wysyłaj wymagane dane diagnostyczne</b>. Możesz zobaczyć opcję "Dane diagnostyczne wyłączone", ale w wersji Home i Pro Windows i tak traktuje ją jak "wymagane"; niżej mogą zejść tylko wersje Enterprise i Education. Wersja Home nie ma edytora zasad grupy; tam właściwą drogą są przełączniki z Ustawień opisane wyżej.</p>
+
+      <h2 id="czego-unikac">Czego nie robić</h2>
+      <ul>
+        <li><b>Nie wklejaj przypadkowych skryptów "debloat"</b> z forów. Wiele z nich usuwa Microsoft Store, psuje Windows Update albo wyłącza Defendera i rzadko daje możliwość powrotu.</li>
+        <li><b>Nie blokuj serwerów Microsoftu w pliku hosts.</b> Długie listy blokują też serwery aktualizacji i aktywacji, a problemy wychodzą często po kilku tygodniach.</li>
+        <li><b>Nie wyłączaj Zabezpieczeń Windows ani zapory</b> "dla prywatności". Nie wysyłają Twoich danych osobowych, a ich wyłączenie zmniejsza prywatność, a nie ją zwiększa.</li>
+      </ul>
+
+      <h2 id="cofanie">Jak wszystko cofnąć</h2>
+      <p>Każda zmiana powyżej to zwykły przełącznik. Żeby wrócić, otwórz tę samą stronę Ustawień i włącz go z powrotem. W zasadach grupy ustaw <b>Zezwalaj na dane diagnostyczne</b> na <b>Nie skonfigurowano</b>. Jeśli coś działa nie tak, użyj punktu przywracania z początku: wpisz w menu Start <b>Utwórz punkt przywracania</b>, kliknij <b>Przywracanie systemu</b> i wybierz go.</p>
+
+      <h2 id="jednym-kliknieciem">Zrób to jednym kliknięciem w windowscleaner</h2>
+      <p>Przechodzenie przez pięć stron Ustawień na każdym komputerze szybko się nudzi. windowscleaner ma moduł <b>Prywatność</b>, który obejmuje powyższe kroki na jednym ekranie: telemetrię do minimum, identyfikator reklamowy, porady i reklamy w menu Start, wyniki Bing w wyszukiwaniu, widżety i Recall. Każda opcja pokazuje poziom ryzyka i dokładnie to, co zmienia, a przed każdą zmianą aplikacja zapisuje kopię zapasową, więc <b>Cofnij</b> przywraca poprzedni stan jednym kliknięciem, także po restarcie i po wygaśnięciu klucza.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">Klucz na 30 dni · kod WINDOWS = 20% taniej</span>
+          <div class="price-big"><b class="price">8 zł</b><span>/ 30 dni</span></div>
+          <p class="muted">Jednorazowa płatność, bez subskrypcji, nic nie odnawia się samo. Wpisz kod <code>WINDOWS</code> przy płatności, a zapłacisz 20% mniej (6,40 zł).</p>
+          <ul><li><svg><use href="#i-check"/></svg>Telemetria, identyfikator reklamowy, porady i reklamy w Start na jednej stronie</li><li><svg><use href="#i-check"/></svg>Kopia zapasowa przed każdą zmianą, cofanie jednym kliknięciem</li><li><svg><use href="#i-check"/></svg>Punkt przywracania proponowany przed pierwszą zmianą</li><li><svg><use href="#i-check"/></svg>Tryb podglądu: zobacz, co by się zmieniło, bez zmieniania</li><li><svg><use href="#i-check"/></svg>Bez reklam i bez telemetrii w samej aplikacji</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Kup klucz 20% taniej</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Jeszcze się wahasz? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Pobierz darmowy podgląd</u></a> i zobacz każdą zmianę, zanim zapłacisz.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Przeczytaj też</h3>
+        <ul><li><a href="przyspiesz-windows-11.html">Jak bezpiecznie przyspieszyć Windows 11</a></li><li><a href="../">windowscleaner: bezpieczna optymalizacja Windows</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Poradniki:</b> <a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a></p>
+    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+  </footer>
+
+  <script src="../../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

@@ -586,3 +586,54 @@ h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.015em; }
 .price-big .approx { font-size: .5em; vertical-align: .55em; margin-right: 2px; opacity: .75; }
 .news-line { display: block; line-height: 1.6; }
 .news-line .dot { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
+
+/* ═══ Pasek z kodem rabatowym (góra strony) ═══ */
+.promo-bar { position: relative; z-index: 75; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 8px 52px; background: var(--grad); background-size: 180% 180%; animation: gradShift 6s ease infinite; color: #fff; font-weight: 700; font-size: 15px; text-align: center; box-shadow: 0 8px 30px rgba(139, 92, 246, .35); }
+.promo-bar a { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.promo-bar code { font: 800 14px/1 var(--mono); letter-spacing: .08em; padding: 5px 9px; border-radius: 8px; background: rgba(0, 0, 0, .28); border: 1px dashed rgba(255, 255, 255, .55); }
+.promo-bar .go { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.promo-bar .go svg { width: 16px; height: 16px; transition: transform .35s var(--spring); }
+.promo-bar a:hover .go svg { transform: translateX(4px); }
+.promo-close { position: absolute; right: 10px; top: 50%; width: 32px; height: 32px; margin-top: -16px; border: 0; border-radius: 10px; background: rgba(0, 0, 0, .22); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.promo-close svg { width: 14px; height: 14px; }
+.promo-close:hover { background: rgba(0, 0, 0, .4); }
+.promo-bar.gone { display: none; }
+body.has-promo .nav:not(.scrolled) { top: 58px; }
+@media (max-width: 560px) { .promo-bar { font-size: 14px; padding: 8px 46px 8px 14px; } body.has-promo .nav:not(.scrolled) { top: 70px; } }
+
+/* ═══ Stopka: linki do poradników ═══ */
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; font-size: 15px; }
+.footer-links b { color: var(--text); }
+.footer-links a { color: var(--dim); text-decoration: underline; text-decoration-color: rgba(139, 92, 246, .6); text-underline-offset: 4px; transition: color .25s; }
+.footer-links a:hover { color: var(--text); }
+
+/* ═══ Poradniki (artykuły) ═══ */
+.article { position: relative; z-index: 2; width: min(820px, 100% - 40px); margin: 0 auto; padding: 150px 0 60px; }
+.article .crumbs { font-size: 14px; color: var(--faint); margin-bottom: 18px; }
+.article .crumbs a { color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.article h1 { margin: 16px 0 18px; font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -.04em; font-weight: 850; }
+.article h2 { margin: 56px 0 14px; font-size: clamp(26px, 3.2vw, 38px); }
+.article h3 { margin: 30px 0 8px; font-size: 21px; }
+.article p, .article li { color: var(--dim); }
+.article p b, .article li b, .article strong { color: var(--text); }
+.article ol, .article ul { padding-left: 22px; display: grid; gap: 8px; }
+.article code, .article kbd { font: 600 .9em var(--mono); padding: 2px 7px; border-radius: 7px; background: rgba(139, 92, 246, .12); border: 1px solid rgba(139, 92, 246, .28); color: #ddd6fe; }
+.article .lead { margin: 0; max-width: none; }
+.article .path { display: block; margin: 10px 0 14px; padding: 12px 16px; border-radius: 14px; background: #0a0b10; border: 1px solid var(--stroke); font: 14px/1.6 var(--mono); color: #a7f3d0; overflow-x: auto; }
+.article .note { margin: 22px 0; padding: 18px 22px; border-radius: 18px; background: rgba(255, 181, 71, .06); border: 1px solid rgba(255, 181, 71, .3); }
+.article .note.ok { background: rgba(46, 230, 166, .05); border-color: rgba(46, 230, 166, .25); }
+.article .note p { margin: 0; }
+.article .toc { margin: 30px 0 0; padding: 22px 26px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--stroke); }
+.article .toc b { display: block; margin-bottom: 8px; color: var(--text); }
+.article .toc a { color: var(--dim); text-decoration: underline; text-decoration-color: rgba(139, 92, 246, .5); text-underline-offset: 3px; }
+.article .toc a:hover { color: var(--text); }
+.article .cta-box { margin: 60px 0 0; }
+.article .cta-box .price-inner { padding: 34px; }
+.article .cta-box h2 { margin-top: 12px; }
+.article .cta-box .btn { margin-top: 6px; }
+.article .related { margin-top: 40px; }
+@media (max-width: 560px) { .article { width: calc(100% - 32px); padding-top: 140px; } .article .cta-box .price-inner { padding: 22px; } }
+.article .price-inner ul { padding: 0; }
+/* Wąskie telefony: przycisk menu nie może się ściskać */
+.burger { flex: none; }
+@media (max-width: 560px) { .nav { gap: 10px; } }

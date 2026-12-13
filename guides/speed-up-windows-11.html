@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Speed Up Windows 11 Safely (7 Steps That Actually Work)</title>
+  <meta name="description" content="Speed up a slow Windows 11 PC: startup apps, power mode, visual effects, background apps, disk cleanup and SFC/DISM. Exact Settings paths, safety notes and how to undo each step.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/przyspiesz-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html">
+  <meta property="og:title" content="How to Speed Up Windows 11 Safely (7 Steps That Actually Work)">
+  <meta property="og:description" content="Speed up a slow Windows 11 PC: startup apps, power mode, visual effects, background apps, disk cleanup and SFC/DISM. Exact Settings paths, safety notes and how to undo each step.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/guides/speed-up-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/privacy.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - home page">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#features">Features</a>
+      <a href="../#safety">Safety</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guides/disable-telemetry-windows-11.html" class="active">Guides</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../pl/poradniki/przyspiesz-windows-11.html" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="eyebrow">PERFORMANCE GUIDE</p>
+      <h1>How to speed up <span class="grad-text">Windows 11</span> safely</h1>
+      <p class="lead">A slow Windows 11 PC is usually not "worn out". Most of the time it is too many programs starting with the system, a power mode that holds the processor back, a nearly full drive or apps working in the background. These are the steps that actually make a difference, in the order worth trying them, using only settings Windows provides. Each one can be undone.</p>
+      <nav class="toc"><b>On this page</b><a href="#before">Before you start</a> · <a href="#startup">Startup apps</a> · <a href="#power">Power mode</a> · <a href="#visual">Visual effects</a> · <a href="#background">Background apps</a> · <a href="#disk">Disk space</a> · <a href="#drive">Drive health</a> · <a href="#extra">Smaller fixes</a> · <a href="#avoid">What not to do</a> · <a href="#revert">Undo</a> · <a href="#one-click">One click</a></nav>
+
+      <h2 id="before">Before you start</h2>
+      <p>Create a restore point so you have a safety net: open Start, type <b>Create a restore point</b>, select your system drive, then click <b>Create</b>. If protection is off, click <b>Configure</b> and turn it on first. Also restart the PC once before measuring anything; a machine that has been asleep for two weeks is slow for reasons a restart already fixes.</p>
+
+      <h2 id="startup">1. Cut down startup apps</h2>
+      <span class="path">Settings &gt; Apps &gt; Startup</span>
+      <p>This is the biggest win on most computers. Every app on this list starts with Windows and stays in memory. Sort by <b>Impact</b> and turn off what you do not need the moment you log in: chat apps, game launchers, updaters for printers and cloud apps you open by hand anyway. The same list lives in <b>Task Manager</b> (<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>) on the <b>Startup apps</b> tab.</p>
+      <div class="note"><p><b>Keep on:</b> your antivirus if you use one besides Windows Security, touchpad and audio drivers, and the sync app for a cloud folder you rely on. Turning an entry off does not uninstall anything; you can switch it back on at any time.</p></div>
+
+      <h2 id="power">2. Pick the right power mode</h2>
+      <span class="path">Settings &gt; System &gt; Power &amp; battery &gt; Power mode</span>
+      <p>On a desktop, choose <b>Best performance</b>. The processor then reaches higher clock speeds sooner instead of waiting for load. On a laptop, use <b>Best performance</b> only while plugged in: on battery it shortens battery life and makes the fans spin more. <b>Balanced</b> is a sensible default when you are unplugged.</p>
+
+      <h2 id="visual">3. Reduce visual effects</h2>
+      <span class="path">Settings &gt; Accessibility &gt; Visual effects</span>
+      <p>Turn off <b>Transparency effects</b> and <b>Animation effects</b>. On older or integrated graphics, windows open and close noticeably snappier. For more control, press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>sysdm.cpl</code>, go to <b>Advanced &gt; Performance &gt; Settings</b> and choose <b>Adjust for best performance</b>. Then check <b>Smooth edges of screen fonts</b> again, otherwise text looks jagged.</p>
+
+      <h2 id="background">4. Stop apps running in the background</h2>
+      <span class="path">Settings &gt; Apps &gt; Installed apps &gt; (app) &gt; Advanced options</span>
+      <p>For apps from the Microsoft Store, set <b>Background apps permissions</b> to <b>Never</b> if you do not need notifications from them while they are closed. Good candidates: games, news, weather, and preinstalled apps you never open. Leave it on for mail, calendar and messengers you rely on.</p>
+
+      <h2 id="disk">5. Free up disk space</h2>
+      <span class="path">Settings &gt; System &gt; Storage</span>
+      <p>When the system drive is almost full, Windows has no room for updates, the page file and temporary files, and everything slows down. Open <b>Temporary files</b>, review the list and remove what you do not need. The largest items are often <b>Windows Update Cleanup</b>, <b>Delivery Optimization Files</b> and the <b>Recycle Bin</b>. Be careful with <b>Downloads</b>: it deletes your own files from that folder. Then turn on <b>Storage Sense</b> so Windows cleans temporary files on its own, and check <b>Cleanup recommendations</b> for large files and unused apps.</p>
+
+      <h2 id="drive">6. Keep the drive healthy</h2>
+      <p>Open Start, type <b>Defragment and Optimize Drives</b> and make sure scheduled optimization is on. For an SSD, Windows runs TRIM instead of defragmenting, which keeps write speed up. To repair damaged system files, open <b>Terminal (Admin)</b> and run:</p>
+      <span class="path">sfc /scannow<br>DISM /Online /Cleanup-Image /RestoreHealth</span>
+      <p>Both only read and repair Windows' own files. They take 10 to 30 minutes; let them finish.</p>
+
+      <h2 id="extra">7. Smaller things that still help</h2>
+      <ul>
+        <li><b>Settings &gt; Windows Update &gt; Advanced options &gt; Delivery Optimization</b>: turn off <b>Allow downloads from other PCs</b> to stop your PC from uploading updates to others over the internet.</li>
+        <li><b>Settings &gt; Gaming &gt; Game Mode</b>: keep it on. It gives the game priority and pauses update installs while you play.</li>
+        <li><b>Install updates and drivers</b>: graphics and chipset drivers from your PC maker or the GPU vendor often fix stutter and battery drain.</li>
+        <li><b>Uninstall what you do not use</b> in <b>Settings &gt; Apps &gt; Installed apps</b>, including trial antivirus software that came with the PC.</li>
+      </ul>
+
+      <h2 id="avoid">What not to do</h2>
+      <ul>
+        <li><b>Registry cleaners and "RAM boosters"</b> do not make Windows faster. Free RAM is wasted RAM; Windows uses it as a cache on purpose.</li>
+        <li><b>Do not disable the page file</b>, even with lots of RAM. Some apps crash without it, and you gain nothing.</li>
+        <li><b>Do not turn off Windows Update or Windows Security</b> to "save resources". The speed gain is negligible and the risk is real.</li>
+      </ul>
+
+      <h2 id="revert">How to undo it</h2>
+      <p>Every step is a regular switch: open the same page and flip it back. Startup entries can be re-enabled in Settings or Task Manager, the power mode is one dropdown, and visual effects come back with <b>Let Windows choose what's best</b> in <code>sysdm.cpl</code>. If anything goes wrong, use the restore point: type <b>Create a restore point</b> in Start and click <b>System Restore</b>.</p>
+
+      <h2 id="one-click">Do it in one click with windowscleaner</h2>
+      <p>windowscleaner puts these steps in one app: <b>Startup</b> uses the same switch as Task Manager, <b>Performance</b> handles power modes, visual effects and background apps and knows whether you are on a laptop, <b>Cleanup</b> scans first and shows how much space each category frees, and <b>System tools</b> runs SFC, DISM and TRIM with a preview of every command. Before every change it saves a backup, so <b>Undo</b> restores the previous state with one click, even after a restart.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">30-day key · code WINDOWS = 20% off</span>
+          <div class="price-big"><b class="price"><span class="approx">~</span>$2</b><span>/ 30 days</span></div>
+          <p class="muted">8 PLN, charged in Polish złoty (your bank converts it). One-time payment, no subscription, nothing renews on its own. Enter the code <code>WINDOWS</code> at checkout to get 20% off.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Startup, power, visual effects and background apps in one place</li><li><svg><use href="#i-check"/></svg>Two-step cleanup: scan first, delete only what you pick</li><li><svg><use href="#i-check"/></svg>SFC, DISM and TRIM with a command preview</li><li><svg><use href="#i-check"/></svg>Laptop-aware: warns before options that drain the battery</li><li><svg><use href="#i-check"/></svg>A backup before every change, one-click Undo</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Buy a key with 20% off</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Not sure yet? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Download the free preview</u></a> and see every change before you pay.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Read next</h3>
+        <ul><li><a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a></p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+  </footer>
+
+  <script src="../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>
