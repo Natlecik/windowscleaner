@@ -22,6 +22,7 @@
     bar.style.width = "100%";
     setTimeout(() => {
       loader.classList.add("done");
+      setTimeout(() => { loader.style.display = "none"; }, 800); // po zniknięciu: koniec animacji logo w tle
       document.body.classList.remove("loading");
       playHero();
     }, Math.max(0, 900 - (performance.now() - started)));
@@ -69,6 +70,15 @@
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("split-in"); o.unobserve(e.target); burstAt(innerWidth / 2, e.boundingClientRect.top + 60, 60); } }), { threshold: .5 })
     .observe($(".final-title"));
 
+  /* ───────────── Wydajność: animacje poza ekranem stoją ───────────── */
+  const onScreen = new WeakMap();
+  const offIO = new IntersectionObserver(es => es.forEach(e => {
+    onScreen.set(e.target, e.isIntersecting);
+    e.target.classList.toggle("anim-off", !e.isIntersecting);
+  }), { rootMargin: "200px 0px" });
+  [...$$("main > section"), $("#promoBar")].filter(Boolean).forEach(el => offIO.observe(el));
+  const visible = el => onScreen.get(el) !== false;
+
   /* ───────────── Liczniki ───────────── */
   const countIO = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
@@ -98,18 +108,20 @@
   $$(".scramble").forEach(el => { scrIO.observe(el); el.addEventListener("mouseenter", () => scramble(el)); });
 
   /* ───────────── Pasek postępu, nawigacja, „do góry” ───────────── */
-  const nav = $("#nav"), prog = $("#progress"), toTop = $("#toTop");
-  let lastY = scrollY;
+  const nav = $("#nav"), prog = $("#progress"), toTop = $("#toTop"), navLinks = $("#navLinks");
+  let lastY = scrollY, scrollQueued = false;
   const onScroll = () => {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    scrollQueued = false;
+    // Najpierw wszystkie odczyty (układ liczony raz), potem zapisy - bez wymuszonego przeliczania w pętli.
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, stepsTop = steps.getBoundingClientRect().top;
     prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     nav.classList.toggle("scrolled", y > 30);
-    nav.classList.toggle("hidden", y > 500 && y > lastY && !$("#navLinks").classList.contains("open"));
+    nav.classList.toggle("hidden", y > 500 && y > lastY && !navLinks.classList.contains("open"));
     toTop.classList.toggle("show", y > 900);
     lastY = y;
-    drawSteps();
+    drawSteps(stepsTop);
   };
-  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("scroll", () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
   const burger = $("#burger"), links = $("#navLinks");
   burger.addEventListener("click", () => { const open = links.classList.toggle("open"); burger.setAttribute("aria-expanded", open); });
@@ -123,9 +135,8 @@
   const stepsPath = $("#stepsPath"), steps = $("#steps");
   const pathLen = stepsPath.getTotalLength();
   stepsPath.style.strokeDasharray = pathLen;
-  function drawSteps() {
-    const r = steps.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .8)));
+  function drawSteps(top) {
+    const p = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight * .8)));
     stepsPath.style.strokeDashoffset = pathLen * (1 - p);
   }
   onScroll();
@@ -133,16 +144,21 @@
   /* ───────────── Kursor ───────────── */
   const dot = $("#cursorDot"), ring = $("#cursorRing");
   let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  let cursorOn = false, cursorRunning = false;
+  const loop = () => {
+    rx = lerp(rx, mx, .18); ry = lerp(ry, my, .18);
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    // Kursor stoi - pętla się zatrzymuje (wznawia ją ruch myszy), zamiast pracować w każdej klatce.
+    if (Math.abs(mx - rx) + Math.abs(my - ry) > .1) requestAnimationFrame(loop); else cursorRunning = false;
+  };
+  addEventListener("pointermove", e => {
+    mx = e.clientX; my = e.clientY;
+    if (cursorOn && !cursorRunning) { cursorRunning = true; requestAnimationFrame(loop); }
+  }, { passive: true });
   if (finePointer && !reduced) {
     document.body.classList.add("has-cursor");
-    const loop = () => {
-      rx = lerp(rx, mx, .18); ry = lerp(ry, my, .18);
-      dot.style.transform = `translate(${mx}px, ${my}px)`;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
+    cursorOn = true; cursorRunning = true; loop();
     document.addEventListener("pointerover", e => ring.classList.toggle("hover", !!e.target.closest("a, button, summary, .card, .never-item")));
     addEventListener("pointerdown", () => ring.classList.add("press"));
     addEventListener("pointerup", () => ring.classList.remove("press"));
@@ -204,7 +220,9 @@
     sparkLine.setAttribute("d", d); sparkArea.setAttribute("d", `${d} L${w} ${h} L0 ${h} Z`);
   }
   drawSpark();
+  const heroSec = $("#hero");
   setInterval(() => {
+    if (!visible(heroSec)) return;
     const last = cpu[cpu.length - 1];
     let next = Math.min(42, Math.max(3, last + rand(-6, 6)));
     if (Math.random() < .08) next = rand(26, 40);
@@ -238,7 +256,9 @@
     [T.t2, "c"],
   ];
   let li = 0, ci = 0, lines = [];
+  const termSec = term.closest("section");
   function typeTerm() {
+    if (!visible(termSec)) { setTimeout(typeTerm, 500); return; }
     if (li >= script.length) { setTimeout(() => { li = 0; ci = 0; lines = []; typeTerm(); }, 2600); return; }
     const [txt, cls] = script[li];
     ci++;
@@ -295,15 +315,21 @@
 
   /* ───────────── Cząsteczki w tle (sieć reagująca na mysz) ───────────── */
   const pc = $("#particles"), px = pc.getContext("2d");
-  let pts = [], W = 0, H = 0, dpr = 1, bgRunning = !reduced;
+  let pts = [], W = 0, H = 0, dpr = 1, bgRunning = !reduced, bgLast = 0;
+  const LINK = 120, LINK2 = LINK * LINK, BUCKETS = 8, bucketPaths = Array.from({ length: BUCKETS }, () => []);
+  const bucketStyle = Array.from({ length: BUCKETS }, (_, k) => `rgba(139,92,246,${(((k + .5) / BUCKETS) * .22).toFixed(4)})`);
   function sizeBg() {
     dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
     pc.width = W * dpr; pc.height = H * dpr; px.setTransform(dpr, 0, 0, dpr, 0, 0);
     const n = Math.round(Math.min(90, (W * H) / 16000));
     pts = Array.from({ length: n }, () => ({ x: rand(0, W), y: rand(0, H), vx: rand(-.25, .25), vy: rand(-.25, .25), r: rand(.8, 2.2), c: COLORS[(Math.random() * 3) | 0] }));
   }
-  function drawBg() {
+  function drawBg(now = performance.now()) {
     if (!bgRunning) return;
+    // Ruch liczony na klatkę był projektowany pod 60 Hz: na ekranach 120/144 Hz rysujemy co drugą klatkę
+    // (ten sam wygląd i tempo, o połowę mniej pracy).
+    if (now - bgLast < 10) { requestAnimationFrame(drawBg); return; }
+    bgLast = now;
     px.clearRect(0, 0, W, H);
     for (const p of pts) {
       const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
@@ -312,9 +338,18 @@
       p.x += p.vx; p.y += p.vy;
       if (p.x < 0) p.x = W; if (p.x > W) p.x = 0; if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
     }
+    // Linie grupowane wg przezroczystości: 8 wywołań stroke() zamiast setek; pierwiastek tylko dla bliskich par.
+    for (const bp of bucketPaths) bp.length = 0;
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 120) { px.strokeStyle = `rgba(139,92,246,${(1 - d / 120) * .22})`; px.lineWidth = 1; px.beginPath(); px.moveTo(a.x, a.y); px.lineTo(b.x, b.y); px.stroke(); }
+      const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+      if (d2 < LINK2) bucketPaths[Math.min(BUCKETS - 1, ((1 - Math.sqrt(d2) / LINK) * BUCKETS) | 0)].push(a.x, a.y, b.x, b.y);
+    }
+    px.lineWidth = 1;
+    for (let k = 0; k < BUCKETS; k++) {
+      const bp = bucketPaths[k]; if (!bp.length) continue;
+      px.strokeStyle = bucketStyle[k]; px.beginPath();
+      for (let q = 0; q < bp.length; q += 4) { px.moveTo(bp[q], bp[q + 1]); px.lineTo(bp[q + 2], bp[q + 3]); }
+      px.stroke();
     }
     for (const p of pts) { px.fillStyle = p.c; px.globalAlpha = .75; px.beginPath(); px.arc(p.x, p.y, p.r, 0, 7); px.fill(); }
     px.globalAlpha = 1;
