@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Disable Ads and Recommendations in Windows 11</title>
+  <meta name="description" content="Turn off ads and suggestions in the Windows 11 Start menu, lock screen, File Explorer, Settings, notifications and search. Exact Settings paths and how to undo each change.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/guides/disable-ads-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/disable-ads-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-reklamy-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/disable-ads-windows-11.html">
+  <meta property="og:title" content="How to Disable Ads and Recommendations in Windows 11">
+  <meta property="og:description" content="Turn off ads and suggestions in the Windows 11 Start menu, lock screen, File Explorer, Settings, notifications and search. Exact Settings paths and how to undo each change.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/guides/disable-ads-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/privacy.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - home page">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#features">Features</a>
+      <a href="../#safety">Safety</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guides/disable-telemetry-windows-11.html" class="active">Guides</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../pl/poradniki/wylacz-reklamy-windows-11.html" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="eyebrow">PRIVACY GUIDE</p>
+      <h1>How to disable ads and recommendations in <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">Windows 11 is a paid operating system that still shows promotions: app suggestions in Start, tips on the lock screen, OneDrive and Microsoft 365 banners in File Explorer, offers in Settings and "suggestions" in notifications. Microsoft calls them recommendations or tips. Almost all of them can be switched off from Settings, and this guide goes place by place with the exact paths.</p>
+      <nav class="toc"><b>On this page</b><a href="#before">Before you start</a> · <a href="#start">Start menu</a> · <a href="#lock">Lock screen</a> · <a href="#explorer">File Explorer</a> · <a href="#settings">Settings app</a> · <a href="#notifications">Notifications</a> · <a href="#search">Search and Widgets</a> · <a href="#policy">Group Policy</a> · <a href="#revert">Undo</a> · <a href="#one-click">One click</a></nav>
+
+      <h2 id="before">Before you start</h2>
+      <p>Every switch below is an official Windows setting, so nothing here can damage the system. Option names vary slightly between builds (24H2 and 25H2 are covered here), so if a label differs a little, look for the one with the same meaning on the same page. If you want a safety net anyway, open Start, type <b>Create a restore point</b>, pick your system drive and click <b>Create</b>.</p>
+      <div class="note"><p><b>A realistic expectation.</b> Windows updates sometimes add new promotional spots that have their own switch, so a setting you turned off can be joined by a new one later. Checking these pages again after a big feature update takes two minutes.</p></div>
+
+      <h2 id="start">1. Start menu</h2>
+      <span class="path">Settings &gt; Personalization &gt; Start</span>
+      <ul>
+        <li>Turn off <b>Show recommendations for tips, shortcuts, new apps, and more</b>. This is the main switch for app suggestions in Start.</li>
+        <li>Turn off <b>Show recently added apps</b> and <b>Show most used apps</b> if you do not want Start to list them.</li>
+        <li>Turn off <b>Show account-related notifications</b> (the prompts about your Microsoft account or Microsoft 365 that appear near your profile picture).</li>
+        <li>If your build has <b>Show websites from your browsing history</b>, turn it off as well. It places Edge history in Start.</li>
+      </ul>
+      <p>Under <b>Layout</b> you can also choose <b>More pins</b> so that the recommended area shrinks to a few items.</p>
+
+      <h2 id="lock">2. Lock screen</h2>
+      <span class="path">Settings &gt; Personalization &gt; Lock screen</span>
+      <ol>
+        <li>Open <b>Personalize your lock screen</b> and choose <b>Picture</b> or <b>Slideshow</b> instead of <b>Windows spotlight</b>. Spotlight is where the promotional cards and "like what you see" prompts come from.</li>
+        <li>If you keep Spotlight for the pictures, turn off <b>Get fun facts, tips, tricks, and more on your lock screen</b>.</li>
+        <li>Set <b>Lock screen status</b> to <b>None</b> if you do not want weather or news widgets there.</li>
+      </ol>
+
+      <h2 id="explorer">3. File Explorer</h2>
+      <p>Open File Explorer, click the <b>three dots</b> in the toolbar and choose <b>Options</b>, then open the <b>View</b> tab:</p>
+      <ul>
+        <li>Untick <b>Show sync provider notifications</b>. This removes the OneDrive and Microsoft 365 banners at the top of folders.</li>
+      </ul>
+      <p>On the <b>General</b> tab, in the Privacy section:</p>
+      <ul>
+        <li>Untick <b>Show files from Office.com</b> if you see it, and untick <b>Show recently used files</b> and <b>Show frequently used folders</b> if you want a quiet Home page.</li>
+      </ul>
+      <p>If the Home page of File Explorer still shows a Recommended section tied to your Microsoft account, signing in with a local account or unlinking OneDrive hides it.</p>
+
+      <h2 id="settings">4. The Settings app and advertising ID</h2>
+      <span class="path">Settings &gt; Privacy &amp; security &gt; General</span>
+      <ul>
+        <li>Turn off <b>Let apps show me personalized ads by using my advertising ID</b>.</li>
+        <li>Turn off <b>Let Windows improve Start and search results by tracking app launches</b>.</li>
+        <li>Turn off <b>Show me suggested content in the Settings app</b>. This removes the cards that promote Microsoft 365, OneDrive storage and Game Pass.</li>
+      </ul>
+      <span class="path">Settings &gt; Privacy &amp; security &gt; Diagnostics &amp; feedback</span>
+      <p>Turn off <b>Tailored experiences</b>. It stops Microsoft from using diagnostic data to choose which tips and offers you see. The full list of privacy switches is in our <a href="disable-telemetry-windows-11.html">telemetry guide</a>.</p>
+
+      <h2 id="notifications">5. Notifications</h2>
+      <span class="path">Settings &gt; System &gt; Notifications &gt; Additional settings</span>
+      <p>Untick <b>Show the Windows welcome experience after updates and when signed in to show what's new and suggested</b>, <b>Suggest ways to get the most out of Windows and finish setting up this device</b> and <b>Get tips and suggestions when using Windows</b>. These are the pop-ups that appear after updates asking you to try Edge, a Microsoft account or a subscription.</p>
+
+      <h2 id="search">6. Search highlights and Widgets</h2>
+      <span class="path">Settings &gt; Privacy &amp; security &gt; Search permissions &gt; More settings</span>
+      <p>Turn off <b>Show search highlights</b> to remove the daily illustrations and trending topics from the search box. Local file and app search is not affected.</p>
+      <span class="path">Settings &gt; Personalization &gt; Taskbar</span>
+      <p>Switch <b>Widgets</b> off. The Widgets board is a news and offers feed, and ads are part of it. With the toggle off, the icon disappears and the feed stops loading.</p>
+
+      <h2 id="policy">7. Group Policy (Pro, Enterprise, Education)</h2>
+      <p>On Pro you can press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>gpedit.msc</code> and look under <b>Administrative Templates &gt; Windows Components &gt; Cloud Content</b>. The policy <b>Turn off Microsoft consumer experiences</b> stops automatic installs of promotional apps, but Microsoft documents it as effective only on Enterprise and Education, so on Home and Pro the Settings switches above are the real way. Windows 11 Home has no Group Policy editor at all.</p>
+
+      <h2 id="revert">How to undo</h2>
+      <p>Every switch above is a plain toggle. To bring a promotion back (or to see whether a change helped), open the same page and turn it back on. If you made a restore point, <b>System Restore</b> returns the settings to that moment.</p>
+
+      <h2 id="one-click">Do it in one click with windowscleaner</h2>
+      <p>Visiting six Settings pages on every PC is slow, and new promo spots appear after updates. windowscleaner has a <b>Privacy</b> module that turns off these suggestions on one screen: tips and ads in Start, lock screen tips, the advertising ID, search highlights, Widgets and more. Each option shows its risk level and what it changes, and before every change the app saves a backup, so <b>Undo</b> restores the previous state with one click. The app is not open source, but it shows no ads and sends no telemetry, and the free preview shows every change before you pay.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">30-day key · code WINDOWS = 20% off</span>
+          <div class="price-big"><b class="price"><span class="approx">~</span>$2</b><span>/ 30 days</span></div>
+          <p class="muted">8 PLN, charged in Polish złoty (your bank converts it). One-time payment, no subscription, nothing renews on its own. Enter the code <code>WINDOWS</code> at checkout to get 20% off.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Start, lock screen, search and advertising ID on one page</li><li><svg><use href="#i-check"/></svg>A backup before every change, one-click Undo</li><li><svg><use href="#i-check"/></svg>Restore point offered before the first change</li><li><svg><use href="#i-check"/></svg>Preview mode: see what would change without changing it</li><li><svg><use href="#i-check"/></svg>No ads and no telemetry in the app itself</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Buy a key with 20% off</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Not sure yet? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Download the free preview</u></a> and see every change before you pay.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Read next</h3>
+        <ul><li><a href="remove-bloatware-windows-11.html">How to remove bloatware from Windows 11</a></li><li><a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a> <a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a> <a href="disable-ads-windows-11.html">How to disable ads in Windows 11</a></p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+  </footer>
+
+  <script src="../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

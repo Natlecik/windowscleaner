@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Remove Bloatware and Preinstalled Apps in Windows 11</title>
+  <meta name="description" content="Remove preinstalled apps from Windows 11 safely: uninstall from Settings, use PowerShell Get-AppxPackage with a list of apps that are safe to remove, and learn how to bring them back.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/guides/remove-bloatware-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/remove-bloatware-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/remove-bloatware-windows-11.html">
+  <meta property="og:title" content="How to Remove Bloatware and Preinstalled Apps in Windows 11">
+  <meta property="og:description" content="Remove preinstalled apps from Windows 11 safely: uninstall from Settings, use PowerShell Get-AppxPackage with a list of apps that are safe to remove, and learn how to bring them back.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/guides/remove-bloatware-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/cleanup.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - home page">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#features">Features</a>
+      <a href="../#safety">Safety</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guides/disable-telemetry-windows-11.html" class="active">Guides</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../pl/poradniki/usun-zbedne-aplikacje-windows-11.html" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="eyebrow">CLEANUP GUIDE</p>
+      <h1>How to remove bloatware from <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">A fresh Windows 11 PC usually comes with apps you never asked for: news and weather widgets, a solitaire collection, trial antivirus, manufacturer utilities, sometimes games like Candy Crush. They take disk space, some run in the background and a few add ads. Here is how to remove them properly, from the safe Settings route to PowerShell, and how to get anything back if you remove too much.</p>
+      <nav class="toc"><b>On this page</b><a href="#before">Before you start</a> · <a href="#settings">Uninstall from Settings</a> · <a href="#powershell">PowerShell</a> · <a href="#list">Safe and unsafe to remove</a> · <a href="#oem">Manufacturer apps</a> · <a href="#return">Why apps come back</a> · <a href="#restore">Bring an app back</a> · <a href="#one-click">One click</a></nav>
+
+      <h2 id="before">Before you start</h2>
+      <p>"Bloatware" is a loose term. On Windows 11 it covers three things: Microsoft Store apps that ship with Windows (Clipchamp, News, Solitaire, Feedback Hub), apps pushed by your PC maker (trial antivirus, support tools, driver updaters) and promotional apps that Windows installs after setup. Most of them are harmless and tiny, so remove only what you do not use. Create a restore point first: open Start, type <b>Create a restore point</b>, pick your system drive, click <b>Create</b>. It takes a minute.</p>
+      <div class="note"><p><b>Do not touch system components.</b> Some packages look like apps but Windows depends on them: the Microsoft Store, App Installer (winget), the Start menu and shell experience hosts, Windows Security, and the runtime libraries (VCLibs, UI.Xaml, .NET). Removing these breaks Start, Settings or updates. The list below tells you which ones are safe.</p></div>
+
+      <h2 id="settings">1. Uninstall from Settings (the safe way)</h2>
+      <span class="path">Settings &gt; Apps &gt; Installed apps</span>
+      <ol>
+        <li>Sort the list by <b>Size</b> or <b>Install date</b> so the newly added apps are on top.</li>
+        <li>Click the <b>three dots</b> next to an app and choose <b>Uninstall</b>. If the option is greyed out, Windows treats that app as a system component on your build.</li>
+        <li>You can also right-click an app in the Start menu and choose <b>Uninstall</b>. This works for most Store apps.</li>
+      </ol>
+      <p>Recent builds of Windows 11 let you uninstall more built-in apps this way than older ones did, but which ones are locked still depends on your version and edition. If an app has no Uninstall option, the next section covers it.</p>
+
+      <h2 id="powershell">2. Remove stubborn apps with PowerShell</h2>
+      <p>Right-click Start, choose <b>Terminal</b> (or <b>Windows PowerShell</b>). First list what is installed for your account:</p>
+      <p><code>Get-AppxPackage | Select-Object Name, PackageFullName</code></p>
+      <p>Then remove one app by name. For example, Microsoft News:</p>
+      <p><code>Get-AppxPackage *Microsoft.BingNews* | Remove-AppxPackage</code></p>
+      <p>Always remove packages one at a time and read the name before you press Enter. Avoid <code>Get-AppxPackage -AllUsers | Remove-AppxPackage</code> or any wildcard that matches everything: that is how people end up with a broken Start menu. Two more notes:</p>
+      <ul>
+        <li>This removes the app for your user only. A new user account created later will get the app again, because a copy stays in the system image. Removing that copy needs an administrator terminal and <code>Remove-AppxProvisionedPackage</code>, which is only worth it when you set up many accounts.</li>
+        <li>Many apps are also listed in winget. <code>winget list</code> shows them and <code>winget uninstall "Microsoft Clipchamp"</code> removes one by name.</li>
+      </ul>
+
+      <h2 id="list">3. What is safe to remove and what is not</h2>
+      <p>Package names for apps most people can remove without side effects:</p>
+      <ul>
+        <li><b>Microsoft.BingNews</b> and <b>Microsoft.BingWeather</b>: the News and Weather apps.</li>
+        <li><b>Microsoft.MicrosoftSolitaireCollection</b>: Solitaire and casual games with ads.</li>
+        <li><b>Clipchamp.Clipchamp</b>: the video editor.</li>
+        <li><b>Microsoft.WindowsFeedbackHub</b>, <b>Microsoft.GetHelp</b> and <b>Microsoft.Getstarted</b> (Tips).</li>
+        <li><b>Microsoft.MicrosoftOfficeHub</b>: the "Microsoft 365" launcher that mostly advertises a subscription.</li>
+        <li><b>Microsoft.PowerAutomateDesktop</b>, <b>Microsoft.Todos</b>, <b>Microsoft.People</b>: only if you do not use them.</li>
+        <li><b>Microsoft.YourPhone</b> (Phone Link): remove only if you do not connect a phone.</li>
+      </ul>
+      <p>Leave these alone: <b>Microsoft.WindowsStore</b>, <b>Microsoft.DesktopAppInstaller</b>, <b>Microsoft.SecHealthUI</b> (Windows Security), <b>Microsoft.Windows.ShellExperienceHost</b>, <b>Microsoft.Windows.StartMenuExperienceHost</b>, <b>Microsoft.WindowsTerminal</b> if you use it, anything with <b>VCLibs</b>, <b>UI.Xaml</b>, <b>NET.Native</b> or <b>WindowsAppRuntime</b> in the name, and the Edge browser. Edge and Windows Security are not meant to be removed, and attempts to do so tend to cause problems.</p>
+
+      <h2 id="oem">4. Manufacturer apps and trial software</h2>
+      <p>Apps from the PC maker or third parties (trial antivirus, "PC optimizers", driver updaters) are normal desktop programs, so they uninstall from <b>Settings &gt; Apps &gt; Installed apps</b>. Keep the ones that handle hardware you actually use, such as keyboard backlight, fan profiles or the touchpad driver. If you are unsure, search the exact name first. A trial antivirus is the one thing worth removing quickly, since it often disables parts of Windows Security until you pay.</p>
+
+      <h2 id="return">5. Why some apps come back</h2>
+      <p>Two things bring apps back. First, a feature update can reinstall a few built-in apps it considers part of the OS. Second, the "suggested apps" mechanism can install promotional apps after sign-in. To reduce the second case, open <b>Settings &gt; Personalization &gt; Start</b> and turn off <b>Show recommendations for tips, shortcuts, new apps, and more</b>, and open <b>Settings &gt; Privacy &amp; security &gt; General</b> and turn off the suggestion switches. Our guide on <a href="disable-ads-windows-11.html">disabling ads in Windows 11</a> lists every one of them. A policy called "Turn off Microsoft consumer experiences" exists in Group Policy, but it only has an effect on Enterprise and Education editions.</p>
+
+      <h2 id="restore">How to bring an app back</h2>
+      <p>Most removed apps are one search away: open the Microsoft Store, search the app name and click <b>Install</b>. If an app is not in the Store, you can re-register the built-in copy from an administrator PowerShell:</p>
+      <p><code>Get-AppxPackage -AllUsers Microsoft.BingNews | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppxManifest.xml" }</code></p>
+      <p>If something important broke, open Start, type <b>Create a restore point</b>, click <b>System Restore</b> and pick the point you made at the start. As a last resort, <b>Settings &gt; System &gt; Recovery &gt; Reset this PC</b> reinstalls Windows and keeps your files.</p>
+
+      <h2 id="one-click">Do it in a few clicks with windowscleaner</h2>
+      <p>Typing package names is fine once, but easy to get wrong. windowscleaner has an <b>Apps</b> module that lists installed apps, marks the ones that are safe to remove and keeps system components out of the way. Each removal shows its risk level first, and before every change the app saves a backup, so <b>Undo</b> brings the previous state back with one click. It also offers a restore point before the first change. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">30-day key · code WINDOWS = 20% off</span>
+          <div class="price-big"><b class="price"><span class="approx">~</span>$2</b><span>/ 30 days</span></div>
+          <p class="muted">8 PLN, charged in Polish złoty (your bank converts it). One-time payment, no subscription, nothing renews on its own. Enter the code <code>WINDOWS</code> at checkout to get 20% off.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Safe-to-remove apps marked, system components protected</li><li><svg><use href="#i-check"/></svg>A backup before every change, one-click Undo</li><li><svg><use href="#i-check"/></svg>Restore point offered before the first change</li><li><svg><use href="#i-check"/></svg>Preview mode: see what would change without changing it</li><li><svg><use href="#i-check"/></svg>No ads and no telemetry in the app itself</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Buy a key with 20% off</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Not sure yet? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Download the free preview</u></a> and see every change before you pay.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Read next</h3>
+        <ul><li><a href="disable-ads-windows-11.html">How to disable ads and recommendations in Windows 11</a></li><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a> <a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a> <a href="disable-ads-windows-11.html">How to disable ads in Windows 11</a></p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+  </footer>
+
+  <script src="../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

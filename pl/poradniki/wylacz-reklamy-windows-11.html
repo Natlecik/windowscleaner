@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak wyłączyć reklamy i rekomendacje w Windows 11</title>
+  <meta name="description" content="Wyłącz reklamy i sugestie w menu Start, na ekranie blokady, w Eksploratorze plików, w Ustawieniach, powiadomieniach i wyszukiwaniu Windows 11. Dokładne ścieżki i cofanie każdej zmiany.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-reklamy-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/disable-ads-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-reklamy-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/disable-ads-windows-11.html">
+  <meta property="og:title" content="Jak wyłączyć reklamy i rekomendacje w Windows 11">
+  <meta property="og:description" content="Wyłącz reklamy i sugestie w menu Start, na ekranie blokady, w Eksploratorze plików, w Ustawieniach, powiadomieniach i wyszukiwaniu Windows 11. Dokładne ścieżki i cofanie każdej zmiany.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/pl/poradniki/wylacz-reklamy-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/privacy.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#cena"><span>20% taniej z kodem <code>WINDOWS</code></span><span class="go">Zobacz cenę<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Ukryj pasek z rabatem"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - strona główna">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#funkcje">Funkcje</a>
+      <a href="../#bezpieczenstwo">Bezpieczeństwo</a>
+      <a href="../#cena">Cena</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../poradniki/wylacz-telemetrie-windows-11.html" class="active">Poradniki</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Kup klucz</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../../guides/disable-ads-windows-11.html" hreflang="en" aria-label="English version"><span class="on">PL</span><span>EN</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Poradniki</p>
+      <p class="eyebrow">PORADNIK: PRYWATNOŚĆ</p>
+      <h1>Jak wyłączyć reklamy i rekomendacje w <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">Windows 11 to płatny system, który mimo to pokazuje promocje: sugestie aplikacji w menu Start, porady na ekranie blokady, banery OneDrive i Microsoft 365 w Eksploratorze plików, oferty w Ustawieniach i "sugestie" w powiadomieniach. Microsoft nazywa to rekomendacjami lub poradami. Prawie wszystkie da się wyłączyć w Ustawieniach, a ten poradnik przechodzi po kolei przez każde miejsce z dokładnymi ścieżkami.</p>
+      <nav class="toc"><b>W tym poradniku</b><a href="#zanim-zaczniesz">Zanim zaczniesz</a> · <a href="#start">Menu Start</a> · <a href="#blokada">Ekran blokady</a> · <a href="#eksplorator">Eksplorator plików</a> · <a href="#ustawienia">Aplikacja Ustawienia</a> · <a href="#powiadomienia">Powiadomienia</a> · <a href="#wyszukiwanie">Wyszukiwanie i Widżety</a> · <a href="#zasady">Zasady grupy</a> · <a href="#cofanie">Cofanie</a> · <a href="#jednym-kliknieciem">Jedno kliknięcie</a></nav>
+
+      <h2 id="zanim-zaczniesz">Zanim zaczniesz</h2>
+      <p>Każdy przełącznik poniżej to oficjalne ustawienie Windows, więc nic tu nie uszkodzi systemu. Nazwy opcji różnią się nieco między wersjami (omawiamy 24H2 i 25H2), więc jeśli etykieta wygląda trochę inaczej, szukaj tej o tym samym znaczeniu na tej samej stronie. Jeśli mimo to chcesz mieć siatkę bezpieczeństwa, otwórz Start, wpisz <b>Utwórz punkt przywracania</b>, wybierz dysk systemowy i kliknij <b>Utwórz</b>.</p>
+      <div class="note"><p><b>Realistyczne oczekiwania.</b> Aktualizacje Windows czasem dodają nowe miejsca promocyjne z własnym przełącznikiem, więc do wyłączonych opcji może później dołączyć nowa. Sprawdzenie tych stron po dużej aktualizacji funkcji zajmuje dwie minuty.</p></div>
+
+      <h2 id="start">1. Menu Start</h2>
+      <span class="path">Ustawienia &gt; Personalizacja &gt; Start</span>
+      <ul>
+        <li>Wyłącz <b>Pokaż rekomendacje porad, skrótów, nowych aplikacji i innych</b>. To główny przełącznik sugestii aplikacji w Start.</li>
+        <li>Wyłącz <b>Pokaż ostatnio dodane aplikacje</b> i <b>Pokaż najczęściej używane aplikacje</b>, jeśli nie chcesz, żeby Start je wyświetlał.</li>
+        <li>Wyłącz <b>Pokaż powiadomienia związane z kontem</b> (komunikaty o koncie Microsoft lub Microsoft 365 przy zdjęciu profilu).</li>
+        <li>Jeśli w Twojej wersji jest <b>Pokaż witryny z historii przeglądania</b>, wyłącz też to. Opcja umieszcza w Start historię Edge.</li>
+      </ul>
+      <p>W sekcji <b>Układ</b> możesz też wybrać <b>Więcej przypiętych</b>, żeby obszar rekomendowany zmniejszył się do kilku elementów.</p>
+
+      <h2 id="blokada">2. Ekran blokady</h2>
+      <span class="path">Ustawienia &gt; Personalizacja &gt; Ekran blokady</span>
+      <ol>
+        <li>Otwórz <b>Personalizuj ekran blokady</b> i wybierz <b>Obraz</b> lub <b>Pokaz slajdów</b> zamiast <b>Windows: Spotlight</b>. To stamtąd biorą się karty promocyjne i pytania "podoba Ci się to zdjęcie?".</li>
+        <li>Jeśli zostawiasz Spotlight dla zdjęć, wyłącz <b>Uzyskaj ciekawostki, porady, wskazówki i inne informacje na ekranie blokady</b>.</li>
+        <li>Ustaw <b>Stan ekranu blokady</b> na <b>Brak</b>, jeśli nie chcesz tam pogody ani wiadomości.</li>
+      </ol>
+
+      <h2 id="eksplorator">3. Eksplorator plików</h2>
+      <p>Otwórz Eksplorator plików, kliknij <b>trzy kropki</b> na pasku i wybierz <b>Opcje</b>, a potem kartę <b>Widok</b>:</p>
+      <ul>
+        <li>Odznacz <b>Pokaż powiadomienia dostawcy synchronizacji</b>. To usuwa banery OneDrive i Microsoft 365 u góry folderów.</li>
+      </ul>
+      <p>Na karcie <b>Ogólne</b>, w sekcji Prywatność:</p>
+      <ul>
+        <li>Odznacz <b>Pokaż pliki z Office.com</b>, jeśli je widzisz, oraz <b>Pokaż ostatnio używane pliki</b> i <b>Pokaż często używane foldery</b>, jeśli chcesz spokojnej strony głównej.</li>
+      </ul>
+      <p>Jeśli strona główna Eksploratora nadal pokazuje sekcję Rekomendowane powiązaną z kontem Microsoft, ukryje ją logowanie kontem lokalnym lub odłączenie OneDrive.</p>
+
+      <h2 id="ustawienia">4. Aplikacja Ustawienia i identyfikator reklamowy</h2>
+      <span class="path">Ustawienia &gt; Prywatność i zabezpieczenia &gt; Ogólne</span>
+      <ul>
+        <li>Wyłącz <b>Zezwalaj aplikacjom na wyświetlanie spersonalizowanych reklam przy użyciu mojego identyfikatora reklamowego</b>.</li>
+        <li>Wyłącz <b>Zezwalaj systemowi Windows na ulepszanie wyników Start i wyszukiwania przez śledzenie uruchamiania aplikacji</b>.</li>
+        <li>Wyłącz <b>Pokaż sugerowaną zawartość w aplikacji Ustawienia</b>. To usuwa karty reklamujące Microsoft 365, miejsce w OneDrive i Game Pass.</li>
+      </ul>
+      <span class="path">Ustawienia &gt; Prywatność i zabezpieczenia &gt; Diagnostyka i opinie</span>
+      <p>Wyłącz <b>Środowiska dostosowane</b>. Microsoft przestaje wtedy używać danych diagnostycznych do wyboru porad i ofert. Pełną listę przełączników prywatności znajdziesz w <a href="wylacz-telemetrie-windows-11.html">poradniku o telemetrii</a>.</p>
+
+      <h2 id="powiadomienia">5. Powiadomienia</h2>
+      <span class="path">Ustawienia &gt; System &gt; Powiadomienia &gt; Dodatkowe ustawienia</span>
+      <p>Odznacz <b>Pokaż środowisko powitalne systemu Windows po aktualizacjach i po zalogowaniu, aby wyświetlić nowości i sugestie</b>, <b>Sugeruj sposoby uzyskania maksimum z systemu Windows i dokończenia konfiguracji tego urządzenia</b> oraz <b>Uzyskaj porady i sugestie podczas korzystania z systemu Windows</b>. To te okna po aktualizacjach, które namawiają do Edge, konta Microsoft lub subskrypcji.</p>
+
+      <h2 id="wyszukiwanie">6. Wyróżnione wyniki wyszukiwania i Widżety</h2>
+      <span class="path">Ustawienia &gt; Prywatność i zabezpieczenia &gt; Uprawnienia wyszukiwania &gt; Więcej ustawień</span>
+      <p>Wyłącz <b>Pokaż wyróżnione wyniki wyszukiwania</b>, żeby usunąć z pola wyszukiwania codzienne ilustracje i popularne tematy. Wyszukiwanie plików i aplikacji lokalnie nie jest dotknięte.</p>
+      <span class="path">Ustawienia &gt; Personalizacja &gt; Pasek zadań</span>
+      <p>Wyłącz <b>Widżety</b>. Panel Widżetów to kanał wiadomości i ofert, a reklamy są jego częścią. Po wyłączeniu ikona znika, a kanał przestaje się ładować.</p>
+
+      <h2 id="zasady">7. Zasady grupy (Pro, Enterprise, Education)</h2>
+      <p>W wersji Pro naciśnij <kbd>Win</kbd> + <kbd>R</kbd>, wpisz <code>gpedit.msc</code> i zajrzyj do <b>Szablony administracyjne &gt; Składniki systemu Windows &gt; Zawartość w chmurze</b>. Polityka <b>Wyłącz środowiska użytkownika firmy Microsoft</b> zatrzymuje automatyczną instalację aplikacji promocyjnych, ale Microsoft opisuje ją jako skuteczną tylko w Enterprise i Education, więc w Home i Pro prawdziwą drogą są przełączniki z Ustawień wyżej. Windows 11 Home w ogóle nie ma edytora zasad grupy.</p>
+
+      <h2 id="cofanie">Jak cofnąć</h2>
+      <p>Każdy powyższy przełącznik to zwykły suwak. Żeby przywrócić promocję (albo sprawdzić, czy zmiana pomogła), otwórz tę samą stronę i włącz go z powrotem. Jeśli zrobiłeś punkt przywracania, <b>Przywracanie systemu</b> cofnie ustawienia do tamtej chwili.</p>
+
+      <h2 id="jednym-kliknieciem">Zrób to jednym kliknięciem w windowscleaner</h2>
+      <p>Odwiedzanie sześciu stron Ustawień na każdym komputerze trwa długo, a nowe miejsca promocyjne pojawiają się po aktualizacjach. windowscleaner ma moduł <b>Prywatność</b>, który wyłącza te sugestie na jednym ekranie: porady i reklamy w Start, porady na ekranie blokady, identyfikator reklamowy, wyróżnione wyniki wyszukiwania, Widżety i więcej. Każda opcja pokazuje poziom ryzyka i to, co zmienia, a przed każdą zmianą aplikacja zapisuje kopię zapasową, więc <b>Cofnij</b> przywraca poprzedni stan jednym kliknięciem. Program nie jest open source, ale nie pokazuje reklam i nie wysyła telemetrii, a darmowy podgląd pokazuje każdą zmianę, zanim zapłacisz.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">Klucz na 30 dni · kod WINDOWS = 20% taniej</span>
+          <div class="price-big"><b class="price">8 zł</b><span>/ 30 dni</span></div>
+          <p class="muted">Jednorazowa płatność, bez subskrypcji, nic nie odnawia się samo. Wpisz kod <code>WINDOWS</code> przy płatności, a zapłacisz 20% mniej (6,40 zł).</p>
+          <ul><li><svg><use href="#i-check"/></svg>Start, ekran blokady, wyszukiwanie i identyfikator reklamowy na jednej stronie</li><li><svg><use href="#i-check"/></svg>Kopia zapasowa przed każdą zmianą, cofanie jednym kliknięciem</li><li><svg><use href="#i-check"/></svg>Punkt przywracania proponowany przed pierwszą zmianą</li><li><svg><use href="#i-check"/></svg>Tryb podglądu: zobacz, co by się zmieniło, bez zmieniania</li><li><svg><use href="#i-check"/></svg>Bez reklam i bez telemetrii w samej aplikacji</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Kup klucz 20% taniej</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Jeszcze się wahasz? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Pobierz darmowy podgląd</u></a> i zobacz każdą zmianę, zanim zapłacisz.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Przeczytaj też</h3>
+        <ul><li><a href="usun-zbedne-aplikacje-windows-11.html">Jak usunąć zbędne aplikacje z Windows 11</a></li><li><a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a></li><li><a href="../">windowscleaner: bezpieczna optymalizacja Windows</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Poradniki:</b> <a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a> <a href="usun-zbedne-aplikacje-windows-11.html">Jak usunąć zbędne aplikacje z Windows 11</a> <a href="wylacz-reklamy-windows-11.html">Jak wyłączyć reklamy w Windows 11</a></p>
+    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+  </footer>
+
+  <script src="../../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>
