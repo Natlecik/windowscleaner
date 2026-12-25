@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Create a Restore Point in Windows 11 (and Use It)</title>
+  <meta name="description" content="What a restore point is, how to turn on System Protection, create a restore point in Windows 11, restore from it (even when Windows will not start) and what it does not protect.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/guides/create-restore-point-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/create-restore-point-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/punkt-przywracania-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/create-restore-point-windows-11.html">
+  <meta property="og:title" content="How to Create a Restore Point in Windows 11 (and Use It)">
+  <meta property="og:description" content="What a restore point is, how to turn on System Protection, create a restore point in Windows 11, restore from it (even when Windows will not start) and what it does not protect.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/guides/create-restore-point-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/cleanup.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - home page">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#features">Features</a>
+      <a href="../#safety">Safety</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guides/disable-telemetry-windows-11.html" class="active">Guides</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../pl/poradniki/punkt-przywracania-windows-11.html" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="eyebrow">SAFETY GUIDE</p>
+      <h1>How to create a restore point in <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">A restore point is a snapshot of system files, settings, drivers and the registry that lets you roll Windows back after a bad driver, update or tweak. It takes about a minute to create and can save an evening of troubleshooting. Here is how to turn it on, create one, use it, and what it cannot do.</p>
+      <nav class="toc"><b>On this page</b><a href="#what">What it is</a> · <a href="#enable">Turn on System Protection</a> · <a href="#create">Create a restore point</a> · <a href="#restore">Restore from it</a> · <a href="#recovery">If Windows will not start</a> · <a href="#limits">What it does not cover</a> · <a href="#space">Disk space and old points</a> · <a href="#one-click">One click</a></nav>
+
+      <h2 id="what">What a restore point is</h2>
+      <p>System Restore saves the state of Windows system files, installed programs, drivers and registry settings at a given moment. If something goes wrong afterwards, you can return to that state. Your documents, photos and other personal files are not part of it and are not changed. Windows also creates restore points on its own before some events, such as certain installations, but you should not count on that: make one yourself before any tweak, cleanup or driver change.</p>
+
+      <h2 id="enable">1. Turn on System Protection</h2>
+      <p>Protection can be off on a fresh install, and nothing works until it is on. Open Start, type <b>Create a restore point</b> and open the result. This opens <b>System Properties</b> on the <b>System Protection</b> tab.</p>
+      <ol>
+        <li>Under Protection Settings, select your system drive (usually C:).</li>
+        <li>If Protection says <b>Off</b>, click <b>Configure</b>, choose <b>Turn on system protection</b>.</li>
+        <li>Move the <b>Max Usage</b> slider to set how much disk space restore points may use, then click <b>OK</b>. A few percent of the drive is a sensible start, and older points are removed automatically when the limit is reached.</li>
+      </ol>
+
+      <h2 id="create">2. Create a restore point</h2>
+      <p>On the same tab, click <b>Create</b>, type a name that describes the moment (for example "Before cleanup"), and click <b>Create</b> again. Wait until Windows says the restore point was created successfully.</p>
+      <p>You can also do it from an administrator terminal:</p>
+      <p><code>Checkpoint-Computer -Description "Before cleanup" -RestorePointType MODIFY_SETTINGS</code></p>
+      <p>To list existing points, run <code>Get-ComputerRestorePoint</code>. By default Windows may refuse to create a new point through this command if one was already made in the last 24 hours, so use the graphical button when in doubt.</p>
+
+      <h2 id="restore">3. Restore from a restore point</h2>
+      <ol>
+        <li>Open Start, type <b>Create a restore point</b> and click <b>System Restore</b>.</li>
+        <li>Click <b>Next</b> and pick a point from the list.</li>
+        <li>Click <b>Scan for affected programs</b> to see which programs and drivers will be removed or restored.</li>
+        <li>Click <b>Next</b>, then <b>Finish</b>. The PC restarts and the restore runs. It can take a while, so do not turn the PC off.</li>
+      </ol>
+      <p>Programs and drivers you installed after the point are removed, and ones you uninstalled after the point come back. Once Windows boots again, it tells you whether the restore succeeded, and you can run System Restore again to undo the restore itself if it did not help.</p>
+
+      <h2 id="recovery">If Windows will not start</h2>
+      <p>You can start System Restore from the recovery environment. In a working Windows, open <b>Settings &gt; System &gt; Recovery</b> and under <b>Advanced startup</b> click <b>Restart now</b>. If Windows does not boot at all, it usually opens the recovery screen on its own after a few failed starts. Go to <b>Troubleshoot &gt; Advanced options &gt; System Restore</b>, choose your account and pick a point.</p>
+
+      <h2 id="limits">What a restore point does not cover</h2>
+      <ul>
+        <li><b>Personal files.</b> A restore point is not a backup. Documents and photos need a separate backup, for example on an external drive or in the cloud.</li>
+        <li><b>Deleted files.</b> If a cleanup deleted temporary files, caches or your own files, restoring does not bring them back.</li>
+        <li><b>Other drives.</b> It protects the drives where System Protection is on.</li>
+        <li><b>Hardware faults and serious malware.</b> It can help after a bad change, but it is not a repair for a failing disk or infection.</li>
+      </ul>
+
+      <h2 id="space">Disk space and old points</h2>
+      <p>Restore points use disk space and are cleaned automatically as the limit is reached. To remove all of them for a drive, use <b>Configure &gt; Delete</b> on the System Protection tab. If you only want to keep the newest one, open <b>Disk Cleanup</b>, click <b>Clean up system files</b>, go to the <b>More Options</b> tab and clean up under System Restore and Shadow Copies. Read more in our guide on <a href="free-up-disk-space-windows-11.html">freeing up disk space in Windows 11</a>.</p>
+      <h2 id="one-click">A restore point plus a backup of every change</h2>
+      <p>windowscleaner offers a restore point before the first change it makes, and before every change it saves a backup of the previous state, so <b>Undo</b> works in one click even without System Restore. A change log records what was done. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay. As with any tweaker, the restore point covers settings, not files you delete yourself.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">30-day key · code WINDOWS = 20% off</span>
+          <div class="price-big"><b class="price"><span class="approx">~</span>$2</b><span>/ 30 days</span></div>
+          <p class="muted">8 PLN, charged in Polish złoty (your bank converts it). One-time payment, no subscription, nothing renews on its own. Enter the code <code>WINDOWS</code> at checkout to get 20% off.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Restore point offered before the first change</li><li><svg><use href="#i-check"/></svg>A backup before every change, one-click Undo</li><li><svg><use href="#i-check"/></svg>Change log of everything the app did</li><li><svg><use href="#i-check"/></svg>Preview mode: see what would change without changing it</li><li><svg><use href="#i-check"/></svg>No ads and no telemetry in the app itself</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Buy a key with 20% off</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Not sure yet? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Download the free preview</u></a> and see every change before you pay.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Read next</h3>
+        <ul><li><a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11 safely</a></li><li><a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a></li><li><a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a> <a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a> <a href="disable-ads-windows-11.html">How to disable ads in Windows 11</a> <a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11</a> <a href="winsxs-folder-windows-11.html">Can you delete the WinSxS folder</a> <a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+  </footer>
+
+  <script src="../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

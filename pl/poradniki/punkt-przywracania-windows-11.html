@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak utworzyć punkt przywracania w Windows 11 i go użyć</title>
+  <meta name="description" content="Czym jest punkt przywracania, jak włączyć Ochronę systemu, utworzyć punkt przywracania w Windows 11, przywrócić system (także gdy Windows się nie uruchamia) i czego punkt nie chroni.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/pl/poradniki/punkt-przywracania-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/create-restore-point-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/punkt-przywracania-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/create-restore-point-windows-11.html">
+  <meta property="og:title" content="Jak utworzyć punkt przywracania w Windows 11 i go użyć">
+  <meta property="og:description" content="Czym jest punkt przywracania, jak włączyć Ochronę systemu, utworzyć punkt przywracania w Windows 11, przywrócić system (także gdy Windows się nie uruchamia) i czego punkt nie chroni.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/pl/poradniki/punkt-przywracania-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/cleanup.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#cena"><span>20% taniej z kodem <code>WINDOWS</code></span><span class="go">Zobacz cenę<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Ukryj pasek z rabatem"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - strona główna">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#funkcje">Funkcje</a>
+      <a href="../#bezpieczenstwo">Bezpieczeństwo</a>
+      <a href="../#cena">Cena</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../poradniki/wylacz-telemetrie-windows-11.html" class="active">Poradniki</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Kup klucz</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../../guides/create-restore-point-windows-11.html" hreflang="en" aria-label="English version"><span class="on">PL</span><span>EN</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Poradniki</p>
+      <p class="eyebrow">PORADNIK BEZPIECZEŃSTWA</p>
+      <h1>Jak utworzyć punkt przywracania w <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">Punkt przywracania to migawka plików systemowych, ustawień, sterowników i rejestru, która pozwala cofnąć Windows po złym sterowniku, aktualizacji lub zmianie. Tworzy się go około minuty i może oszczędzić wieczór szukania usterki. Oto jak go włączyć, utworzyć, użyć i czego nie potrafi.</p>
+      <nav class="toc"><b>Na tej stronie</b><a href="#czym">Czym jest</a> · <a href="#wlacz">Włącz Ochronę systemu</a> · <a href="#utworz">Utwórz punkt</a> · <a href="#przywroc">Przywróć z punktu</a> · <a href="#odzyskiwanie">Gdy Windows się nie uruchamia</a> · <a href="#limity">Czego nie obejmuje</a> · <a href="#miejsce">Miejsce na dysku i stare punkty</a> · <a href="#jednym-kliknieciem">Kilka kliknięć</a></nav>
+
+      <h2 id="czym">Czym jest punkt przywracania</h2>
+      <p>Przywracanie systemu zapisuje stan plików systemowych Windows, zainstalowanych programów, sterowników i ustawień rejestru w danym momencie. Jeśli potem coś pójdzie źle, możesz wrócić do tego stanu. Twoje dokumenty, zdjęcia i inne pliki osobiste nie są jego częścią i nie są zmieniane. Windows tworzy też punkty przywracania samodzielnie przed niektórymi zdarzeniami, np. częścią instalacji, ale nie licz na to: utwórz własny przed każdą zmianą, czyszczeniem lub wymianą sterownika.</p>
+
+      <h2 id="wlacz">1. Włącz Ochronę systemu</h2>
+      <p>Ochrona może być wyłączona na świeżej instalacji i bez jej włączenia nic nie działa. Otwórz Start, wpisz <b>Utwórz punkt przywracania</b> i otwórz wynik. Pojawi się okno <b>Właściwości systemu</b> na karcie <b>Ochrona systemu</b>.</p>
+      <ol>
+        <li>W sekcji Ustawienia ochrony wybierz dysk systemowy (zwykle C:).</li>
+        <li>Jeśli Ochrona jest <b>Wyłączona</b>, kliknij <b>Konfiguruj</b> i wybierz <b>Włącz ochronę systemu</b>.</li>
+        <li>Przesuń suwak <b>Maksymalne użycie</b>, żeby ustawić, ile miejsca mogą zajmować punkty, i kliknij <b>OK</b>. Kilka procent dysku to rozsądny początek, a starsze punkty są usuwane automatycznie po osiągnięciu limitu.</li>
+      </ol>
+
+      <h2 id="utworz">2. Utwórz punkt przywracania</h2>
+      <p>Na tej samej karcie kliknij <b>Utwórz</b>, wpisz nazwę opisującą moment (np. "Przed czyszczeniem") i kliknij <b>Utwórz</b> jeszcze raz. Poczekaj, aż Windows poinformuje, że punkt został utworzony.</p>
+      <p>Można to zrobić też z terminala administratora:</p>
+      <p><code>Checkpoint-Computer -Description "Przed czyszczeniem" -RestorePointType MODIFY_SETTINGS</code></p>
+      <p>Istniejące punkty wypiszesz poleceniem <code>Get-ComputerRestorePoint</code>. Domyślnie Windows może odmówić utworzenia nowego punktu tym poleceniem, jeśli w ciągu ostatnich 24 godzin już jeden powstał, więc w razie wątpliwości użyj przycisku w oknie.</p>
+
+      <h2 id="przywroc">3. Przywróć system z punktu</h2>
+      <ol>
+        <li>Otwórz Start, wpisz <b>Utwórz punkt przywracania</b> i kliknij <b>Przywracanie systemu</b>.</li>
+        <li>Kliknij <b>Dalej</b> i wybierz punkt z listy.</li>
+        <li>Kliknij <b>Skanuj w poszukiwaniu programów, których dotyczy problem</b>, żeby zobaczyć, które programy i sterowniki zostaną usunięte lub przywrócone.</li>
+        <li>Kliknij <b>Dalej</b>, potem <b>Zakończ</b>. Komputer się zrestartuje i rozpocznie przywracanie. Może to chwilę potrwać, więc nie wyłączaj komputera.</li>
+      </ol>
+      <p>Programy i sterowniki zainstalowane po punkcie zostaną usunięte, a te odinstalowane po punkcie wrócą. Gdy Windows znów się uruchomi, powie, czy przywracanie się udało, a jeśli nie pomogło, możesz uruchomić Przywracanie systemu ponownie i cofnąć samo przywracanie.</p>
+
+      <h2 id="odzyskiwanie">Gdy Windows się nie uruchamia</h2>
+      <p>Przywracanie systemu można uruchomić ze środowiska odzyskiwania. W działającym Windows otwórz <b>Ustawienia &gt; System &gt; Odzyskiwanie</b> i przy <b>Uruchamianiu zaawansowanym</b> kliknij <b>Uruchom ponownie teraz</b>. Jeśli Windows w ogóle nie startuje, zwykle po kilku nieudanych próbach sam otwiera ekran odzyskiwania. Wejdź w <b>Rozwiązywanie problemów &gt; Opcje zaawansowane &gt; Przywracanie systemu</b>, wybierz konto i punkt.</p>
+
+      <h2 id="limity">Czego punkt przywracania nie obejmuje</h2>
+      <ul>
+        <li><b>Plików osobistych.</b> Punkt przywracania to nie kopia zapasowa. Dokumenty i zdjęcia wymagają osobnej kopii, np. na dysku zewnętrznym lub w chmurze.</li>
+        <li><b>Skasowanych plików.</b> Jeśli czyszczenie usunęło pliki tymczasowe, pamięć podręczną albo Twoje własne pliki, przywracanie ich nie wróci.</li>
+        <li><b>Innych dysków.</b> Chroni dyski, na których włączona jest Ochrona systemu.</li>
+        <li><b>Awarii sprzętu i poważnego złośliwego oprogramowania.</b> Może pomóc po nieudanej zmianie, ale nie naprawia uszkodzonego dysku ani infekcji.</li>
+      </ul>
+
+      <h2 id="miejsce">Miejsce na dysku i stare punkty</h2>
+      <p>Punkty przywracania zajmują miejsce i są czyszczone automatycznie po osiągnięciu limitu. Żeby usunąć wszystkie dla danego dysku, użyj <b>Konfiguruj &gt; Usuń</b> na karcie Ochrona systemu. Jeśli chcesz zostawić tylko najnowszy, otwórz <b>Oczyszczanie dysku</b>, kliknij <b>Oczyść pliki systemowe</b>, przejdź na kartę <b>Więcej opcji</b> i wyczyść sekcję Przywracanie systemu i kopie w tle. Więcej w poradniku <a href="zwolnij-miejsce-na-dysku-windows-11.html">jak zwolnić miejsce na dysku w Windows 11</a>.</p>
+      <h2 id="jednym-kliknieciem">Punkt przywracania plus kopia każdej zmiany</h2>
+      <p>windowscleaner proponuje punkt przywracania przed pierwszą zmianą, a przed każdą zmianą zapisuje kopię poprzedniego stanu, więc <b>Cofnij</b> działa jednym kliknięciem nawet bez Przywracania systemu. Dziennik zmian zapisuje, co zostało zrobione. Program nie jest open source, ale nie ma reklam ani telemetrii, a darmowy podgląd pokazuje każdą zmianę, zanim zapłacisz. Jak przy każdym optymalizatorze, punkt przywracania obejmuje ustawienia, nie pliki, które sam skasujesz.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">Klucz na 30 dni · kod WINDOWS = 20% taniej</span>
+          <div class="price-big"><b class="price">8 zł</b><span>/ 30 dni</span></div>
+          <p class="muted">Jednorazowa płatność, bez subskrypcji, nic nie odnawia się samo. Wpisz kod <code>WINDOWS</code> przy płatności, a zapłacisz 20% mniej (6,40 zł).</p>
+          <ul><li><svg><use href="#i-check"/></svg>Punkt przywracania proponowany przed pierwszą zmianą</li><li><svg><use href="#i-check"/></svg>Kopia zapasowa przed każdą zmianą, cofanie jednym kliknięciem</li><li><svg><use href="#i-check"/></svg>Dziennik zmian wszystkiego, co zrobiła aplikacja</li><li><svg><use href="#i-check"/></svg>Tryb podglądu: zobacz, co by się zmieniło, bez zmieniania</li><li><svg><use href="#i-check"/></svg>Bez reklam i bez telemetrii w samej aplikacji</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Kup klucz 20% taniej</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Jeszcze się wahasz? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Pobierz darmowy podgląd</u></a> i zobacz każdą zmianę, zanim zapłacisz.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Przeczytaj też</h3>
+        <ul><li><a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak bezpiecznie zwolnić miejsce na dysku w Windows 11</a></li><li><a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a></li><li><a href="usun-zbedne-aplikacje-windows-11.html">Jak usunąć zbędne aplikacje z Windows 11</a></li><li><a href="../">windowscleaner: bezpieczna optymalizacja Windows</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Poradniki:</b> <a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a> <a href="usun-zbedne-aplikacje-windows-11.html">Jak usunąć zbędne aplikacje z Windows 11</a> <a href="wylacz-reklamy-windows-11.html">Jak wyłączyć reklamy w Windows 11</a> <a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak zwolnić miejsce na dysku w Windows 11</a> <a href="folder-winsxs-windows-11.html">Czy można usunąć folder WinSxS</a> <a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></p>
+    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+  </footer>
+
+  <script src="../../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

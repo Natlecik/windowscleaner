@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Czy można usunąć folder WinSxS w Windows 11?</title>
+  <meta name="description" content="Krótka odpowiedź: nie. Dowiedz się, czym jest folder WinSxS, dlaczego wygląda na ogromny, jak sprawdzić jego prawdziwy rozmiar przez DISM i jak go bezpiecznie zmniejszyć.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/pl/poradniki/folder-winsxs-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/winsxs-folder-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/folder-winsxs-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/winsxs-folder-windows-11.html">
+  <meta property="og:title" content="Czy można usunąć folder WinSxS w Windows 11?">
+  <meta property="og:description" content="Krótka odpowiedź: nie. Dowiedz się, czym jest folder WinSxS, dlaczego wygląda na ogromny, jak sprawdzić jego prawdziwy rozmiar przez DISM i jak go bezpiecznie zmniejszyć.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/pl/poradniki/folder-winsxs-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/cleanup.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="stylesheet" href="../../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#cena"><span>20% taniej z kodem <code>WINDOWS</code></span><span class="go">Zobacz cenę<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Ukryj pasek z rabatem"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - strona główna">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#funkcje">Funkcje</a>
+      <a href="../#bezpieczenstwo">Bezpieczeństwo</a>
+      <a href="../#cena">Cena</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../poradniki/wylacz-telemetrie-windows-11.html" class="active">Poradniki</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Kup klucz</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../../guides/winsxs-folder-windows-11.html" hreflang="en" aria-label="English version"><span class="on">PL</span><span>EN</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Poradniki</p>
+      <p class="eyebrow">PORADNIK CZYSZCZENIA</p>
+      <h1>Czy można usunąć folder <span class="grad-text">WinSxS</span> w Windows 11?</h1>
+      <p class="lead">Krótka odpowiedź: nie, nie ręcznie. Folder WinSxS to magazyn składników, którego Windows potrzebuje do aktualizacji, napraw i funkcji opcjonalnych. Często wygląda, jakby zajmował 10 GB lub więcej, ale ta liczba wprowadza w błąd. Oto, co naprawdę zawiera, i obsługiwany sposób na jego zmniejszenie.</p>
+      <nav class="toc"><b>Na tej stronie</b><a href="#czym">Czym jest WinSxS</a> · <a href="#rozmiar">Dlaczego wygląda na duży</a> · <a href="#analiza">Sprawdź prawdziwy rozmiar</a> · <a href="#czyszczenie">Wyczyść bezpiecznie</a> · <a href="#resetbase">Opcja ResetBase</a> · <a href="#nigdy">Dlaczego ręczne usuwanie psuje system</a> · <a href="#jednym-kliknieciem">Kilka kliknięć</a></nav>
+
+      <h2 id="czym">Czym jest WinSxS</h2>
+      <p><code>C:\Windows\WinSxS</code> to magazyn składników. Windows trzyma tam każdy składnik systemu, także starsze wersje zastąpione przez aktualizacje. Gdy instalujesz aktualizację, dodajesz funkcję opcjonalną albo naprawiasz system, Windows bierze pliki z tego magazynu. To nie jest składowisko śmieci: części działającego systemu są powiązane z plikami w nim zapisanymi.</p>
+
+      <h2 id="rozmiar">Dlaczego wygląda na duży</h2>
+      <p>Jeśli otworzysz właściwości folderu w Eksploratorze plików, rozmiar jest zawyżony. Wiele plików w WinSxS to twarde linki: ten sam plik występuje jednocześnie w WinSxS i w <code>System32</code>, a Eksplorator liczy go dwa razy. Rzeczywiste miejsce zajmowane przez magazyn składników jest mniejsze niż to, co pokazuje Eksplorator. Skasowanie "wielkiego folderu" nie da więc oczekiwanego miejsca, a usunie pliki, których Windows właśnie używa.</p>
+
+      <h2 id="analiza">Sprawdź prawdziwy rozmiar</h2>
+      <p>Otwórz <b>Terminal (administrator)</b> i wpisz:</p>
+      <p><code>Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore</code></p>
+      <p>Raport pokazuje rozmiar widziany przez Eksplorator, rozmiar rzeczywisty, ile jest współdzielone z Windows, ile to kopie zapasowe i wyłączone funkcje oraz czy zalecane jest czyszczenie. Liczba, która się liczy, to część, którą da się naprawdę odzyskać. Jeśli raport mówi, że czyszczenie nie jest zalecane, niewiele zyskasz i możesz na tym skończyć.</p>
+
+      <h2 id="czyszczenie">Wyczyść bezpiecznie</h2>
+      <p>Obsługiwany sposób na zmniejszenie magazynu to wbudowane czyszczenie. Z tego samego terminala administratora:</p>
+      <p><code>Dism.exe /Online /Cleanup-Image /StartComponentCleanup</code></p>
+      <p>Usuwa to zastąpione wersje składników, które nie są już potrzebne. Windows uruchamia to też sam jako zaplanowane zadanie (<b>StartComponentCleanup</b> w Harmonogramie zadań, w Microsoft &gt; Windows &gt; Servicing), więc często nie musisz tego robić. Inna droga bez wiersza poleceń to <b>Oczyszczanie dysku</b>: wybierz dysk systemowy, kliknij <b>Oczyść pliki systemowe</b> i zaznacz <b>Oczyszczanie Windows Update</b>.</p>
+
+      <h2 id="resetbase">Opcja ResetBase</h2>
+      <p>W innych poradnikach możesz zobaczyć <code>/StartComponentCleanup /ResetBase</code>. Usuwa ona wszystkie zastąpione wersje, co oszczędza więcej miejsca, ale oznacza też, że nie odinstalujesz już zainstalowanych aktualizacji. Używaj jej tylko wtedy, gdy masz pewność, że system jest stabilny i nie będziesz cofać aktualizacji. W zwykłym domowym użyciu wystarczy proste czyszczenie z góry.</p>
+      <div class="note"><p><b>Nie dotyczy magazynu składników: Windows.old.</b> Ten folder trzyma poprzednią wersję Windows po aktualizacji i usuwa się go w innym miejscu (Ustawienia &gt; System &gt; Pamięć &gt; Pliki tymczasowe). Zobacz <a href="zwolnij-miejsce-na-dysku-windows-11.html">jak zwolnić miejsce na dysku w Windows 11</a>.</p></div>
+
+      <h2 id="nigdy">Dlaczego ręczne usuwanie psuje system</h2>
+      <p>Folder jest chroniony celowo. Żeby kasować w nim pliki, musiałbyś przejąć własność i zmienić uprawnienia, a to jest sygnał ostrzegawczy. Usunięcie plików z WinSxS może sprawić, że Windows Update przestanie działać, funkcje opcjonalne się nie zainstalują, a system nie będzie w stanie się naprawić, bo <code>DISM /Online /Cleanup-Image /RestoreHealth</code> i <code>sfc /scannow</code> opierają się na tym magazynie. Zwykle kończy się to reinstalacją, więc "zaoszczędzone" gigabajty kosztują znacznie więcej, niż są warte.</p>
+      <p>Jeśli dysk jest pełny, lepszymi celami są pliki tymczasowe, nieużywane aplikacje i duże pliki osobiste. Zacznij od poradnika <a href="zwolnij-miejsce-na-dysku-windows-11.html">jak zwolnić miejsce na dysku w Windows 11</a> i utwórz <a href="punkt-przywracania-windows-11.html">punkt przywracania</a> przed większym czyszczeniem.</p>
+      <h2 id="jednym-kliknieciem">Bezpieczna strona czyszczenia, z poleceniami DISM pokazanymi najpierw</h2>
+      <p>windowscleaner nie kasuje WinSxS ręcznie. Jego narzędzia systemowe uruchamiają standardowe polecenia Windows, takie jak SFC i DISM, a program pokazuje podgląd każdego polecenia przed uruchomieniem, więc widzisz, co się wydarzy. Czyszczenie plików tymczasowych obejmuje to, co jest bezpieczne, ze skanem na początku i bez usuwania, dopóki tego nie zaznaczysz. Program nie jest open source, ale nie ma reklam ani telemetrii, a darmowy podgląd pokazuje każdą zmianę, zanim zapłacisz.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">Klucz na 30 dni · kod WINDOWS = 20% taniej</span>
+          <div class="price-big"><b class="price">8 zł</b><span>/ 30 dni</span></div>
+          <p class="muted">Jednorazowa płatność, bez subskrypcji, nic nie odnawia się samo. Wpisz kod <code>WINDOWS</code> przy płatności, a zapłacisz 20% mniej (6,40 zł).</p>
+          <ul><li><svg><use href="#i-check"/></svg>DISM i SFC z poleceniem pokazanym przed uruchomieniem</li><li><svg><use href="#i-check"/></svg>Najpierw skan, kasujesz tylko to, co zaznaczysz</li><li><svg><use href="#i-check"/></svg>Punkt przywracania proponowany przed pierwszą zmianą</li><li><svg><use href="#i-check"/></svg>Tryb podglądu: zobacz, co by się zmieniło, bez zmieniania</li><li><svg><use href="#i-check"/></svg>Bez reklam i bez telemetrii w samej aplikacji</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Kup klucz 20% taniej</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Jeszcze się wahasz? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Pobierz darmowy podgląd</u></a> i zobacz każdą zmianę, zanim zapłacisz.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Przeczytaj też</h3>
+        <ul><li><a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak bezpiecznie zwolnić miejsce na dysku w Windows 11</a></li><li><a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></li><li><a href="przyspiesz-windows-11.html">Jak bezpiecznie przyspieszyć Windows 11</a></li><li><a href="../">windowscleaner: bezpieczna optymalizacja Windows</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Poradniki:</b> <a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a> <a href="usun-zbedne-aplikacje-windows-11.html">Jak usunąć zbędne aplikacje z Windows 11</a> <a href="wylacz-reklamy-windows-11.html">Jak wyłączyć reklamy w Windows 11</a> <a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak zwolnić miejsce na dysku w Windows 11</a> <a href="folder-winsxs-windows-11.html">Czy można usunąć folder WinSxS</a> <a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></p>
+    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+  </footer>
+
+  <script src="../../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

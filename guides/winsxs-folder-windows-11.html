@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can You Delete the WinSxS Folder in Windows 11?</title>
+  <meta name="description" content="Short answer: no. Learn what the WinSxS folder is, why it looks huge, how to check its real size with DISM and how to shrink it safely without breaking Windows Update.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/guides/winsxs-folder-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/winsxs-folder-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/folder-winsxs-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/winsxs-folder-windows-11.html">
+  <meta property="og:title" content="Can You Delete the WinSxS Folder in Windows 11?">
+  <meta property="og:description" content="Short answer: no. Learn what the WinSxS folder is, why it looks huge, how to check its real size with DISM and how to shrink it safely without breaking Windows Update.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/guides/winsxs-folder-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/cleanup.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - home page">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#features">Features</a>
+      <a href="../#safety">Safety</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guides/disable-telemetry-windows-11.html" class="active">Guides</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../pl/poradniki/folder-winsxs-windows-11.html" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="eyebrow">CLEANUP GUIDE</p>
+      <h1>Can you delete the <span class="grad-text">WinSxS</span> folder in Windows 11?</h1>
+      <p class="lead">Short answer: no, not by hand. The WinSxS folder is the component store that Windows needs for updates, repairs and optional features. It often looks like it takes 10 GB or more, but that number is misleading. Here is what it really contains and the supported way to reduce it.</p>
+      <nav class="toc"><b>On this page</b><a href="#what">What WinSxS is</a> · <a href="#size">Why it looks so big</a> · <a href="#analyze">Check the real size</a> · <a href="#clean">Clean it safely</a> · <a href="#resetbase">The ResetBase option</a> · <a href="#never">Why manual deletion breaks Windows</a> · <a href="#one-click">One click</a></nav>
+
+      <h2 id="what">What WinSxS is</h2>
+      <p><code>C:\Windows\WinSxS</code> is the component store. Windows keeps every system component there, including older versions that were replaced by updates. When you install an update, add an optional feature or repair the system, Windows takes files from this store. It is not a cache of junk: parts of the running system are linked to files in it.</p>
+
+      <h2 id="size">Why it looks so big</h2>
+      <p>If you open the folder properties in File Explorer, the size is overstated. Many files in WinSxS are hard links: the same file appears both in WinSxS and in <code>System32</code>, and Explorer counts it twice. The real space used by the component store is smaller than what Explorer reports. So deleting "the big folder" would not give you the space you expect, and it would remove files Windows is actively using.</p>
+
+      <h2 id="analyze">Check the real size</h2>
+      <p>Open <b>Terminal (Admin)</b> and run:</p>
+      <p><code>Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore</code></p>
+      <p>The report shows the size as Explorer sees it, the actual size, how much is shared with Windows, how much is backups and disabled features, and whether cleanup is recommended. The number to look at is the part that can really be reclaimed. If the report says cleanup is not recommended, there is little to gain, and you can stop here.</p>
+
+      <h2 id="clean">Clean it safely</h2>
+      <p>The supported way to shrink the store is the built-in cleanup. From the same admin terminal:</p>
+      <p><code>Dism.exe /Online /Cleanup-Image /StartComponentCleanup</code></p>
+      <p>This removes superseded versions of components that are no longer needed. Windows also runs this on its own as a scheduled task (<b>StartComponentCleanup</b> in Task Scheduler, under Microsoft &gt; Windows &gt; Servicing), so you often do not need to do it. Another route with no command line is <b>Disk Cleanup</b>: pick the system drive, click <b>Clean up system files</b> and tick <b>Windows Update Cleanup</b>.</p>
+
+      <h2 id="resetbase">The ResetBase option</h2>
+      <p>You may see <code>/StartComponentCleanup /ResetBase</code> in other guides. It removes all superseded versions, which saves more space, but it also means you can no longer uninstall the updates that are already installed. Use it only if you are sure the system is stable and you do not need to roll back an update. For normal home use, the plain cleanup above is enough.</p>
+      <div class="note"><p><b>Not related to the component store: Windows.old.</b> That folder holds your previous Windows version after an upgrade and is removed in a different place (Settings &gt; System &gt; Storage &gt; Temporary files). See <a href="free-up-disk-space-windows-11.html">how to free up disk space in Windows 11</a>.</p></div>
+
+      <h2 id="never">Why manual deletion breaks Windows</h2>
+      <p>The folder is protected on purpose. To delete files in it you would have to take ownership and change permissions, and that is the warning sign. Removing files from WinSxS can make Windows Update fail, stop optional features from installing, and leave the system unable to repair itself, because <code>DISM /Online /Cleanup-Image /RestoreHealth</code> and <code>sfc /scannow</code> rely on the store. The usual result is a reinstall, so the "saved" gigabytes cost far more than they are worth.</p>
+      <p>If your disk is full, the better targets are temporary files, unused apps and large personal files. Start with the guide on <a href="free-up-disk-space-windows-11.html">freeing up disk space in Windows 11</a>, and create a <a href="create-restore-point-windows-11.html">restore point</a> before any bigger cleanup.</p>
+      <h2 id="one-click">The safe side of cleanup, with the DISM commands shown first</h2>
+      <p>windowscleaner does not delete WinSxS by hand. Its system tools run the standard Windows commands such as SFC and DISM, and the app shows a preview of each command before it runs, so you see what will happen. The temporary-files cleanup covers what is safe to remove, with a scan first and nothing deleted until you select it. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">30-day key · code WINDOWS = 20% off</span>
+          <div class="price-big"><b class="price"><span class="approx">~</span>$2</b><span>/ 30 days</span></div>
+          <p class="muted">8 PLN, charged in Polish złoty (your bank converts it). One-time payment, no subscription, nothing renews on its own. Enter the code <code>WINDOWS</code> at checkout to get 20% off.</p>
+          <ul><li><svg><use href="#i-check"/></svg>DISM and SFC with the command shown before it runs</li><li><svg><use href="#i-check"/></svg>Cleanup scan first, you delete only what you select</li><li><svg><use href="#i-check"/></svg>Restore point offered before the first change</li><li><svg><use href="#i-check"/></svg>Preview mode: see what would change without changing it</li><li><svg><use href="#i-check"/></svg>No ads and no telemetry in the app itself</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Buy a key with 20% off</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Not sure yet? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Download the free preview</u></a> and see every change before you pay.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Read next</h3>
+        <ul><li><a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11 safely</a></li><li><a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></li><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a> <a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a> <a href="disable-ads-windows-11.html">How to disable ads in Windows 11</a> <a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11</a> <a href="winsxs-folder-windows-11.html">Can you delete the WinSxS folder</a> <a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+  </footer>
+
+  <script src="../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>

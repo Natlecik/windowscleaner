@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Free Up Disk Space in Windows 11 Safely</title>
+  <meta name="description" content="Free up disk space in Windows 11 without breaking anything: Storage settings, temporary files, Storage Sense, Windows.old, hibernation file and the folders you should never delete by hand.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="canonical" href="https://natlecik.github.io/windowscleaner/guides/free-up-disk-space-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://natlecik.github.io/windowscleaner/guides/free-up-disk-space-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://natlecik.github.io/windowscleaner/pl/poradniki/zwolnij-miejsce-na-dysku-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://natlecik.github.io/windowscleaner/guides/free-up-disk-space-windows-11.html">
+  <meta property="og:title" content="How to Free Up Disk Space in Windows 11 Safely">
+  <meta property="og:description" content="Free up disk space in Windows 11 without breaking anything: Storage settings, temporary files, Storage Sense, Windows.old, hibernation file and the folders you should never delete by hand.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://natlecik.github.io/windowscleaner/guides/free-up-disk-space-windows-11.html">
+  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://natlecik.github.io/windowscleaner/assets/cleanup.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=1.2.0">
+</head>
+<body class="guide">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="promo-bar" id="promoBar">
+    <a href="../#pricing"><span>20% off with code <code>WINDOWS</code></span><span class="go">See pricing<svg><use href="#i-arrow"/></svg></span></a>
+    <button class="promo-close" type="button" aria-label="Hide the discount bar"><svg><use href="#i-x"/></svg></button>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="../" aria-label="windowscleaner - home page">
+      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="../#features">Features</a>
+      <a href="../#safety">Safety</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guides/disable-telemetry-windows-11.html" class="active">Guides</a>
+    </nav>
+    <a class="btn btn-glow btn-sm buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL">
+      <span>Buy a key</span><svg><use href="#i-arrow"/></svg>
+    </a>
+    <a class="lang-switch" href="../pl/poradniki/zwolnij-miejsce-na-dysku-windows-11.html" hreflang="pl" aria-label="Wersja polska"><span class="on">EN</span><span>PL</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main id="top">
+    <article class="article">
+      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="eyebrow">CLEANUP GUIDE</p>
+      <h1>How to free up disk space in <span class="grad-text">Windows 11</span></h1>
+      <p class="lead">A nearly full system drive makes Windows slow and can block updates. The good news is that you can usually recover tens of gigabytes without touching anything risky. This guide goes from the safest steps to the ones that need a decision, and tells you which folders to leave alone.</p>
+      <nav class="toc"><b>On this page</b><a href="#check">See what takes the space</a> · <a href="#temp">Temporary files</a> · <a href="#sense">Storage Sense</a> · <a href="#apps">Apps and large files</a> · <a href="#old">Windows.old</a> · <a href="#hiber">Hibernation file</a> · <a href="#never">Do not delete by hand</a> · <a href="#one-click">One click</a></nav>
+
+      <h2 id="check">1. See what takes the space</h2>
+      <span class="path">Settings &gt; System &gt; Storage</span>
+      <p>Windows shows a bar with categories such as Apps &amp; features, Temporary files, Documents and Other. Click a category to see details. This tells you where to look first, so you do not delete things at random. Before you remove anything big, create a restore point (see our guide on <a href="create-restore-point-windows-11.html">how to create a restore point in Windows 11</a>). It takes a minute.</p>
+
+      <h2 id="temp">2. Remove temporary files</h2>
+      <span class="path">Settings &gt; System &gt; Storage &gt; Temporary files</span>
+      <p>Windows scans and lists what it considers safe to remove. Typical entries are the Recycle Bin, Windows Update Cleanup, Delivery Optimization Files, thumbnails, temporary files and DirectX shader cache. Read the descriptions, tick what you do not need and click <b>Remove files</b>.</p>
+      <div class="note"><p><b>Check the Downloads line.</b> If Windows lists your Downloads folder, ticking it deletes your own files from that folder. Untick it unless you have already sorted them. Also note that clearing Windows Update Cleanup means you can no longer uninstall the latest updates.</p></div>
+      <p>The classic <b>Disk Cleanup</b> tool (<code>cleanmgr</code>) still works too. Choose the drive and click <b>Clean up system files</b> to include update leftovers.</p>
+
+      <h2 id="sense">3. Turn on Storage Sense</h2>
+      <span class="path">Settings &gt; System &gt; Storage &gt; Storage Sense</span>
+      <p>Storage Sense removes temporary files and can empty the Recycle Bin automatically. Switch on automatic cleanup, then open its settings to choose how often it runs and after how many days it empties the Recycle Bin. You can also let it clean the Downloads folder after a set time, but that option is off by default, and for most people it should stay off.</p>
+
+      <h2 id="apps">4. Uninstall apps you do not use and find large files</h2>
+      <span class="path">Settings &gt; Apps &gt; Installed apps</span>
+      <p>Sort the list by <b>Size</b> and uninstall what you really do not use. Games and creative tools are often the biggest. If you have a cloud storage client such as OneDrive, right-click a folder and choose <b>Free up space</b> to keep files online only. For personal files, a free disk usage viewer such as WinDirStat or TreeSize Free draws a map of the biggest folders. Review what it finds before deleting: only remove files you recognize.</p>
+
+      <h2 id="old">5. Windows.old and previous installations</h2>
+      <p>After a major Windows upgrade, the old system is kept in <code>C:\Windows.old</code> so you can roll back. It can take many gigabytes. Windows removes it on its own after a limited time, and you can remove it earlier from <b>Temporary files</b> (the entry is called Previous Windows installation(s) when it exists). Once it is gone you cannot roll back to the old version, so do this only when the new one works fine.</p>
+
+      <h2 id="hiber">6. The hibernation file (optional)</h2>
+      <p><code>hiberfil.sys</code> is a hidden file on the system drive, sized relative to your RAM. It is used for hibernation and for Fast Startup. If you never hibernate, you can remove it from an administrator terminal:</p>
+      <p><code>powercfg /hibernate off</code></p>
+      <p>This also turns off Fast Startup. To get it back, run <code>powercfg /hibernate on</code>. Laptop users who rely on hibernation should leave it alone.</p>
+
+      <h2 id="never">What not to delete by hand</h2>
+      <ul>
+        <li><b>C:\Windows\WinSxS</b>: the component store. Deleting from it breaks updates and repairs. Read <a href="winsxs-folder-windows-11.html">can you delete the WinSxS folder</a> for the safe way to shrink it.</li>
+        <li><b>pagefile.sys</b> and <b>swapfile.sys</b>: Windows uses them as extra memory. Leave them on automatic management.</li>
+        <li><b>C:\Windows\Installer</b> and <b>System Volume Information</b>: needed to repair or uninstall programs and to hold restore points.</li>
+        <li><b>C:\Windows\System32</b> and the driver store: removing files there can stop Windows from booting.</li>
+      </ul>
+      <p>If a cleaning guide tells you to delete any of these, close it. Use the Settings tools above instead, because they know what is safe to remove.</p>
+      <h2 id="one-click">Scan first, delete only what you pick</h2>
+      <p>windowscleaner has a two-step cleanup: a scan shows how much space you would recover in each category (temporary files, Delivery Optimization, Recycle Bin, browser cache), and nothing is deleted until you select it. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay. Files removed from temporary folders do not come back, so check the list. The restore point offered before the first change covers settings, not deleted files.</p>
+      <div class="cta-box price-card">
+        <div class="price-border" aria-hidden="true"></div>
+        <div class="price-inner">
+          <span class="badge">30-day key · code WINDOWS = 20% off</span>
+          <div class="price-big"><b class="price"><span class="approx">~</span>$2</b><span>/ 30 days</span></div>
+          <p class="muted">8 PLN, charged in Polish złoty (your bank converts it). One-time payment, no subscription, nothing renews on its own. Enter the code <code>WINDOWS</code> at checkout to get 20% off.</p>
+          <ul><li><svg><use href="#i-check"/></svg>Scan shows the space you would recover per category</li><li><svg><use href="#i-check"/></svg>You delete only what you select</li><li><svg><use href="#i-check"/></svg>Restore point offered before the first change</li><li><svg><use href="#i-check"/></svg>Preview mode: see what would change without changing it</li><li><svg><use href="#i-check"/></svg>No ads and no telemetry in the app itself</li></ul>
+          <a class="btn btn-glow btn-lg buy-link" href="https://buy.polar.sh/polar_cl_jQVjpCQQYGVCKfpEwauQuea7Ijj3nEO8CMZjH3EPIhL"><svg><use href="#i-key"/></svg><span>Buy a key with 20% off</span><svg><use href="#i-arrow"/></svg></a>
+          <p class="pay">Not sure yet? <a href="https://github.com/Natlecik/windowscleaner/releases/latest"><u>Download the free preview</u></a> and see every change before you pay.</p>
+        </div>
+      </div>
+      <div class="related">
+        <h3>Read next</h3>
+        <ul><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="winsxs-folder-windows-11.html">Can you delete the WinSxS folder in Windows 11?</a></li><li><a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+    </div>
+    <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a> <a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a> <a href="disable-ads-windows-11.html">How to disable ads in Windows 11</a> <a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11</a> <a href="winsxs-folder-windows-11.html">Can you delete the WinSxS folder</a> <a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+  </footer>
+
+  <script src="../js/site.js?v=1.2.0" defer></script>
+</body>
+</html>
