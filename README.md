@@ -2,7 +2,7 @@
 
 Safe optimization for Windows 10 and 11 - button by button, with a backup of every change.
 
-**Website:** https://natlecik.github.io/windowscleaner/ · **Polska wersja:** https://natlecik.github.io/windowscleaner/pl/
+**Website:** https://windowscleaner.pl/ · **Polska wersja:** https://windowscleaner.pl/pl/
 
 - Two-step disk cleanup (scan first, then delete)
 - Performance, privacy, services, startup, bloatware, system tools
@@ -31,7 +31,7 @@ Windows is a trademark of Microsoft Corporation; windowscleaner is not affiliate
 
 Bezpieczna optymalizacja Windows 10 i 11 - przycisk po przycisku, z kopią zapasową każdej zmiany. Program jest po angielsku i po polsku (Ustawienia → Language · Język).
 
-Najnowszy instalator: **[Releases → najnowsza wersja](https://github.com/Natlecik/windowscleaner/releases/latest)**. Bez klucza aplikacja działa w trybie podglądu. Klucz kupisz na [stronie](https://natlecik.github.io/windowscleaner/pl/).
+Najnowszy instalator: **[Releases → najnowsza wersja](https://github.com/Natlecik/windowscleaner/releases/latest)**. Bez klucza aplikacja działa w trybie podglądu. Klucz kupisz na [stronie](https://windowscleaner.pl/pl/).
 
 **To nie jest projekt open source.** Kod źródłowy aplikacji nie jest publiczny. To repozytorium zawiera wyłącznie stronę produktu i instalatory. Wszelkie prawa zastrzeżone.
 </details>
