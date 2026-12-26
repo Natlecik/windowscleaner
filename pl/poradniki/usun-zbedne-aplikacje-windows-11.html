@@ -6,17 +6,17 @@
   <title>Jak usunąć zbędne aplikacje i bloatware z Windows 11</title>
   <meta name="description" content="Usuń fabrycznie zainstalowane aplikacje z Windows 11 bezpiecznie: odinstalowanie z Ustawień, PowerShell i Get-AppxPackage z listą aplikacji, które można usunąć, oraz jak je przywrócić.">
   <meta name="theme-color" content="#0a0b10">
-  <link rel="canonical" href="https://windowscleaner.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
-  <link rel="alternate" hreflang="en" href="https://windowscleaner.pl/guides/remove-bloatware-windows-11.html">
-  <link rel="alternate" hreflang="pl" href="https://windowscleaner.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
-  <link rel="alternate" hreflang="x-default" href="https://windowscleaner.pl/guides/remove-bloatware-windows-11.html">
+  <link rel="canonical" href="https://sweepbyte.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://sweepbyte.pl/guides/remove-bloatware-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://sweepbyte.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://sweepbyte.pl/guides/remove-bloatware-windows-11.html">
   <meta property="og:title" content="Jak usunąć zbędne aplikacje i bloatware z Windows 11">
   <meta property="og:description" content="Usuń fabrycznie zainstalowane aplikacje z Windows 11 bezpiecznie: odinstalowanie z Ustawień, PowerShell i Get-AppxPackage z listą aplikacji, które można usunąć, oraz jak je przywrócić.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://windowscleaner.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
-  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:url" content="https://sweepbyte.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
+  <meta property="og:site_name" content="SweepByte">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:image" content="https://windowscleaner.pl/assets/cleanup.webp">
+  <meta property="og:image" content="https://sweepbyte.pl/assets/cleanup.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="stylesheet" href="../../css/style.css?v=1.2.0">
@@ -39,8 +39,8 @@
   </div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="../" aria-label="windowscleaner - strona główna">
-      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    <a class="brand" href="../" aria-label="SweepByte - strona główna">
+      <span class="brand-logo">W</span><span class="brand-name">SweepByte</span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="../#funkcje">Funkcje</a>
@@ -58,7 +58,7 @@
 
   <main id="top">
     <article class="article">
-      <p class="crumbs"><a href="../">windowscleaner</a> / Poradniki</p>
+      <p class="crumbs"><a href="../">SweepByte</a> / Poradniki</p>
       <p class="eyebrow">PORADNIK: PORZĄDKI</p>
       <h1>Jak usunąć bloatware z <span class="grad-text">Windows 11</span></h1>
       <p class="lead">Nowy komputer z Windows 11 zwykle ma aplikacje, o które nikt nie prosił: wiadomości i pogodę, pasjansa, próbny antywirus, narzędzia producenta, czasem gry w stylu Candy Crush. Zajmują miejsce, część działa w tle, a niektóre pokazują reklamy. Oto jak je usunąć porządnie: od bezpiecznej drogi przez Ustawienia po PowerShell, oraz jak coś przywrócić, jeśli usuniesz za dużo.</p>
@@ -112,8 +112,8 @@
       <p><code>Get-AppxPackage -AllUsers Microsoft.BingNews | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppxManifest.xml" }</code></p>
       <p>Jeśli zepsuło się coś ważnego, wpisz w Start <b>Utwórz punkt przywracania</b>, kliknij <b>Przywracanie systemu</b> i wybierz punkt z początku. W ostateczności <b>Ustawienia &gt; System &gt; Odzyskiwanie &gt; Zresetuj ten komputer</b> instaluje Windows od nowa i zachowuje Twoje pliki.</p>
 
-      <h2 id="jednym-kliknieciem">Kilka kliknięć w windowscleaner</h2>
-      <p>Wpisywanie nazw pakietów jednorazowo jest w porządku, ale łatwo się pomylić. windowscleaner ma moduł <b>Aplikacje</b>, który wyświetla zainstalowane aplikacje, oznacza te bezpieczne do usunięcia i trzyma składniki systemu z dala od ryzyka. Każde usunięcie pokazuje najpierw poziom ryzyka, a przed każdą zmianą aplikacja zapisuje kopię zapasową, więc <b>Cofnij</b> przywraca poprzedni stan jednym kliknięciem. Proponuje też punkt przywracania przed pierwszą zmianą. Program nie jest open source, ale nie ma reklam ani telemetrii, a darmowy podgląd pokazuje każdą zmianę, zanim zapłacisz.</p>
+      <h2 id="jednym-kliknieciem">Kilka kliknięć w SweepByte</h2>
+      <p>Wpisywanie nazw pakietów jednorazowo jest w porządku, ale łatwo się pomylić. SweepByte ma moduł <b>Aplikacje</b>, który wyświetla zainstalowane aplikacje, oznacza te bezpieczne do usunięcia i trzyma składniki systemu z dala od ryzyka. Każde usunięcie pokazuje najpierw poziom ryzyka, a przed każdą zmianą aplikacja zapisuje kopię zapasową, więc <b>Cofnij</b> przywraca poprzedni stan jednym kliknięciem. Proponuje też punkt przywracania przed pierwszą zmianą. Program nie jest open source, ale nie ma reklam ani telemetrii, a darmowy podgląd pokazuje każdą zmianę, zanim zapłacisz.</p>
       <div class="cta-box price-card">
         <div class="price-border" aria-hidden="true"></div>
         <div class="price-inner">
@@ -127,18 +127,18 @@
       </div>
       <div class="related">
         <h3>Przeczytaj też</h3>
-        <ul><li><a href="wylacz-reklamy-windows-11.html">Jak wyłączyć reklamy i rekomendacje w Windows 11</a></li><li><a href="przyspiesz-windows-11.html">Jak bezpiecznie przyspieszyć Windows 11</a></li><li><a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></li><li><a href="../">windowscleaner: bezpieczna optymalizacja Windows</a></li></ul>
+        <ul><li><a href="wylacz-reklamy-windows-11.html">Jak wyłączyć reklamy i rekomendacje w Windows 11</a></li><li><a href="przyspiesz-windows-11.html">Jak bezpiecznie przyspieszyć Windows 11</a></li><li><a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></li><li><a href="../">SweepByte: bezpieczna optymalizacja Windows</a></li></ul>
       </div>
     </article>
   </main>
 
   <footer class="footer">
     <div class="footer-top">
-      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">SweepByte</span></a>
     </div>
     <p class="footer-links"><b>Poradniki:</b> <a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a> <a href="usun-zbedne-aplikacje-windows-11.html">Jak usunąć zbędne aplikacje z Windows 11</a> <a href="wylacz-reklamy-windows-11.html">Jak wyłączyć reklamy w Windows 11</a> <a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak zwolnić miejsce na dysku w Windows 11</a> <a href="folder-winsxs-windows-11.html">Czy można usunąć folder WinSxS</a> <a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></p>
-    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
-    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - SweepByte nie jest powiązany z firmą Microsoft.</p>
+    <p class="muted small">© 2026 SweepByte · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
   </footer>
 
   <script src="../../js/site.js?v=1.2.0" defer></script>

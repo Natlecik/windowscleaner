@@ -6,17 +6,17 @@
   <title>Can You Delete the WinSxS Folder in Windows 11?</title>
   <meta name="description" content="Short answer: no. Learn what the WinSxS folder is, why it looks huge, how to check its real size with DISM and how to shrink it safely without breaking Windows Update.">
   <meta name="theme-color" content="#0a0b10">
-  <link rel="canonical" href="https://windowscleaner.pl/guides/winsxs-folder-windows-11.html">
-  <link rel="alternate" hreflang="en" href="https://windowscleaner.pl/guides/winsxs-folder-windows-11.html">
-  <link rel="alternate" hreflang="pl" href="https://windowscleaner.pl/pl/poradniki/folder-winsxs-windows-11.html">
-  <link rel="alternate" hreflang="x-default" href="https://windowscleaner.pl/guides/winsxs-folder-windows-11.html">
+  <link rel="canonical" href="https://sweepbyte.pl/guides/winsxs-folder-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://sweepbyte.pl/guides/winsxs-folder-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://sweepbyte.pl/pl/poradniki/folder-winsxs-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://sweepbyte.pl/guides/winsxs-folder-windows-11.html">
   <meta property="og:title" content="Can You Delete the WinSxS Folder in Windows 11?">
   <meta property="og:description" content="Short answer: no. Learn what the WinSxS folder is, why it looks huge, how to check its real size with DISM and how to shrink it safely without breaking Windows Update.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://windowscleaner.pl/guides/winsxs-folder-windows-11.html">
-  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:url" content="https://sweepbyte.pl/guides/winsxs-folder-windows-11.html">
+  <meta property="og:site_name" content="SweepByte">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://windowscleaner.pl/assets/cleanup.webp">
+  <meta property="og:image" content="https://sweepbyte.pl/assets/cleanup.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="stylesheet" href="../css/style.css?v=1.2.0">
@@ -39,8 +39,8 @@
   </div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="../" aria-label="windowscleaner - home page">
-      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    <a class="brand" href="../" aria-label="SweepByte - home page">
+      <span class="brand-logo">W</span><span class="brand-name">SweepByte</span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="../#features">Features</a>
@@ -58,7 +58,7 @@
 
   <main id="top">
     <article class="article">
-      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="crumbs"><a href="../">SweepByte</a> / Guides</p>
       <p class="eyebrow">CLEANUP GUIDE</p>
       <h1>Can you delete the <span class="grad-text">WinSxS</span> folder in Windows 11?</h1>
       <p class="lead">Short answer: no, not by hand. The WinSxS folder is the component store that Windows needs for updates, repairs and optional features. It often looks like it takes 10 GB or more, but that number is misleading. Here is what it really contains and the supported way to reduce it.</p>
@@ -88,7 +88,7 @@
       <p>The folder is protected on purpose. To delete files in it you would have to take ownership and change permissions, and that is the warning sign. Removing files from WinSxS can make Windows Update fail, stop optional features from installing, and leave the system unable to repair itself, because <code>DISM /Online /Cleanup-Image /RestoreHealth</code> and <code>sfc /scannow</code> rely on the store. The usual result is a reinstall, so the "saved" gigabytes cost far more than they are worth.</p>
       <p>If your disk is full, the better targets are temporary files, unused apps and large personal files. Start with the guide on <a href="free-up-disk-space-windows-11.html">freeing up disk space in Windows 11</a>, and create a <a href="create-restore-point-windows-11.html">restore point</a> before any bigger cleanup.</p>
       <h2 id="one-click">The safe side of cleanup, with the DISM commands shown first</h2>
-      <p>windowscleaner does not delete WinSxS by hand. Its system tools run the standard Windows commands such as SFC and DISM, and the app shows a preview of each command before it runs, so you see what will happen. The temporary-files cleanup covers what is safe to remove, with a scan first and nothing deleted until you select it. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay.</p>
+      <p>SweepByte does not delete WinSxS by hand. Its system tools run the standard Windows commands such as SFC and DISM, and the app shows a preview of each command before it runs, so you see what will happen. The temporary-files cleanup covers what is safe to remove, with a scan first and nothing deleted until you select it. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay.</p>
       <div class="cta-box price-card">
         <div class="price-border" aria-hidden="true"></div>
         <div class="price-inner">
@@ -102,18 +102,18 @@
       </div>
       <div class="related">
         <h3>Read next</h3>
-        <ul><li><a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11 safely</a></li><li><a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></li><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+        <ul><li><a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11 safely</a></li><li><a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></li><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="../">SweepByte: safe Windows optimization</a></li></ul>
       </div>
     </article>
   </main>
 
   <footer class="footer">
     <div class="footer-top">
-      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">SweepByte</span></a>
     </div>
     <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a> <a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a> <a href="disable-ads-windows-11.html">How to disable ads in Windows 11</a> <a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11</a> <a href="winsxs-folder-windows-11.html">Can you delete the WinSxS folder</a> <a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></p>
-    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
-    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - SweepByte is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 SweepByte · This website uses no cookies and no tracking tools.</p>
   </footer>
 
   <script src="../js/site.js?v=1.2.0" defer></script>

@@ -6,17 +6,17 @@
   <title>How to Remove Bloatware and Preinstalled Apps in Windows 11</title>
   <meta name="description" content="Remove preinstalled apps from Windows 11 safely: uninstall from Settings, use PowerShell Get-AppxPackage with a list of apps that are safe to remove, and learn how to bring them back.">
   <meta name="theme-color" content="#0a0b10">
-  <link rel="canonical" href="https://windowscleaner.pl/guides/remove-bloatware-windows-11.html">
-  <link rel="alternate" hreflang="en" href="https://windowscleaner.pl/guides/remove-bloatware-windows-11.html">
-  <link rel="alternate" hreflang="pl" href="https://windowscleaner.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
-  <link rel="alternate" hreflang="x-default" href="https://windowscleaner.pl/guides/remove-bloatware-windows-11.html">
+  <link rel="canonical" href="https://sweepbyte.pl/guides/remove-bloatware-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://sweepbyte.pl/guides/remove-bloatware-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://sweepbyte.pl/pl/poradniki/usun-zbedne-aplikacje-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://sweepbyte.pl/guides/remove-bloatware-windows-11.html">
   <meta property="og:title" content="How to Remove Bloatware and Preinstalled Apps in Windows 11">
   <meta property="og:description" content="Remove preinstalled apps from Windows 11 safely: uninstall from Settings, use PowerShell Get-AppxPackage with a list of apps that are safe to remove, and learn how to bring them back.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://windowscleaner.pl/guides/remove-bloatware-windows-11.html">
-  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:url" content="https://sweepbyte.pl/guides/remove-bloatware-windows-11.html">
+  <meta property="og:site_name" content="SweepByte">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://windowscleaner.pl/assets/cleanup.webp">
+  <meta property="og:image" content="https://sweepbyte.pl/assets/cleanup.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="stylesheet" href="../css/style.css?v=1.2.0">
@@ -39,8 +39,8 @@
   </div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="../" aria-label="windowscleaner - home page">
-      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    <a class="brand" href="../" aria-label="SweepByte - home page">
+      <span class="brand-logo">W</span><span class="brand-name">SweepByte</span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="../#features">Features</a>
@@ -58,7 +58,7 @@
 
   <main id="top">
     <article class="article">
-      <p class="crumbs"><a href="../">windowscleaner</a> / Guides</p>
+      <p class="crumbs"><a href="../">SweepByte</a> / Guides</p>
       <p class="eyebrow">CLEANUP GUIDE</p>
       <h1>How to remove bloatware from <span class="grad-text">Windows 11</span></h1>
       <p class="lead">A fresh Windows 11 PC usually comes with apps you never asked for: news and weather widgets, a solitaire collection, trial antivirus, manufacturer utilities, sometimes games like Candy Crush. They take disk space, some run in the background and a few add ads. Here is how to remove them properly, from the safe Settings route to PowerShell, and how to get anything back if you remove too much.</p>
@@ -112,8 +112,8 @@
       <p><code>Get-AppxPackage -AllUsers Microsoft.BingNews | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppxManifest.xml" }</code></p>
       <p>If something important broke, open Start, type <b>Create a restore point</b>, click <b>System Restore</b> and pick the point you made at the start. As a last resort, <b>Settings &gt; System &gt; Recovery &gt; Reset this PC</b> reinstalls Windows and keeps your files.</p>
 
-      <h2 id="one-click">Do it in a few clicks with windowscleaner</h2>
-      <p>Typing package names is fine once, but easy to get wrong. windowscleaner has an <b>Apps</b> module that lists installed apps, marks the ones that are safe to remove and keeps system components out of the way. Each removal shows its risk level first, and before every change the app saves a backup, so <b>Undo</b> brings the previous state back with one click. It also offers a restore point before the first change. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay.</p>
+      <h2 id="one-click">Do it in a few clicks with SweepByte</h2>
+      <p>Typing package names is fine once, but easy to get wrong. SweepByte has an <b>Apps</b> module that lists installed apps, marks the ones that are safe to remove and keeps system components out of the way. Each removal shows its risk level first, and before every change the app saves a backup, so <b>Undo</b> brings the previous state back with one click. It also offers a restore point before the first change. The app is not open source, but it contains no ads and no telemetry, and the free preview shows every change before you pay.</p>
       <div class="cta-box price-card">
         <div class="price-border" aria-hidden="true"></div>
         <div class="price-inner">
@@ -127,18 +127,18 @@
       </div>
       <div class="related">
         <h3>Read next</h3>
-        <ul><li><a href="disable-ads-windows-11.html">How to disable ads and recommendations in Windows 11</a></li><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></li><li><a href="../">windowscleaner: safe Windows optimization</a></li></ul>
+        <ul><li><a href="disable-ads-windows-11.html">How to disable ads and recommendations in Windows 11</a></li><li><a href="speed-up-windows-11.html">How to speed up Windows 11 safely</a></li><li><a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></li><li><a href="../">SweepByte: safe Windows optimization</a></li></ul>
       </div>
     </article>
   </main>
 
   <footer class="footer">
     <div class="footer-top">
-      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">SweepByte</span></a>
     </div>
     <p class="footer-links"><b>Guides:</b> <a href="disable-telemetry-windows-11.html">How to disable telemetry in Windows 11</a> <a href="speed-up-windows-11.html">How to speed up Windows 11</a> <a href="remove-bloatware-windows-11.html">How to remove bloatware in Windows 11</a> <a href="disable-ads-windows-11.html">How to disable ads in Windows 11</a> <a href="free-up-disk-space-windows-11.html">How to free up disk space in Windows 11</a> <a href="winsxs-folder-windows-11.html">Can you delete the WinSxS folder</a> <a href="create-restore-point-windows-11.html">How to create a restore point in Windows 11</a></p>
-    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - windowscleaner is not affiliated with Microsoft.</p>
-    <p class="muted small">© 2026 windowscleaner · This website uses no cookies and no tracking tools.</p>
+    <p class="muted small">Payments and taxes are handled by Polar Software, Inc. (merchant of record). Windows is a trademark of Microsoft Corporation - SweepByte is not affiliated with Microsoft.</p>
+    <p class="muted small">© 2026 SweepByte · This website uses no cookies and no tracking tools.</p>
   </footer>
 
   <script src="../js/site.js?v=1.2.0" defer></script>

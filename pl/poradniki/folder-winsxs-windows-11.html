@@ -6,17 +6,17 @@
   <title>Czy można usunąć folder WinSxS w Windows 11?</title>
   <meta name="description" content="Krótka odpowiedź: nie. Dowiedz się, czym jest folder WinSxS, dlaczego wygląda na ogromny, jak sprawdzić jego prawdziwy rozmiar przez DISM i jak go bezpiecznie zmniejszyć.">
   <meta name="theme-color" content="#0a0b10">
-  <link rel="canonical" href="https://windowscleaner.pl/pl/poradniki/folder-winsxs-windows-11.html">
-  <link rel="alternate" hreflang="en" href="https://windowscleaner.pl/guides/winsxs-folder-windows-11.html">
-  <link rel="alternate" hreflang="pl" href="https://windowscleaner.pl/pl/poradniki/folder-winsxs-windows-11.html">
-  <link rel="alternate" hreflang="x-default" href="https://windowscleaner.pl/guides/winsxs-folder-windows-11.html">
+  <link rel="canonical" href="https://sweepbyte.pl/pl/poradniki/folder-winsxs-windows-11.html">
+  <link rel="alternate" hreflang="en" href="https://sweepbyte.pl/guides/winsxs-folder-windows-11.html">
+  <link rel="alternate" hreflang="pl" href="https://sweepbyte.pl/pl/poradniki/folder-winsxs-windows-11.html">
+  <link rel="alternate" hreflang="x-default" href="https://sweepbyte.pl/guides/winsxs-folder-windows-11.html">
   <meta property="og:title" content="Czy można usunąć folder WinSxS w Windows 11?">
   <meta property="og:description" content="Krótka odpowiedź: nie. Dowiedz się, czym jest folder WinSxS, dlaczego wygląda na ogromny, jak sprawdzić jego prawdziwy rozmiar przez DISM i jak go bezpiecznie zmniejszyć.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://windowscleaner.pl/pl/poradniki/folder-winsxs-windows-11.html">
-  <meta property="og:site_name" content="windowscleaner">
+  <meta property="og:url" content="https://sweepbyte.pl/pl/poradniki/folder-winsxs-windows-11.html">
+  <meta property="og:site_name" content="SweepByte">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:image" content="https://windowscleaner.pl/assets/cleanup.webp">
+  <meta property="og:image" content="https://sweepbyte.pl/assets/cleanup.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <link rel="stylesheet" href="../../css/style.css?v=1.2.0">
@@ -39,8 +39,8 @@
   </div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="../" aria-label="windowscleaner - strona główna">
-      <span class="brand-logo">W</span><span class="brand-name">windowscleaner</span>
+    <a class="brand" href="../" aria-label="SweepByte - strona główna">
+      <span class="brand-logo">W</span><span class="brand-name">SweepByte</span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="../#funkcje">Funkcje</a>
@@ -58,7 +58,7 @@
 
   <main id="top">
     <article class="article">
-      <p class="crumbs"><a href="../">windowscleaner</a> / Poradniki</p>
+      <p class="crumbs"><a href="../">SweepByte</a> / Poradniki</p>
       <p class="eyebrow">PORADNIK CZYSZCZENIA</p>
       <h1>Czy można usunąć folder <span class="grad-text">WinSxS</span> w Windows 11?</h1>
       <p class="lead">Krótka odpowiedź: nie, nie ręcznie. Folder WinSxS to magazyn składników, którego Windows potrzebuje do aktualizacji, napraw i funkcji opcjonalnych. Często wygląda, jakby zajmował 10 GB lub więcej, ale ta liczba wprowadza w błąd. Oto, co naprawdę zawiera, i obsługiwany sposób na jego zmniejszenie.</p>
@@ -88,7 +88,7 @@
       <p>Folder jest chroniony celowo. Żeby kasować w nim pliki, musiałbyś przejąć własność i zmienić uprawnienia, a to jest sygnał ostrzegawczy. Usunięcie plików z WinSxS może sprawić, że Windows Update przestanie działać, funkcje opcjonalne się nie zainstalują, a system nie będzie w stanie się naprawić, bo <code>DISM /Online /Cleanup-Image /RestoreHealth</code> i <code>sfc /scannow</code> opierają się na tym magazynie. Zwykle kończy się to reinstalacją, więc "zaoszczędzone" gigabajty kosztują znacznie więcej, niż są warte.</p>
       <p>Jeśli dysk jest pełny, lepszymi celami są pliki tymczasowe, nieużywane aplikacje i duże pliki osobiste. Zacznij od poradnika <a href="zwolnij-miejsce-na-dysku-windows-11.html">jak zwolnić miejsce na dysku w Windows 11</a> i utwórz <a href="punkt-przywracania-windows-11.html">punkt przywracania</a> przed większym czyszczeniem.</p>
       <h2 id="jednym-kliknieciem">Bezpieczna strona czyszczenia, z poleceniami DISM pokazanymi najpierw</h2>
-      <p>windowscleaner nie kasuje WinSxS ręcznie. Jego narzędzia systemowe uruchamiają standardowe polecenia Windows, takie jak SFC i DISM, a program pokazuje podgląd każdego polecenia przed uruchomieniem, więc widzisz, co się wydarzy. Czyszczenie plików tymczasowych obejmuje to, co jest bezpieczne, ze skanem na początku i bez usuwania, dopóki tego nie zaznaczysz. Program nie jest open source, ale nie ma reklam ani telemetrii, a darmowy podgląd pokazuje każdą zmianę, zanim zapłacisz.</p>
+      <p>SweepByte nie kasuje WinSxS ręcznie. Jego narzędzia systemowe uruchamiają standardowe polecenia Windows, takie jak SFC i DISM, a program pokazuje podgląd każdego polecenia przed uruchomieniem, więc widzisz, co się wydarzy. Czyszczenie plików tymczasowych obejmuje to, co jest bezpieczne, ze skanem na początku i bez usuwania, dopóki tego nie zaznaczysz. Program nie jest open source, ale nie ma reklam ani telemetrii, a darmowy podgląd pokazuje każdą zmianę, zanim zapłacisz.</p>
       <div class="cta-box price-card">
         <div class="price-border" aria-hidden="true"></div>
         <div class="price-inner">
@@ -102,18 +102,18 @@
       </div>
       <div class="related">
         <h3>Przeczytaj też</h3>
-        <ul><li><a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak bezpiecznie zwolnić miejsce na dysku w Windows 11</a></li><li><a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></li><li><a href="przyspiesz-windows-11.html">Jak bezpiecznie przyspieszyć Windows 11</a></li><li><a href="../">windowscleaner: bezpieczna optymalizacja Windows</a></li></ul>
+        <ul><li><a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak bezpiecznie zwolnić miejsce na dysku w Windows 11</a></li><li><a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></li><li><a href="przyspiesz-windows-11.html">Jak bezpiecznie przyspieszyć Windows 11</a></li><li><a href="../">SweepByte: bezpieczna optymalizacja Windows</a></li></ul>
       </div>
     </article>
   </main>
 
   <footer class="footer">
     <div class="footer-top">
-      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">windowscleaner</span></a>
+      <a class="brand" href="../"><span class="brand-logo">W</span><span class="brand-name">SweepByte</span></a>
     </div>
     <p class="footer-links"><b>Poradniki:</b> <a href="wylacz-telemetrie-windows-11.html">Jak wyłączyć telemetrię w Windows 11</a> <a href="przyspiesz-windows-11.html">Jak przyspieszyć Windows 11</a> <a href="usun-zbedne-aplikacje-windows-11.html">Jak usunąć zbędne aplikacje z Windows 11</a> <a href="wylacz-reklamy-windows-11.html">Jak wyłączyć reklamy w Windows 11</a> <a href="zwolnij-miejsce-na-dysku-windows-11.html">Jak zwolnić miejsce na dysku w Windows 11</a> <a href="folder-winsxs-windows-11.html">Czy można usunąć folder WinSxS</a> <a href="punkt-przywracania-windows-11.html">Jak utworzyć punkt przywracania w Windows 11</a></p>
-    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - windowscleaner nie jest powiązany z firmą Microsoft.</p>
-    <p class="muted small">© 2026 windowscleaner · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
+    <p class="muted small">Płatności i podatki obsługuje Polar Software, Inc. (merchant of record). Windows jest znakiem towarowym Microsoft Corporation - SweepByte nie jest powiązany z firmą Microsoft.</p>
+    <p class="muted small">© 2026 SweepByte · Ta strona nie używa ciasteczek ani narzędzi śledzących.</p>
   </footer>
 
   <script src="../../js/site.js?v=1.2.0" defer></script>
