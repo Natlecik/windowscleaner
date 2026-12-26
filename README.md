@@ -1,8 +1,8 @@
-# windowscleaner
+# SweepByte
 
 Safe optimization for Windows 10 and 11 - button by button, with a backup of every change.
 
-**Website:** https://windowscleaner.pl/ · **Polska wersja:** https://windowscleaner.pl/pl/
+**Website:** https://sweepbyte.pl/ · **Polska wersja:** https://sweepbyte.pl/pl/
 
 - Two-step disk cleanup (scan first, then delete)
 - Performance, privacy, services, startup, bloatware, system tools
@@ -20,18 +20,18 @@ Requirements: Windows 10 22H2 or Windows 11 23H2-25H2 (64-bit), administrator ri
 
 ## Contact
 
-windowscleanersupport@gmail.com
+sweepbytesupport@gmail.com
 
 ---
 **This is not an open-source project.** The application's source code is not public. This repository only contains the product website (GitHub Pages) and the installers in Releases. All rights reserved - see [LICENSE](LICENSE).
-Windows is a trademark of Microsoft Corporation; windowscleaner is not affiliated with Microsoft.
+Windows is a trademark of Microsoft Corporation; SweepByte is not affiliated with Microsoft.
 
 <details>
 <summary>🇵🇱 Po polsku</summary>
 
 Bezpieczna optymalizacja Windows 10 i 11 - przycisk po przycisku, z kopią zapasową każdej zmiany. Program jest po angielsku i po polsku (Ustawienia → Language · Język).
 
-Najnowszy instalator: **[Releases → najnowsza wersja](https://github.com/Natlecik/windowscleaner/releases/latest)**. Bez klucza aplikacja działa w trybie podglądu. Klucz kupisz na [stronie](https://windowscleaner.pl/pl/).
+Najnowszy instalator: **[Releases → najnowsza wersja](https://github.com/Natlecik/windowscleaner/releases/latest)**. Bez klucza aplikacja działa w trybie podglądu. Klucz kupisz na [stronie](https://sweepbyte.pl/pl/).
 
 **To nie jest projekt open source.** Kod źródłowy aplikacji nie jest publiczny. To repozytorium zawiera wyłącznie stronę produktu i instalatory. Wszelkie prawa zastrzeżone.
 </details>

@@ -1,4 +1,4 @@
-/* windowscleaner - pasek z kodem rabatowym i nawigacja na podstronach (poradniki). Bez ciasteczek i śledzenia. */
+/* SweepByte - pasek z kodem rabatowym i nawigacja na podstronach (poradniki). Bez ciasteczek i śledzenia. */
 (() => {
   "use strict";
   const bar = document.getElementById("promoBar");

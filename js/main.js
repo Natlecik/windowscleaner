@@ -1,4 +1,4 @@
-/* windowscleaner - animacje strony. Czysty JavaScript, bez bibliotek i bez śledzenia. */
+/* SweepByte - animacje strony. Czysty JavaScript, bez bibliotek i bez śledzenia. */
 (() => {
   "use strict";
 
