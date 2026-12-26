@@ -650,3 +650,6 @@ body.has-promo .nav:not(.scrolled) { top: 58px; }
 /* Wąskie telefony: przycisk menu nie może się ściskać */
 .burger { flex: none; }
 @media (max-width: 560px) { .nav { gap: 10px; } }
+
+.promo-bar .promo-note { font-weight: 700; opacity: .95; }
+.pay-note { margin-top: 8px; font-weight: 700; font-size: 14px; color: var(--text, #fff); }
