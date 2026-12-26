@@ -13,7 +13,7 @@ Safe optimization for Windows 10 and 11 - button by button, with a backup of eve
 
 ## Download
 
-Latest installer: **[Releases → latest version](https://github.com/Natlecik/windowscleaner/releases/latest)**.
+Latest installer: **[Releases → latest version](https://github.com/Natlecik/sweepbyte/releases/latest)**.
 Without a key the app runs in preview mode. You can buy a key on the website.
 
 Requirements: Windows 10 22H2 or Windows 11 23H2-25H2 (64-bit), administrator rights.
@@ -31,7 +31,7 @@ Windows is a trademark of Microsoft Corporation; SweepByte is not affiliated wit
 
 Bezpieczna optymalizacja Windows 10 i 11 - przycisk po przycisku, z kopią zapasową każdej zmiany. Program jest po angielsku i po polsku (Ustawienia → Language · Język).
 
-Najnowszy instalator: **[Releases → najnowsza wersja](https://github.com/Natlecik/windowscleaner/releases/latest)**. Bez klucza aplikacja działa w trybie podglądu. Klucz kupisz na [stronie](https://sweepbyte.pl/pl/).
+Najnowszy instalator: **[Releases → najnowsza wersja](https://github.com/Natlecik/sweepbyte/releases/latest)**. Bez klucza aplikacja działa w trybie podglądu. Klucz kupisz na [stronie](https://sweepbyte.pl/pl/).
 
 **To nie jest projekt open source.** Kod źródłowy aplikacji nie jest publiczny. To repozytorium zawiera wyłącznie stronę produktu i instalatory. Wszelkie prawa zastrzeżone.
 </details>
